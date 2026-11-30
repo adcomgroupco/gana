@@ -761,7 +761,7 @@ details.more .table-wrap { border: 0; border-top: 1px solid var(--line); border-
       step("Meta Ads", false, "Impresiones", n(act.impr), "Veces que se mostraron los anuncios") +
       step("Meta Ads", false, "Clics en el enlace", n(act.clicks), "Clics hacia el destino del anuncio", act.impr ? `CTR ${pct(act.clicks / act.impr, 2)}` : "") +
       step("Meta Ads (píxel)", false, "Visitas a la página de destino", act.lpv ? n(act.lpv) : null, "La página cargó después del clic", act.clicks ? `${pct(act.lpv / act.clicks, 0)} de los clics` : "") +
-      step("GA4", true, "Sesiones desde Meta", g ? n(g.sessions) : null, g ? "Sesiones con fuente Facebook o Instagram" : "Falta conectar GA4 de loti.com.co", g && act.clicks ? `${pct(g.sessions / act.clicks, 0)} de los clics` : "") +
+      step("GA4", true, "Sesiones desde Meta", g ? n(g.sessions) : null, g ? `Sesiones con ${esc(GA.source_label || "fuente Facebook o Instagram")}` : "Falta conectar GA4 de loti.com.co", g && act.clicks ? `${pct(g.sessions / act.clicks, 0)} de los clics` : "") +
       step("GA4", true, "Sesiones con interacción", g ? n(g.engaged) : null, g ? "Más de 10 s, 2+ páginas o un evento clave" : "Falta conectar GA4", g && g.sessions ? `${pct(g.engaged / g.sessions, 0)} de las sesiones` : "");
     const gaT = (lbl, val, sub) => kpiTile({ src: "GA4 · tráfico de Meta", lbl, val: val == null ? "No disponible" : val, na: val == null, sub: val == null ? "Requiere la propiedad GA4 de loti.com.co" : sub });
     $("web-kpis").innerHTML = [
@@ -772,7 +772,9 @@ details.more .table-wrap { border: 0; border-top: 1px solid var(--line); border-
       gaT("Páginas por sesión", g && g.sessions ? nf2.format(g.views / g.sessions) : null, gAll && gAll.sessions ? `Todo el sitio: ${nf2.format(gAll.views / gAll.sessions)}` : ""),
       gaT("Tasa de interacción", g && g.sessions ? pct(g.engaged / g.sessions) : null, "Sesiones con interacción ÷ sesiones"),
       gaT("Tasa de rebote", g && g.sessions ? pct(1 - g.engaged / g.sessions) : null, "Definición GA4: sesiones sin interacción"),
-      gaT("Eventos clave", g ? n(g.keyEvents) : null, "Según los eventos clave configurados en GA4"),
+      gAll && !gAll.keyEvents
+        ? kpiTile({ src: "GA4 · tráfico de Meta", lbl: "Eventos clave", val: "No disponible", na: true, sub: "La propiedad no registra eventos clave en estas fechas" })
+        : gaT("Eventos clave", g ? n(g.keyEvents) : null, "Según los eventos clave configurados en GA4"),
     ].join("");
     // chart: daily LPV per click (Meta) and, with GA4, sessions per click
     const days = eachDay(a, b);
@@ -787,7 +789,7 @@ details.more .table-wrap { border: 0; border-top: 1px solid var(--line); border-
     const m = groupBy(a, b, "c");
     const rows = [...m.entries()].filter(([, x]) => x.clicks > 0).sort((p, q) => q[1].clicks - p[1].clicks);
     $("web-camps").querySelector("tbody").innerHTML = rows.map(([c, x]) => `<tr><td class="wrap"><span class="nm">${esc(campName(c))}</span><span class="meta">${grpLabel(CGROUP[c])}</span></td><td>${cop(x.spend)}</td><td>${n(x.clicks)}</td><td>${x.lpv ? n(x.lpv) : NA}</td><td>${x.clicks ? pct(x.lpv / x.clicks, 0) : NA}</td><td>${cop(x.spend / x.clicks)}</td><td>${x.lpv ? cop(x.spend / x.lpv) : NA}</td><td>${x.impr ? pct(x.clicks / x.impr, 2) : NA}</td></tr>`).join("") || `<tr><td colspan="8" class="dim">Sin clics en estas fechas.</td></tr>`;
-    $("web-note").textContent = (GA ? "Sesiones, usuarios, duración, páginas por sesión e interacción vienen de GA4 y corresponden a todo el tráfico de Facebook e Instagram, no a una campaña específica" + (SEL ? "; el filtro de campañas no se aplica a GA4." : ".") : "La analítica web (GA4) de loti.com.co no está conectada todavía: sesiones, usuarios nuevos y recurrentes, duración, páginas por sesión, tasa de interacción y de rebote aparecen como no disponibles. ") + " «Visitas por clic» compara las cargas de página que registra el píxel con los clics en el enlace: si es baja, muchas personas hacen clic pero no esperan a que cargue la página.";
+    $("web-note").textContent = (GA ? "Sesiones, usuarios, duración, páginas por sesión e interacción vienen de GA4 y corresponden a todas las sesiones con " + (GA.source_label || "fuente Facebook o Instagram") + ", no a una campaña específica" + (SEL ? "; el filtro de campañas no se aplica a GA4." : ".") : "La analítica web (GA4) de loti.com.co no está conectada todavía: sesiones, usuarios nuevos y recurrentes, duración, páginas por sesión, tasa de interacción y de rebote aparecen como no disponibles. ") + " «Visitas por clic» compara las cargas de página que registra el píxel con los clics en el enlace: si es baja, muchas personas hacen clic pero no esperan a que cargue la página.";
   }
 
   // generic SVG line chart (percent / ratio series)
