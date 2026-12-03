@@ -29,7 +29,7 @@ const CANALES = [
 ];
 
 const cop = n => '$' + n.toLocaleString('es-CO');
-const compacto = n => n === 0 ? '—' : '$' + (n / 1e6).toFixed(1).replace('.', ',') + ' M';
+const compacto = n => n === 0 ? '—' : '$' + (n / 1e6).toFixed(1).replace('.', ',') + '\u00a0M';
 
 function pintarGrafico() {
   const cont = document.getElementById('bar-list');
@@ -183,7 +183,7 @@ function pintarFiltros(contenedor, activo, alCambiar) {
   contenedor.innerHTML = '';
   FILTROS.forEach(f => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'filter-btn' + (f.id === activo ? ' active' : '');
+    b.type = 'button'; b.className = 'ad-chip filter-btn' + (f.id === activo ? ' active' : '');
     b.textContent = f.nombre; b.setAttribute('aria-pressed', f.id === activo ? 'true' : 'false');
     b.addEventListener('click', () => alCambiar(f.id)); contenedor.appendChild(b);
   });
@@ -207,9 +207,9 @@ function svgLinea(el, filas, campo, medio) {
   const esMoneda=campo==='cpa'||campo==='cpm';
   let grid=''; [0,.25,.5,.75,1].forEach(p=>{const yy=y(max*p);grid+=`<line class="chart-grid" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/><text class="chart-axis" x="${L-7}" y="${yy+3}" text-anchor="end">${esMoneda?cop(Math.round(max*p)):entero(max*p)}</text>`;});
   let path='',points='',started=false;
-  valores.forEach((v,i)=>{if(v===null||v<=0){started=false;return;} path+=(started?' L ':' M ')+x(i)+' '+y(v);started=true;const label=esMoneda?cop(Math.round(v)):entero(v);points+=`<circle class="chart-point ${medio==='tiktok'?'tiktok':''}" cx="${x(i)}" cy="${y(v)}" r="5"><title>${filas[i].semana}: ${label}</title></circle><text class="chart-value" x="${x(i)}" y="${Math.max(12,y(v)-9)}">${label}</text>`;});
+  valores.forEach((v,i)=>{if(v===null||v<=0){started=false;return;} path+=(started?' L ':' M ')+x(i)+' '+y(v);started=true;const label=esMoneda?cop(Math.round(v)):entero(v);points+=`<circle class="chart-point ${medio}" cx="${x(i)}" cy="${y(v)}" r="5"><title>${filas[i].semana}: ${label}</title></circle><text class="chart-value" x="${x(i)}" y="${Math.max(12,y(v)-9)}">${label}</text>`;});
   const labels=filas.map((f,i)=>`<text class="chart-axis" x="${x(i)}" y="${H-9}" text-anchor="middle">${f.semana}</text>`).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tendencia semanal de ${campo}">${grid}<path class="chart-line ${medio==='tiktok'?'tiktok':''}" d="${path}"/>${points}${labels}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tendencia semanal de ${campo}">${grid}<path class="chart-line ${medio}" d="${path}"/>${points}${labels}</svg>`;
 }
 
 function iniciarTendencias() {
@@ -311,14 +311,14 @@ function tablaPlan(tipo) {
   const rows=tipo==='presupuesto'?PLAN_PRESUPUESTO:PLAN_LEADS;
   return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i?celdaPlan(v,tipo):v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
-function cumplimiento(plan,real) { return plan&&real!==null?((real/plan)*100).toLocaleString('es-CO',{maximumFractionDigits:1})+'%':'No validable'; }
+function cumplimiento(plan,real) { return plan&&real!==null?((real/plan)*100).toLocaleString('es-CO',{maximumFractionDigits:1})+'\u00a0%':'No validable'; }
 function tablaComparacion(rows) {
   const head=['Medio / mes','Meta total / asignación','Inversión flow','Ejecución','Indicador','Meta de resultados','Resultado','Cumplimiento'];
   return '<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.medio+'</td><td>'+celdaPlan(r.plan,'presupuesto')+'</td><td>'+celdaPlan(r.real,'presupuesto')+'</td><td>'+cumplimiento(r.plan,r.real)+'</td><td>'+r.indicador+'</td><td>'+celdaPlan(r.leadsPlan,'leads')+'</td><td>'+celdaPlan(r.leadsReal,'leads')+'</td><td>'+cumplimiento(r.leadsPlan,r.leadsReal)+'</td></tr>').join('')+'</tbody>';
 }
 function tablaMesesFlow(rows) {
   const head=['Mes / concepto','Valor en el flow','Participación del plan','Indicador','Meta de resultados','Resultado','Cumplimiento'];
-  return '<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.medio+'</td><td>'+celdaPlan(r.real,'presupuesto')+'</td><td>'+((r.real/151000000)*100).toLocaleString('es-CO',{maximumFractionDigits:1})+'%</td><td>'+r.indicador+'</td><td>'+celdaPlan(r.leadsPlan,'leads')+'</td><td>'+celdaPlan(r.leadsReal,'leads')+'</td><td>'+cumplimiento(r.leadsPlan,r.leadsReal)+'</td></tr>').join('')+'</tbody>';
+  return '<thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+r.medio+'</td><td>'+celdaPlan(r.real,'presupuesto')+'</td><td>'+((r.real/151000000)*100).toLocaleString('es-CO',{maximumFractionDigits:1})+'&nbsp;%</td><td>'+r.indicador+'</td><td>'+celdaPlan(r.leadsPlan,'leads')+'</td><td>'+celdaPlan(r.leadsReal,'leads')+'</td><td>'+cumplimiento(r.leadsPlan,r.leadsReal)+'</td></tr>').join('')+'</tbody>';
 }
 function iniciarPlan() {
   const cont=document.getElementById('plan-source-table'); if(!cont)return;

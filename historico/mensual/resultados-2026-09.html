@@ -1,561 +1,505 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F6F2">
 <title>Gana y Loti | Resultados de septiembre 2026 · Gana y Loti</title>
+<link rel="stylesheet" href="../../assets/ds/fonts.css">
+<link rel="stylesheet" href="../../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../../assets/ds/logos/apple-touch-icon.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+/* Solo lo propio de esta presentación. Componentes en adcom-v2.css. Prefijo rs-.
+   .slide, .active, .prev y .on los usa el script de navegación: no se renombran. */
+html, body { height:100%; }
+body { margin:0; background:var(--washi); color:var(--sumi); overflow:hidden; display:flex; flex-direction:column; }
+h1,h2,h3,p { margin:0; }
+.ad-nav { position:relative; flex:none; }
+.rs-deck { position:relative; flex:1; min-height:0; width:100%; overflow:hidden; }
+.rs-deck:focus-visible { outline-offset:-3px; }
+.slide { position:absolute; inset:0; display:flex; flex-direction:column; gap:0;
+  padding:clamp(24px,5vh,56px) max(clamp(16px,6vw,96px), calc((100% - 1200px) / 2)) 112px;
+  opacity:0; pointer-events:none; transform:translateX(24px); transition:opacity .35s ease, transform .35s ease; overflow-y:auto; }
+.slide.active { opacity:1; pointer-events:auto; transform:translateX(0); }
+.slide.prev { transform:translateX(-24px); }
+.slide .ad-eyebrow { margin-bottom:var(--space-2); }
 
-  /* Layout: full-bleed slide deck, one card-based slide in view at a time, dot+arrow nav */
-  :root {
-    color-scheme: light;
-    --bg:        #F5F5F5;
-    --surface:   #FFFFFF;
-    --surface-2: #ECECEC;
-    --ink:       #111111;
-    --ink-2:     #47484A;
-    --muted:     #7A7B7D;
-    --line:      #E2E2E2;
-    --accent:    #FFC000;
-    --accent-ink:#8A6400;
-    --good:      #1E7A34;  --good-tint: #E3F3E6;
-    --bad:       #B42318;  --bad-tint:  #FBE4E1;
-    --shadow: 0 1px 2px rgba(17,17,17,0.05), 0 20px 44px -20px rgba(17,17,17,0.22);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg:        #121212;
-      --surface:   #1C1C1C;
-      --surface-2: #262626;
-      --ink:       #F5F5F5;
-      --ink-2:     #C9C9CB;
-      --muted:     #96979A;
-      --line:      #303030;
-      --accent:    #FFC000;
-      --accent-ink:#FFD54A;
-      --good:      #4ADE80;  --good-tint: #123420;
-      --bad:       #FF6B6B;  --bad-tint:  #3A1A1A;
-      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 20px 44px -20px rgba(0,0,0,0.6);
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg:        #121212;
-    --surface:   #1C1C1C;
-    --surface-2: #262626;
-    --ink:       #F5F5F5;
-    --ink-2:     #C9C9CB;
-    --muted:     #96979A;
-    --line:      #303030;
-    --accent:    #FFC000;
-    --accent-ink:#FFD54A;
-    --good:      #4ADE80;  --good-tint: #123420;
-    --bad:       #FF6B6B;  --bad-tint:  #3A1A1A;
-    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 20px 44px -20px rgba(0,0,0,0.6);
-  }
+.rs-cover { justify-content:center; }
+.rs-cover h1 { font-size:clamp(40px,6.5vw,88px); line-height:1.04; letter-spacing:-.035em; max-width:16ch; }
+h2.rs-slide-title { font-size:clamp(30px,4vw,48px); line-height:1.08; letter-spacing:-.03em; margin-bottom:var(--space-2); }
+.rs-slide-sub { max-width:62ch; margin:var(--space-4) 0 var(--space-6); font-size:clamp(16px,1.4vw,19px); line-height:1.55; color:var(--tinta-secundaria); }
+.rs-cover-meta { display:flex; flex-wrap:wrap; gap:var(--space-2) var(--space-8); font-size:15px; color:var(--tinta-secundaria); overflow-wrap:anywhere; }
+.rs-cover-meta strong { color:var(--sumi); font-weight:500; }
+.rs-cover-brands { display:flex; flex-wrap:wrap; gap:var(--space-2); margin-top:var(--space-8); }
+.rs-brand-chip { display:inline-flex; align-items:center; padding:4px 14px; border:1px solid var(--piedra-borde); border-radius:var(--radius-pill); background:var(--papel); font-size:14px; color:var(--tinta-secundaria); }
 
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: "Poppins", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow: hidden;
-  }
-  .mono { font-variant-numeric: tabular-nums; }
+.rs-sum.ad-tabla td.rs-name { font-weight:500; }
+.rs-sum.ad-tabla table { font-size:15px; }
+.rs-dot { display:none; }
 
-  .deck { position: relative; height: 100%; width: 100%; }
+.rs-brand-head { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:var(--space-2) var(--space-6); padding-bottom:var(--space-4); margin-bottom:var(--space-6); border-bottom:1px solid var(--sumi); }
+.rs-brand-name { display:inline-flex; align-items:center; flex-wrap:wrap; gap:var(--space-2) 12px; }
+.rs-brand-name h2 { font-size:clamp(28px,3.4vw,40px); line-height:1.1; letter-spacing:-.025em; }
+.rs-range-line { margin-top:6px; font-size:14px; color:var(--tinta-suave); }
+.rs-invest-badge { font-family:var(--font-display); font-size:17px; font-weight:500; font-variant-numeric:tabular-nums; }
+.rs-invest-badge .rs-lbl { margin-right:6px; font-family:var(--font-body); font-size:13px; font-weight:400; color:var(--tinta-suave); }
 
-  .slide {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    padding: clamp(20px,4vw,56px) clamp(16px,6vw,96px);
-    padding-block: clamp(20px,4vh,56px);
-    opacity: 0; pointer-events: none;
-    transform: translateX(24px);
-    transition: opacity .35s ease, transform .35s ease;
-    overflow-y: auto;
-  }
-  .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
-  .slide.prev   { transform: translateX(-24px); }
+.rs-body-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:var(--space-8) clamp(24px,4vw,56px); flex:1; min-height:0; }
+@media (max-width:860px) { .rs-body-grid { grid-template-columns:minmax(0,1fr); } }
+.rs-col { display:flex; flex-direction:column; gap:var(--space-6); min-width:0; }
+.rs-block-title { margin:0 0 var(--space-2); font-size:13px; font-weight:500; color:var(--tinta-suave); }
 
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-    font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 10px;
-  }
-  .eyebrow .sq { width: 14px; height: 14px; background: var(--accent); border-radius: 4px; flex-shrink: 0; }
+.rs-kpi-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--sumi); border-bottom:1px solid var(--piedra); }
+.rs-kpi-box { min-width:0; padding:12px 12px 14px 0; }
+.rs-kpi-box + .rs-kpi-box { padding-left:12px; border-left:1px solid var(--piedra); }
+.rs-k-label { display:block; margin-bottom:4px; font-size:13px; color:var(--tinta-suave); }
+.rs-k-val { font-family:var(--font-display); font-size:clamp(20px,2vw,28px); font-weight:300; letter-spacing:-.03em; white-space:nowrap; font-variant-numeric:tabular-nums; }
 
-  h1.slide-title { font-size: clamp(26px,3.6vw,46px); font-weight: 800; letter-spacing: -0.01em; margin: 0 0 6px; text-wrap: balance; }
-  p.slide-sub { font-size: clamp(13px,1.4vw,16px); color: var(--ink-2); max-width: 70ch; line-height: 1.6; margin: 0 0 20px; }
+.rs-goal-card, .rs-cost-card { padding:12px 0; border-top:1px solid var(--piedra); }
+.rs-goal-card:last-of-type, .rs-cost-card:last-of-type { border-bottom:1px solid var(--piedra); }
+.rs-goal-name, .rs-cc-name { display:block; margin-bottom:6px; font-size:15px; font-weight:500; }
+.rs-goal-nums, .rs-cc-nums { display:flex; flex-wrap:wrap; gap:4px var(--space-4); margin-bottom:8px; font-size:14px; color:var(--tinta-secundaria); font-variant-numeric:tabular-nums; }
+.rs-cc-nums { margin-bottom:0; }
+.rs-goal-nums b, .rs-cc-nums b { color:var(--sumi); font-weight:500; }
+.rs-goal-pct { font-weight:500; color:var(--sumi); }
+.rs-goal-pct.rs-over, .rs-good-var { font-weight:500; color:var(--pos); }
+.rs-goal-pct.rs-over::before, .rs-good-var::before { content:"● "; }
+.rs-bad-var { font-weight:500; color:var(--neg); }
+.rs-bad-var::before { content:"▲ "; }
+.rs-pct-track { height:8px; background:var(--crema); border:1px solid var(--piedra); }
+.rs-pct-fill { height:100%; background:var(--sumi); }
+.rs-pct-fill.rs-over { background:var(--pos); }
 
-  /* ---- Cover ---- */
-  .cover { justify-content: center; align-items: flex-start; }
-  .cover h1 { font-size: clamp(34px,6vw,64px); }
-  .cover-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; color: var(--ink-2); margin-top: 18px; }
-  .cover-meta strong { color: var(--ink); font-weight: 700; }
-  .cover-brands { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-  .brand-chip { padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-size: 12.5px; font-weight: 700; color: var(--ink-2); box-shadow: var(--shadow); }
+.rs-takeaway { margin-top:auto; padding:var(--space-4) var(--space-6); background:var(--crema); border:1px solid var(--piedra); border-radius:var(--radius-panel); }
+.rs-takeaway .rs-k { display:block; margin-bottom:var(--space-2); font-size:13px; color:var(--tinta-suave); }
+.rs-takeaway p { font-size:15px; line-height:1.6; color:var(--tinta-secundaria); }
+.rs-note { font-size:13px; line-height:1.5; color:var(--tinta-suave); }
 
-  /* ---- Summary table slide ---- */
-  .sum-table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); font-size: 13.5px; }
-  .sum-table th, .sum-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .sum-table th { font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
-  .sum-table tr:last-child td { border-bottom: none; }
-  .sum-table td.name { font-weight: 700; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
-  .pill.live { background: var(--good-tint); color: var(--good); }
-  .pill.paused { background: var(--bad-tint); color: var(--bad); }
-  .pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.rs-cierre { background:var(--negro-escena); color:var(--sobre-oscuro-100); }
+.rs-cierre .ad-eyebrow { color:var(--sobre-oscuro-300); }
+.rs-cierre h2.rs-slide-title { color:var(--sobre-oscuro-100); font-size:clamp(40px,6vw,72px); }
+.rs-cierre .rs-slide-sub { color:var(--sobre-oscuro-200); }
+.rs-pie { margin-top:var(--space-8); font-size:13px; color:var(--sobre-oscuro-300); }
 
-  /* ---- Brand slide ---- */
-  .brand-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding-bottom: 16px; border-bottom: 2px solid var(--fam, var(--accent)); margin-bottom: 18px; }
-  .brand-name { display: inline-flex; align-items: center; gap: 10px; }
-  .brand-name .swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--fam, var(--accent)); }
-  .brand-name h1 { font-size: clamp(24px,3vw,36px); margin: 0; }
-  .range-line { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-  .invest-badge { padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--fam, var(--accent)); color: var(--fam-ink, var(--accent-ink)); font-size: 12.5px; font-weight: 700; }
-  .invest-badge .lbl { color: var(--muted); font-weight: 600; margin-right: 6px; }
-
-  .body-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; flex: 1; min-height: 0; }
-  @media (max-width: 860px) { .body-grid { grid-template-columns: 1fr; } }
-  .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-
-  .block-title { font-size: 10.5px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
-
-  .kpi-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
-  .kpi-box { background: var(--surface); border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow); }
-  .kpi-box .k-label { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .kpi-box .k-val { font-size: clamp(16px,1.6vw,20px); font-weight: 800; }
-
-  .goal-card, .cost-card { background: var(--surface); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow); }
-  .goal-card + .goal-card, .cost-card + .cost-card { margin-top: 10px; }
-  .goal-name { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
-  .goal-nums { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ink-2); margin-bottom: 8px; }
-  .goal-nums b { color: var(--ink); }
-  .goal-pct { font-weight: 800; color: var(--fam-ink, var(--accent-ink)); }
-  .goal-pct.over { color: var(--good); }
-  .pct-track { height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-  .pct-fill { height: 100%; background: var(--fam, var(--accent)); border-radius: 99px; }
-  .pct-fill.over { background: var(--good); }
-
-  .cc-name { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
-  .cc-nums { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ink-2); }
-  .cc-nums b { color: var(--ink); }
-  .good-var { font-weight: 800; color: var(--good); }
-  .bad-var { font-weight: 800; color: var(--bad); }
-
-  .takeaway { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; margin-top: auto; }
-  .takeaway .k { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .takeaway p { margin: 0; font-size: 13px; line-height: 1.6; }
-  .note { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 0; }
-
-  /* ---- Nav ---- */
-  .nav-ui { position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px clamp(16px,6vw,56px); padding-bottom: calc(12px + env(safe-area-inset-bottom,0px)); background: linear-gradient(to top, var(--bg) 60%, transparent); z-index: 5; }
-  .nav-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
-  .nav-btn:disabled { opacity: 0.35; cursor: default; }
-  .nav-btn svg { width: 14px; height: 14px; }
-  .dots { display: flex; gap: 6px; }
-  .dots button { width: 7px; height: 7px; border-radius: 50%; border: none; background: var(--line); padding: 0; cursor: pointer; }
-  .dots button.on { background: var(--fam-current, var(--accent)); width: 20px; border-radius: 99px; transition: width .2s ease; }
-  .slide-count { font-size: 11.5px; color: var(--muted); font-weight: 600; min-width: 54px; text-align: center; }
-
-  @media (max-width: 560px) {
-    .kpi-row { grid-template-columns: 1fr 1fr; }
-    .dots { display: none; }
-  }
+.rs-nav-ui { position:fixed; left:0; right:0; bottom:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:10px clamp(16px,6vw,56px); padding-bottom:calc(10px + env(safe-area-inset-bottom,0px)); background:var(--washi); border-top:1px solid var(--piedra); }
+.rs-nav-btn { display:inline-flex; align-items:center; gap:6px; min-height:var(--target-min); padding:0 20px; border:1px solid var(--sumi); border-radius:var(--radius-pill); background:var(--papel); color:var(--sumi); font:inherit; font-size:14px; font-weight:500; cursor:pointer; }
+#nextBtn { background:var(--lima); }
+.rs-nav-btn:disabled { opacity:.35; cursor:default; }
+.rs-nav-btn svg { width:14px; height:14px; }
+.rs-dots { display:flex; gap:2px; }
+.rs-dots button { position:relative; width:24px; height:var(--target-min); padding:0; border:0; background:none; cursor:pointer; }
+.rs-dots button::before { content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--piedra-borde); }
+.rs-dots button.on::before { width:20px; margin-left:-10px; border-radius:var(--radius-pill); background:var(--lima); outline:1px solid var(--sumi); }
+.rs-slide-count { min-width:54px; text-align:center; font-size:13px; color:var(--tinta-suave); }
+@media (max-width:560px) {
+  .rs-kpi-row { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rs-kpi-box:nth-child(3) { padding-left:0; border-left:0; border-top:1px solid var(--piedra); }
+  .rs-dots { display:none; }
+}
 </style>
-
-<div class="deck" id="deck" tabindex="0">
+</head>
+<body>
+<a class="skip-link" href="#deck">Ir al contenido</a>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../../index.html"><img src="../../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Gana y Loti · Resultados de septiembre</i></a>
+  </nav>
+</header>
+<div class="rs-deck" id="deck" tabindex="0">
 
   <!-- 0: COVER -->
-  <section class="slide cover" data-fam="#FFC000">
-    <div class="eyebrow"><span class="sq"></span>ADCOM &middot; Meta Ads</div>
-    <h1>Resultados de septiembre 2026 · Gana y Loti</h1>
-    <p class="slide-sub">Gana &amp; Loti Colombia — acumulado desde la activación real de cada campaña hasta el 30 de septiembre de 2026.</p>
-    <div class="cover-meta">
+  <section class="slide rs-cover">
+    <p class="ad-eyebrow">Meta Ads</p>
+    <h1>Resultados de <span class="ad-hl">septiembre 2026</span> · Gana y Loti</h1>
+    <p class="rs-slide-sub">Gana &amp; Loti Colombia — acumulado desde la activación real de cada campaña hasta el 30 de septiembre de 2026.</p>
+    <div class="rs-cover-meta">
       <span><strong>Corte:</strong> 30 de septiembre de 2026</span>
       <span><strong>Cuentas:</strong> Gana (act_1497284188840551) &middot; Loti Colombia (act_480041201276101)</span>
     </div>
-    <div class="cover-brands">
-      <span class="brand-chip">Gana APP</span>
-      <span class="brand-chip">Loti</span>
-      <span class="brand-chip">Placa Millonaria</span>
-      <span class="brand-chip">Raspa y listo</span>
-      <span class="brand-chip">Always On</span>
-      <span class="brand-chip">Oriente</span>
+    <div class="rs-cover-brands">
+      <span class="rs-brand-chip">Gana APP</span>
+      <span class="rs-brand-chip">Loti</span>
+      <span class="rs-brand-chip">Placa Millonaria</span>
+      <span class="rs-brand-chip">Raspa y listo</span>
+      <span class="rs-brand-chip">Always On</span>
+      <span class="rs-brand-chip">Oriente</span>
     </div>
   </section>
 
   <!-- 1: RESUMEN -->
   <section class="slide">
-    <div class="eyebrow"><span class="sq"></span>Visión general</div>
-    <h1 class="slide-title">Las 6 campañas, en una mirada</h1>
-    <p class="slide-sub">Estado, presupuesto ejecutado y el indicador más destacado de cada una al cierre de septiembre.</p>
-    <div style="overflow-x:auto;">
-    <table class="sum-table">
+    <p class="ad-eyebrow">Visión general</p>
+    <h2 class="rs-slide-title">Las 6 campañas, en <span class="ad-hl">una mirada</span></h2>
+    <p class="rs-slide-sub">Estado, presupuesto ejecutado y el indicador más destacado de cada una al cierre de septiembre.</p>
+    <div class="ad-tabla rs-sum">
+    <table>
       <thead><tr><th>Marca</th><th>Estado</th><th>% ejecutado</th><th>Lo más destacado</th></tr></thead>
       <tbody>
-        <tr><td class="name">Gana APP</td><td><span class="pill paused"><span class="dot"></span>Pausada 21 sept</span></td><td class="mono">109,1%</td><td>Tráfico superó la meta en 66% (165,9%)</td></tr>
-        <tr><td class="name">Loti</td><td><span class="pill live"><span class="dot"></span>Activa</span></td><td class="mono">100,1%</td><td>Alcance e interacciones superados; tráfico atrasado</td></tr>
-        <tr><td class="name">Placa Millonaria</td><td><span class="pill paused"><span class="dot"></span>Pausada 30 sept</span></td><td class="mono">100,5%</td><td>Tráfico duplicó la meta (201,2%) a ¼ del costo esperado</td></tr>
-        <tr><td class="name">Raspa y listo</td><td><span class="pill paused"><span class="dot"></span>Pausada 10 sept</span></td><td class="mono">40,7%</td><td>33% de la meta total del flow, con costos muy bajos</td></tr>
-        <tr><td class="name">Always On</td><td><span class="pill live"><span class="dot"></span>Activa</span></td><td class="mono">12,7%</td><td>4 de 5 públicos montados; CPM muy por debajo en los 4</td></tr>
-        <tr><td class="name">Oriente</td><td><span class="pill live"><span class="dot"></span>Activa</span></td><td class="mono">25,0%</td><td>72,6% de la meta de alcance con solo 25% del gasto</td></tr>
+        <tr><td class="rs-name">Gana APP</td><td><span class="ad-estado ad-estado--pendiente"><span class="rs-dot"></span>Pausada 21 sept</span></td><td class="rs-mono">109,1&nbsp;%</td><td>Tráfico superó la meta en 66&nbsp;% (165,9&nbsp;%)</td></tr>
+        <tr><td class="rs-name">Loti</td><td><span class="ad-estado ad-estado--ok"><span class="rs-dot"></span>Activa</span></td><td class="rs-mono">100,1&nbsp;%</td><td>Alcance e interacciones superados; tráfico atrasado</td></tr>
+        <tr><td class="rs-name">Placa Millonaria</td><td><span class="ad-estado ad-estado--pendiente"><span class="rs-dot"></span>Pausada 30 sept</span></td><td class="rs-mono">100,5&nbsp;%</td><td>Tráfico duplicó la meta (201,2&nbsp;%) a ¼ del costo esperado</td></tr>
+        <tr><td class="rs-name">Raspa y listo</td><td><span class="ad-estado ad-estado--pendiente"><span class="rs-dot"></span>Pausada 10 sept</span></td><td class="rs-mono">40,7&nbsp;%</td><td>33&nbsp;% de la meta total del flow, con costos muy bajos</td></tr>
+        <tr><td class="rs-name">Always On</td><td><span class="ad-estado ad-estado--ok"><span class="rs-dot"></span>Activa</span></td><td class="rs-mono">12,7&nbsp;%</td><td>4 de 5 públicos montados; CPM muy por debajo en los 4</td></tr>
+        <tr><td class="rs-name">Oriente</td><td><span class="ad-estado ad-estado--ok"><span class="rs-dot"></span>Activa</span></td><td class="rs-mono">25,0&nbsp;%</td><td>72,6&nbsp;% de la meta de alcance con solo 25&nbsp;% del gasto</td></tr>
       </tbody>
     </table>
     </div>
   </section>
 
   <!-- 2: GANA APP -->
-  <section class="slide" data-fam="#1E9B52">
-    <div class="brand-head">
+  <section class="slide">
+    <div class="rs-brand-head">
       <div>
-        <div class="brand-name"><span class="swatch"></span><h1>Gana APP</h1><span class="pill paused" style="margin-left:4px;"><span class="dot"></span>Pausada el 21 sept</span></div>
-        <div class="range-line">Del 6 de agosto al 30 de septiembre de 2026 — pausada desde el 21 de septiembre, sin actividad después</div>
+        <div class="rs-brand-name"><h2>Gana APP</h2><span class="ad-estado ad-estado--pendiente" style="margin-left:4px;"><span class="rs-dot"></span>Pausada el 21 sept</span></div>
+        <div class="rs-range-line">Del 6 de agosto al 30 de septiembre de 2026 — pausada desde el 21 de septiembre, sin actividad después</div>
       </div>
-      <div class="invest-badge"><span class="lbl">Presupuesto</span>$10.000.000 del flow</div>
+      <div class="rs-invest-badge"><span class="rs-lbl">Presupuesto</span>$10.000.000 del flow</div>
     </div>
-    <div class="body-grid">
-      <div class="col">
+    <div class="rs-body-grid">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Presupuesto</div>
-          <div class="kpi-row">
-            <div class="kpi-box"><span class="k-label">Total</span><span class="k-val mono">$10.000.000</span></div>
-            <div class="kpi-box"><span class="k-label">Gastado (final)</span><span class="k-val mono">$10.905.375</span></div>
-            <div class="kpi-box"><span class="k-label">% ejecutado</span><span class="k-val mono">109,1%</span></div>
+          <div class="rs-block-title">Presupuesto</div>
+          <div class="rs-kpi-row">
+            <div class="rs-kpi-box"><span class="rs-k-label">Total</span><span class="rs-k-val rs-mono">$10.000.000</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">Gastado (final)</span><span class="rs-k-val rs-mono">$10.905.375</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">% ejecutado</span><span class="rs-k-val rs-mono">109,1&nbsp;%</span></div>
           </div>
         </div>
         <div>
-          <div class="block-title">Metas y cumplimiento</div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance</span>
-            <div class="goal-nums"><span>Meta: <b>4.000.000</b></span><span>Logrado: <b>3.500.396</b></span><span>Gastado: <b>$5.063.533</b></span><span class="goal-pct">87,5%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:87.5%"></div></div>
+          <div class="rs-block-title">Metas y cumplimiento</div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance</span>
+            <div class="rs-goal-nums"><span>Meta: <b>4.000.000</b></span><span>Logrado: <b>3.500.396</b></span><span>Gastado: <b>$5.063.533</b></span><span class="rs-goal-pct">87,5&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:87.5%"></div></div>
           </div>
-          <div class="goal-card">
-            <span class="goal-name">Tráfico (vistas de landing)</span>
-            <div class="goal-nums"><span>Meta: <b>40.000</b></span><span>Logrado: <b>66.364</b></span><span>Gastado: <b>$5.841.842</b></span><span class="goal-pct over">165,9%</span></div>
-            <div class="pct-track"><div class="pct-fill over" style="width:100%"></div></div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Tráfico (vistas de landing)</span>
+            <div class="rs-goal-nums"><span>Meta: <b>40.000</b></span><span>Logrado: <b>66.364</b></span><span>Gastado: <b>$5.841.842</b></span><span class="rs-goal-pct rs-over">165,9&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill rs-over" style="width:100%"></div></div>
           </div>
         </div>
       </div>
-      <div class="col">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Costo del objetivo</div>
-          <div class="cost-card">
-            <span class="cc-name">Alcance — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.000</b></span><span>Real: <b>$785</b></span><span class="good-var">-21,5%</span></div>
+          <div class="rs-block-title">Costo del objetivo</div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Alcance — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.000</b></span><span>Real: <b>$785</b></span><span class="rs-good-var">-21,5&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Tráfico — CPC</span>
-            <div class="cc-nums"><span>Esperado: <b>$150</b></span><span>Real: <b>$67</b></span><span class="good-var">-55,3%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Tráfico — CPC</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$150</b></span><span>Real: <b>$67</b></span><span class="rs-good-var">-55,3&nbsp;%</span></div>
           </div>
         </div>
-        <div class="takeaway">
-          <span class="k">Lectura</span>
-          <p>Desde su arranque el 6 de agosto hasta pausarse el 21 de septiembre, la campaña llegó a 3,5 millones de personas (87% de la meta) y 66.364 visitas a la página (166% de la meta, superada), agotando el presupuesto ($10,9M de $10M).</p>
+        <div class="rs-takeaway">
+          <span class="rs-k">Lectura</span>
+          <p>Desde su arranque el 6 de agosto hasta pausarse el 21 de septiembre, la campaña llegó a 3,5 millones de personas (87&nbsp;% de la meta) y 66.364 visitas a la página (166&nbsp;% de la meta, superada), agotando el presupuesto ($10,9&nbsp;M de $10&nbsp;M).</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 3: LOTI -->
-  <section class="slide" data-fam="#7C5CD6">
-    <div class="brand-head">
+  <section class="slide">
+    <div class="rs-brand-head">
       <div>
-        <div class="brand-name"><span class="swatch"></span><h1>Loti</h1><span class="pill live" style="margin-left:4px;"><span class="dot"></span>Activa</span></div>
-        <div class="range-line">Del 4 de agosto al 30 de septiembre de 2026</div>
+        <div class="rs-brand-name"><h2>Loti</h2><span class="ad-estado ad-estado--ok" style="margin-left:4px;"><span class="rs-dot"></span>Activa</span></div>
+        <div class="rs-range-line">Del 4 de agosto al 30 de septiembre de 2026</div>
       </div>
-      <div class="invest-badge"><span class="lbl">Presupuesto</span>$10.000.000 del flow</div>
+      <div class="rs-invest-badge"><span class="rs-lbl">Presupuesto</span>$10.000.000 del flow</div>
     </div>
-    <div class="body-grid">
-      <div class="col">
+    <div class="rs-body-grid">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Presupuesto</div>
-          <div class="kpi-row">
-            <div class="kpi-box"><span class="k-label">Total</span><span class="k-val mono">$10.000.000</span></div>
-            <div class="kpi-box"><span class="k-label">Gastado</span><span class="k-val mono">$10.012.830</span></div>
-            <div class="kpi-box"><span class="k-label">% ejecutado</span><span class="k-val mono">100,1%</span></div>
+          <div class="rs-block-title">Presupuesto</div>
+          <div class="rs-kpi-row">
+            <div class="rs-kpi-box"><span class="rs-k-label">Total</span><span class="rs-k-val rs-mono">$10.000.000</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">Gastado</span><span class="rs-k-val rs-mono">$10.012.830</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">% ejecutado</span><span class="rs-k-val rs-mono">100,1&nbsp;%</span></div>
           </div>
         </div>
         <div>
-          <div class="block-title">Metas y cumplimiento</div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance</span>
-            <div class="goal-nums"><span>Meta: <b>1.000.000</b></span><span>Logrado: <b>1.035.147</b></span><span>Gastado: <b>$1.263.805</b></span><span class="goal-pct over">103,5%</span></div>
-            <div class="pct-track"><div class="pct-fill over" style="width:100%"></div></div>
+          <div class="rs-block-title">Metas y cumplimiento</div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance</span>
+            <div class="rs-goal-nums"><span>Meta: <b>1.000.000</b></span><span>Logrado: <b>1.035.147</b></span><span>Gastado: <b>$1.263.805</b></span><span class="rs-goal-pct rs-over">103,5&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill rs-over" style="width:100%"></div></div>
           </div>
-          <div class="goal-card">
-            <span class="goal-name">Tráfico (vistas de landing)</span>
-            <div class="goal-nums"><span>Meta: <b>91.667</b></span><span>Logrado: <b>27.444</b></span><span>Gastado: <b>$7.730.262</b></span><span class="goal-pct">29,9%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:29.9%"></div></div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Tráfico (vistas de landing)</span>
+            <div class="rs-goal-nums"><span>Meta: <b>91.667</b></span><span>Logrado: <b>27.444</b></span><span>Gastado: <b>$7.730.262</b></span><span class="rs-goal-pct">29,9&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:29.9%"></div></div>
           </div>
-          <div class="goal-card">
-            <span class="goal-name">Interacciones</span>
-            <div class="goal-nums"><span>Meta: <b>6.667</b></span><span>Logrado: <b>11.116</b></span><span>Gastado: <b>$1.018.763</b></span><span class="goal-pct over">166,7%</span></div>
-            <div class="pct-track"><div class="pct-fill over" style="width:100%"></div></div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Interacciones</span>
+            <div class="rs-goal-nums"><span>Meta: <b>6.667</b></span><span>Logrado: <b>11.116</b></span><span>Gastado: <b>$1.018.763</b></span><span class="rs-goal-pct rs-over">166,7&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill rs-over" style="width:100%"></div></div>
           </div>
         </div>
       </div>
-      <div class="col">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Costo del objetivo</div>
-          <div class="cost-card">
-            <span class="cc-name">Alcance — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.000</b></span><span>Real: <b>$729</b></span><span class="good-var">-27,1%</span></div>
+          <div class="rs-block-title">Costo del objetivo</div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Alcance — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.000</b></span><span>Real: <b>$729</b></span><span class="rs-good-var">-27,1&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Tráfico — costo por visita</span>
-            <div class="cc-nums"><span>Esperado: <b>$93</b></span><span>Real: <b>$282</b></span><span class="bad-var">+203,2%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Tráfico — costo por visita</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$93</b></span><span>Real: <b>$282</b></span><span class="rs-bad-var">+203,2&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Interacciones — CPI</span>
-            <div class="cc-nums"><span>Esperado: <b>$150</b></span><span>Real: <b>$92</b></span><span class="good-var">-38,7%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Interacciones — CPI</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$150</b></span><span>Real: <b>$92</b></span><span class="rs-good-var">-38,7&nbsp;%</span></div>
           </div>
         </div>
-        <div class="takeaway">
-          <span class="k">Lectura</span>
-          <p>Ya superamos la meta de alcance (104%) y de interacciones (167%), ambas a buen costo. El tráfico queda atrasado (30% de la meta) porque su costo real casi triplica lo esperado. El presupuesto está prácticamente agotado (100%) al cierre de septiembre.</p>
+        <div class="rs-takeaway">
+          <span class="rs-k">Lectura</span>
+          <p>Ya superamos la meta de alcance (104&nbsp;%) y de interacciones (167&nbsp;%), ambas a buen costo. El tráfico queda atrasado (30&nbsp;% de la meta) porque su costo real casi triplica lo esperado. El presupuesto está prácticamente agotado (100&nbsp;%) al cierre de septiembre.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 4: PLACA MILLONARIA -->
-  <section class="slide" data-fam="#B57A18">
-    <div class="brand-head">
+  <section class="slide">
+    <div class="rs-brand-head">
       <div>
-        <div class="brand-name"><span class="swatch"></span><h1>Placa Millonaria</h1><span class="pill paused" style="margin-left:4px;"><span class="dot"></span>Pausada el 30 sept</span></div>
-        <div class="range-line">Del 20 de agosto al 30 de septiembre de 2026 — cierre del flow</div>
+        <div class="rs-brand-name"><h2>Placa Millonaria</h2><span class="ad-estado ad-estado--pendiente" style="margin-left:4px;"><span class="rs-dot"></span>Pausada el 30 sept</span></div>
+        <div class="rs-range-line">Del 20 de agosto al 30 de septiembre de 2026 — cierre del flow</div>
       </div>
-      <div class="invest-badge"><span class="lbl">Presupuesto</span>$21.000.000 del flow</div>
+      <div class="rs-invest-badge"><span class="rs-lbl">Presupuesto</span>$21.000.000 del flow</div>
     </div>
-    <div class="body-grid">
-      <div class="col">
+    <div class="rs-body-grid">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Presupuesto</div>
-          <div class="kpi-row">
-            <div class="kpi-box"><span class="k-label">Total</span><span class="k-val mono">$21.000.000</span></div>
-            <div class="kpi-box"><span class="k-label">Gastado (final)</span><span class="k-val mono">$21.103.297</span></div>
-            <div class="kpi-box"><span class="k-label">% ejecutado</span><span class="k-val mono">100,5%</span></div>
+          <div class="rs-block-title">Presupuesto</div>
+          <div class="rs-kpi-row">
+            <div class="rs-kpi-box"><span class="rs-k-label">Total</span><span class="rs-k-val rs-mono">$21.000.000</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">Gastado (final)</span><span class="rs-k-val rs-mono">$21.103.297</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">% ejecutado</span><span class="rs-k-val rs-mono">100,5&nbsp;%</span></div>
           </div>
         </div>
         <div>
-          <div class="block-title">Metas y cumplimiento</div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance</span>
-            <div class="goal-nums"><span>Meta: <b>3.500.000</b></span><span>Logrado: <b>1.714.779</b></span><span>Gastado: <b>$6.639.789</b></span><span class="goal-pct">49,0%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:49%"></div></div>
+          <div class="rs-block-title">Metas y cumplimiento</div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance</span>
+            <div class="rs-goal-nums"><span>Meta: <b>3.500.000</b></span><span>Logrado: <b>1.714.779</b></span><span>Gastado: <b>$6.639.789</b></span><span class="rs-goal-pct">49,0&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:49%"></div></div>
           </div>
-          <div class="goal-card">
-            <span class="goal-name">Tráfico (vistas de landing)</span>
-            <div class="goal-nums"><span>Meta: <b>41.200</b></span><span>Logrado: <b>82.911</b></span><span>Gastado: <b>$14.463.508</b></span><span class="goal-pct over">201,2%</span></div>
-            <div class="pct-track"><div class="pct-fill over" style="width:100%"></div></div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Tráfico (vistas de landing)</span>
+            <div class="rs-goal-nums"><span>Meta: <b>41.200</b></span><span>Logrado: <b>82.911</b></span><span>Gastado: <b>$14.463.508</b></span><span class="rs-goal-pct rs-over">201,2&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill rs-over" style="width:100%"></div></div>
           </div>
         </div>
       </div>
-      <div class="col">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Costo del objetivo</div>
-          <div class="cost-card">
-            <span class="cc-name">Alcance — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.500</b></span><span>Real: <b>$1.251</b></span><span class="good-var">-16,6%</span></div>
+          <div class="rs-block-title">Costo del objetivo</div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Alcance — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.500</b></span><span>Real: <b>$1.251</b></span><span class="rs-good-var">-16,6&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Tráfico — costo por visita</span>
-            <div class="cc-nums"><span>Esperado: <b>$617</b></span><span>Real: <b>$174</b></span><span class="good-var">-71,8%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Tráfico — costo por visita</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$617</b></span><span>Real: <b>$174</b></span><span class="rs-good-var">-71,8&nbsp;%</span></div>
           </div>
         </div>
-        <div class="takeaway">
-          <span class="k">Lectura</span>
-          <p>Cerró el flow con el tráfico muy por encima de la meta (201%) a una cuarta parte del costo esperado, y el alcance en 49% de su meta. El presupuesto se agotó exactamente al cierre (100,5%) y la campaña se pausó el 30 de septiembre.</p>
+        <div class="rs-takeaway">
+          <span class="rs-k">Lectura</span>
+          <p>Cerró el flow con el tráfico muy por encima de la meta (201&nbsp;%) a una cuarta parte del costo esperado, y el alcance en 49&nbsp;% de su meta. El presupuesto se agotó exactamente al cierre (100,5&nbsp;%) y la campaña se pausó el 30 de septiembre.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 5: RASPA Y LISTO -->
-  <section class="slide" data-fam="#2E6FD6">
-    <div class="brand-head">
+  <section class="slide">
+    <div class="rs-brand-head">
       <div>
-        <div class="brand-name"><span class="swatch"></span><h1>Raspa y listo</h1><span class="pill paused" style="margin-left:4px;"><span class="dot"></span>Pausada el 10 sept</span></div>
-        <div class="range-line">Del 21 de agosto al 10 de septiembre de 2026 (fecha de pausa) — sin cambios el resto del periodo</div>
+        <div class="rs-brand-name"><h2>Raspa y listo</h2><span class="ad-estado ad-estado--pendiente" style="margin-left:4px;"><span class="rs-dot"></span>Pausada el 10 sept</span></div>
+        <div class="rs-range-line">Del 21 de agosto al 10 de septiembre de 2026 (fecha de pausa) — sin cambios el resto del periodo</div>
       </div>
-      <div class="invest-badge"><span class="lbl">Presupuesto total</span>$18.750.000 hasta el 31 oct</div>
+      <div class="rs-invest-badge"><span class="rs-lbl">Presupuesto total</span>$18.750.000 hasta el 31 oct</div>
     </div>
-    <div class="body-grid">
-      <div class="col">
+    <div class="rs-body-grid">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Presupuesto</div>
-          <div class="kpi-row">
-            <div class="kpi-box"><span class="k-label">Total</span><span class="k-val mono">$18.750.000</span></div>
-            <div class="kpi-box"><span class="k-label">Gastado (final)</span><span class="k-val mono">$7.626.704</span></div>
-            <div class="kpi-box"><span class="k-label">% ejecutado</span><span class="k-val mono">40,7%</span></div>
+          <div class="rs-block-title">Presupuesto</div>
+          <div class="rs-kpi-row">
+            <div class="rs-kpi-box"><span class="rs-k-label">Total</span><span class="rs-k-val rs-mono">$18.750.000</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">Gastado (final)</span><span class="rs-k-val rs-mono">$7.626.704</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">% ejecutado</span><span class="rs-k-val rs-mono">40,7&nbsp;%</span></div>
           </div>
         </div>
         <div>
-          <div class="block-title">Metas y cumplimiento</div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance</span>
-            <div class="goal-nums"><span>Meta: <b>15.209.790</b></span><span>Logrado: <b>4.976.532</b></span><span>Gastado: <b>$7.626.704</b></span><span class="goal-pct">32,7%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:32.7%"></div></div>
+          <div class="rs-block-title">Metas y cumplimiento</div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance</span>
+            <div class="rs-goal-nums"><span>Meta: <b>15.209.790</b></span><span>Logrado: <b>4.976.532</b></span><span>Gastado: <b>$7.626.704</b></span><span class="rs-goal-pct">32,7&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:32.7%"></div></div>
           </div>
         </div>
       </div>
-      <div class="col">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Costo del objetivo</div>
-          <p class="note" style="margin-bottom:8px;">El flow define un costo esperado distinto por público; no se mezclan.</p>
-          <div class="cost-card">
-            <span class="cc-name">Alcance — Advantage / Clientes Gana — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.300</b></span><span>Real: <b>$724</b></span><span class="good-var">-44,3%</span></div>
+          <div class="rs-block-title">Costo del objetivo</div>
+          <p class="rs-note" style="margin-bottom:8px;">El flow define un costo esperado distinto por público; no se mezclan.</p>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Alcance — Advantage / Clientes Gana — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.300</b></span><span>Real: <b>$724</b></span><span class="rs-good-var">-44,3&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Alcance — Remarketing — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.100</b></span><span>Real: <b>$782</b></span><span class="good-var">-28,9%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Alcance — Remarketing — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.100</b></span><span>Real: <b>$782</b></span><span class="rs-good-var">-28,9&nbsp;%</span></div>
           </div>
         </div>
-        <div class="takeaway">
-          <span class="k">Lectura</span>
-          <p>Antes de pausarse por solicitud de Mauricio, la campaña alcanzó a cerca de 5 millones de personas (33% de la meta total del flow) a un costo muy por debajo de lo esperado en ambos públicos, con 41% del presupuesto ejecutado.</p>
+        <div class="rs-takeaway">
+          <span class="rs-k">Lectura</span>
+          <p>Antes de pausarse por solicitud de Mauricio, la campaña alcanzó a cerca de 5 millones de personas (33&nbsp;% de la meta total del flow) a un costo muy por debajo de lo esperado en ambos públicos, con 41&nbsp;% del presupuesto ejecutado.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 6: ALWAYS ON -->
-  <section class="slide" data-fam="#0E8C86">
-    <div class="brand-head">
+  <section class="slide">
+    <div class="rs-brand-head">
       <div>
-        <div class="brand-name"><span class="swatch"></span><h1>Always On</h1><span class="pill live" style="margin-left:4px;"><span class="dot"></span>Activa</span></div>
-        <div class="range-line">Del 24 al 30 de septiembre de 2026 — 4 de 5 conjuntos del flow montados</div>
+        <div class="rs-brand-name"><h2>Always On</h2><span class="ad-estado ad-estado--ok" style="margin-left:4px;"><span class="rs-dot"></span>Activa</span></div>
+        <div class="rs-range-line">Del 24 al 30 de septiembre de 2026 — 4 de 5 conjuntos del flow montados</div>
       </div>
-      <div class="invest-badge"><span class="lbl">Presupuesto</span>$16.000.000 activos de $20.000.000</div>
+      <div class="rs-invest-badge"><span class="rs-lbl">Presupuesto</span>$16.000.000 activos de $20.000.000</div>
     </div>
-    <div class="body-grid">
-      <div class="col">
+    <div class="rs-body-grid">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Presupuesto</div>
-          <div class="kpi-row">
-            <div class="kpi-box"><span class="k-label">Activo</span><span class="k-val mono">$16.000.000</span></div>
-            <div class="kpi-box"><span class="k-label">Gastado</span><span class="k-val mono">$2.032.832</span></div>
-            <div class="kpi-box"><span class="k-label">% del activo</span><span class="k-val mono">12,7%</span></div>
+          <div class="rs-block-title">Presupuesto</div>
+          <div class="rs-kpi-row">
+            <div class="rs-kpi-box"><span class="rs-k-label">Activo</span><span class="rs-k-val rs-mono">$16.000.000</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">Gastado</span><span class="rs-k-val rs-mono">$2.032.832</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">% del activo</span><span class="rs-k-val rs-mono">12,7&nbsp;%</span></div>
           </div>
         </div>
         <div>
-          <div class="block-title">Metas y cumplimiento</div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance — Súper chance</span>
-            <div class="goal-nums"><span>Meta: <b>2.666.667</b></span><span>Logrado: <b>405.003</b></span><span>Gastado: <b>$694.109</b> de $4.000.000</span><span class="goal-pct">15,2%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:15.2%"></div></div>
+          <div class="rs-block-title">Metas y cumplimiento</div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance — Súper chance</span>
+            <div class="rs-goal-nums"><span>Meta: <b>2.666.667</b></span><span>Logrado: <b>405.003</b></span><span>Gastado: <b>$694.109</b> de $4.000.000</span><span class="rs-goal-pct">15,2&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:15.2%"></div></div>
           </div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance — Chance goleador</span>
-            <div class="goal-nums"><span>Meta: <b>2.000.000</b></span><span>Logrado: <b>435.755</b></span><span>Gastado: <b>$683.453</b> de $4.000.000</span><span class="goal-pct">21,8%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:21.8%"></div></div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance — Chance goleador</span>
+            <div class="rs-goal-nums"><span>Meta: <b>2.000.000</b></span><span>Logrado: <b>435.755</b></span><span>Gastado: <b>$683.453</b> de $4.000.000</span><span class="rs-goal-pct">21,8&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:21.8%"></div></div>
           </div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance — Placa millonaria</span>
-            <div class="goal-nums"><span>Meta: <b>2.222.222</b></span><span>Logrado: <b>481.490</b></span><span>Gastado: <b>$533.865</b> de $4.000.000</span><span class="goal-pct">21,7%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:21.7%"></div></div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance — Placa millonaria</span>
+            <div class="rs-goal-nums"><span>Meta: <b>2.222.222</b></span><span>Logrado: <b>481.490</b></span><span>Gastado: <b>$533.865</b> de $4.000.000</span><span class="rs-goal-pct">21,7&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:21.7%"></div></div>
           </div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance — Raspa y gana</span>
-            <div class="goal-nums"><span>Meta: <b>2.666.667</b></span><span>Logrado: <b>314.338</b></span><span>Gastado: <b>$121.405</b> de $4.000.000</span><span class="goal-pct">11,8%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:11.8%"></div></div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance — Raspa y gana</span>
+            <div class="rs-goal-nums"><span>Meta: <b>2.666.667</b></span><span>Logrado: <b>314.338</b></span><span>Gastado: <b>$121.405</b> de $4.000.000</span><span class="rs-goal-pct">11,8&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:11.8%"></div></div>
           </div>
         </div>
       </div>
-      <div class="col">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Costo del objetivo</div>
-          <p class="note" style="margin-bottom:8px;">El flow define un costo esperado distinto por público; no se mezclan.</p>
-          <div class="cost-card">
-            <span class="cc-name">Súper chance — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.500</b></span><span>Real: <b>$950</b></span><span class="good-var">-36,7%</span></div>
+          <div class="rs-block-title">Costo del objetivo</div>
+          <p class="rs-note" style="margin-bottom:8px;">El flow define un costo esperado distinto por público; no se mezclan.</p>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Súper chance — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.500</b></span><span>Real: <b>$950</b></span><span class="rs-good-var">-36,7&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Chance goleador — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$2.000</b></span><span>Real: <b>$879</b></span><span class="good-var">-56,1%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Chance goleador — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$2.000</b></span><span>Real: <b>$879</b></span><span class="rs-good-var">-56,1&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Placa millonaria — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.800</b></span><span>Real: <b>$901</b></span><span class="good-var">-49,9%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Placa millonaria — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.800</b></span><span>Real: <b>$901</b></span><span class="rs-good-var">-49,9&nbsp;%</span></div>
           </div>
-          <div class="cost-card">
-            <span class="cc-name">Raspa y gana — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$1.500</b></span><span>Real: <b>$316</b></span><span class="good-var">-78,9%</span></div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Raspa y gana — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$1.500</b></span><span>Real: <b>$316</b></span><span class="rs-good-var">-78,9&nbsp;%</span></div>
           </div>
         </div>
-        <div class="takeaway">
-          <span class="k">Lectura</span>
-          <p>Marca nueva de pauta continua: 4 de los 5 públicos del flow ya están montados (falta Prueba A/B). En septiembre apenas se ejecutó 12,7% del presupuesto activo, pero el costo real está muy por debajo de lo esperado en los cuatro públicos: arranque eficiente.</p>
+        <div class="rs-takeaway">
+          <span class="rs-k">Lectura</span>
+          <p>Marca nueva de pauta continua: 4 de los 5 públicos del flow ya están montados (falta Prueba A/B). En septiembre apenas se ejecutó 12,7&nbsp;% del presupuesto activo, pero el costo real está muy por debajo de lo esperado en los cuatro públicos: arranque eficiente.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 7: ORIENTE -->
-  <section class="slide" data-fam="#B23A48">
-    <div class="brand-head">
+  <section class="slide">
+    <div class="rs-brand-head">
       <div>
-        <div class="brand-name"><span class="swatch"></span><h1>Oriente</h1><span class="pill live" style="margin-left:4px;"><span class="dot"></span>Activa</span></div>
-        <div class="range-line">Del 25 al 30 de septiembre de 2026 — Goleador desde el 25, Placa millonaria desde el 28</div>
+        <div class="rs-brand-name"><h2>Oriente</h2><span class="ad-estado ad-estado--ok" style="margin-left:4px;"><span class="rs-dot"></span>Activa</span></div>
+        <div class="rs-range-line">Del 25 al 30 de septiembre de 2026 — Goleador desde el 25, Placa millonaria desde el 28</div>
       </div>
-      <div class="invest-badge"><span class="lbl">Presupuesto</span>$5.000.000 del flow</div>
+      <div class="rs-invest-badge"><span class="rs-lbl">Presupuesto</span>$5.000.000 del flow</div>
     </div>
-    <div class="body-grid">
-      <div class="col">
+    <div class="rs-body-grid">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Presupuesto</div>
-          <div class="kpi-row">
-            <div class="kpi-box"><span class="k-label">Total</span><span class="k-val mono">$5.000.000</span></div>
-            <div class="kpi-box"><span class="k-label">Gastado</span><span class="k-val mono">$1.250.982</span></div>
-            <div class="kpi-box"><span class="k-label">% ejecutado</span><span class="k-val mono">25,0%</span></div>
+          <div class="rs-block-title">Presupuesto</div>
+          <div class="rs-kpi-row">
+            <div class="rs-kpi-box"><span class="rs-k-label">Total</span><span class="rs-k-val rs-mono">$5.000.000</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">Gastado</span><span class="rs-k-val rs-mono">$1.250.982</span></div>
+            <div class="rs-kpi-box"><span class="rs-k-label">% ejecutado</span><span class="rs-k-val rs-mono">25,0&nbsp;%</span></div>
           </div>
         </div>
         <div>
-          <div class="block-title">Metas y cumplimiento</div>
-          <div class="goal-card">
-            <span class="goal-name">Alcance — Placa millonaria y Goleador</span>
-            <div class="goal-nums"><span>Meta: <b>1.000.000</b></span><span>Logrado: <b>725.833</b></span><span>Gastado: <b>$1.250.982</b></span><span class="goal-pct">72,6%</span></div>
-            <div class="pct-track"><div class="pct-fill" style="width:72.6%"></div></div>
+          <div class="rs-block-title">Metas y cumplimiento</div>
+          <div class="rs-goal-card">
+            <span class="rs-goal-name">Alcance — Placa millonaria y Goleador</span>
+            <div class="rs-goal-nums"><span>Meta: <b>1.000.000</b></span><span>Logrado: <b>725.833</b></span><span>Gastado: <b>$1.250.982</b></span><span class="rs-goal-pct">72,6&nbsp;%</span></div>
+            <div class="rs-pct-track"><div class="rs-pct-fill" style="width:72.6%"></div></div>
           </div>
         </div>
       </div>
-      <div class="col">
+      <div class="rs-col">
         <div>
-          <div class="block-title">Costo del objetivo</div>
-          <div class="cost-card">
-            <span class="cc-name">Alcance — CPM</span>
-            <div class="cc-nums"><span>Esperado: <b>$5.000</b></span><span>Real: <b>$961</b></span><span class="good-var">-80,8%</span></div>
+          <div class="rs-block-title">Costo del objetivo</div>
+          <div class="rs-cost-card">
+            <span class="rs-cc-name">Alcance — CPM</span>
+            <div class="rs-cc-nums"><span>Esperado: <b>$5.000</b></span><span>Real: <b>$961</b></span><span class="rs-good-var">-80,8&nbsp;%</span></div>
           </div>
         </div>
-        <div class="takeaway">
-          <span class="k">Lectura</span>
-          <p>Campaña conjunta de Placa Millonaria y Goleador para Oriente antioqueño. En solo días de septiembre ya llegó a 73% de la meta de alcance con 25% del presupuesto ejecutado: el costo real es una fracción del esperado. Goleador concentra la mayor parte del alcance hasta ahora.</p>
+        <div class="rs-takeaway">
+          <span class="rs-k">Lectura</span>
+          <p>Campaña conjunta de Placa Millonaria y Goleador para Oriente antioqueño. En solo días de septiembre ya llegó a 73&nbsp;% de la meta de alcance con 25&nbsp;% del presupuesto ejecutado: el costo real es una fracción del esperado. Goleador concentra la mayor parte del alcance hasta ahora.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 8: CIERRE -->
-  <section class="slide cover">
-    <div class="eyebrow"><span class="sq"></span>ADCOM &middot; Meta Ads</div>
-    <h1 class="slide-title">Gracias</h1>
-    <p class="slide-sub">Reporte semanal por campañas — Gana &amp; Loti Colombia. Datos reales acumulados desde la activación de cada campaña hasta el 30 de septiembre de 2026.</p>
-    <p class="slide-sub" style="margin-top:28px; font-size:12.5px;">Equipo de medios pagos ADCOM</p>
+  <section class="slide rs-cover rs-cierre">
+    <p class="ad-eyebrow">Meta Ads</p>
+    <h2 class="rs-slide-title">Gracias</h2>
+    <p class="rs-slide-sub">Reporte semanal por campañas — Gana &amp; Loti Colombia. Datos reales acumulados desde la activación de cada campaña hasta el 30 de septiembre de 2026.</p>
+    <p class="rs-slide-sub" style="margin-top:28px; font-size:13px;">Equipo de medios pagos ADCOM</p>
+    <p class="rs-pie">Adcom · Área digital</p>
   </section>
 
 </div>
 
-<div class="nav-ui">
-  <button class="nav-btn" id="prevBtn" aria-label="Diapositiva anterior">
+<div class="rs-nav-ui">
+  <button class="rs-nav-btn" id="prevBtn" aria-label="Diapositiva anterior">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
     Anterior
   </button>
-  <div class="dots" id="dots"></div>
-  <span class="slide-count" id="count"></span>
-  <button class="nav-btn" id="nextBtn" aria-label="Siguiente diapositiva">
+  <div class="rs-dots" id="dots"></div>
+  <span class="rs-slide-count" id="count"></span>
+  <button class="rs-nav-btn" id="nextBtn" aria-label="Siguiente diapositiva">
     Siguiente
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
   </button>
@@ -616,4 +560,5 @@
 })();
 </script>
 
-</body></html>
+</body>
+</html>

@@ -1,224 +1,163 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gana y Loti | Resultados acumulados</title>
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+  /* Resultados acumulados (Gana y Loti) · solo lo particular de esta página.
+     Componentes y tokens: assets/css/adcom-v2.css. Prefijo propio: ac-, camp-, an-. */
+  .ac-portada{padding-block:clamp(48px,7vw,96px) var(--space-10)}
+  .ac-portada h1{margin:var(--space-4) 0 0;max-width:20ch;font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.035em}
+  .ac-sub{margin:var(--space-6) 0 0;max-width:68ch;font-size:18px;line-height:1.6;color:var(--tinta-secundaria)}
+  .ac-meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-8);margin:var(--space-6) 0 0;font-size:15px;color:var(--tinta-secundaria)}
+  .ac-meta strong{color:var(--sumi)}
+  .ac-acciones{margin-block-start:var(--space-8)}
+  .ac-acciones .ad-btn{gap:var(--space-2)}
+  .ac-acciones svg{width:16px;height:16px;flex:none}
+  .mono{font-variant-numeric:tabular-nums}
 
-  :root {
-    color-scheme: light;
-    --bg:        #F7F7F8;
-    --surface:   #FFFFFF;
-    --surface-2: #F0F0EF;
-    --ink:       #111111;
-    --ink-2:     #47484A;
-    --muted:     #7A7B7D;
-    --line:      #E7E7E7;
-    --line-2:    #ECECEE;
-    --accent:    #FFC000;
-    --good:      #1E7A34;  --good-tint: #E3F3E6;
-    --warn:      #A15400;  --warn-tint: #FBEBD6;
-    --bad:       #B42318;  --bad-tint:  #FBE4E1;
-    --info:      #1849A9;  --info-tint: #E3EBFB;
-    --shadow: 0 1px 2px rgba(17,17,17,0.05), 0 6px 18px -10px rgba(17,17,17,0.14);
+  .camp-grid{--ac-pad:var(--space-6);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(520px,100%),1fr));gap:var(--space-6);align-items:start}
+  .camp-card{display:flex;flex-direction:column;min-width:0;padding-block-end:var(--ac-pad);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .camp-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);padding:var(--ac-pad);border-bottom:1px solid var(--piedra)}
+  .camp-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
+  .camp-name{font-family:var(--font-display);font-size:26px;font-weight:500;line-height:1.15;letter-spacing:-.02em;color:var(--sumi)}
+  .camp-invest{font-size:14px;color:var(--sumi)}
+  .camp-invest .lbl{color:var(--tinta-suave)}
+  .range-badge{align-self:flex-start;margin:var(--space-4) var(--ac-pad) 0;padding:4px 12px;background:var(--crema);border-radius:var(--radius-card);font-size:14px;line-height:1.45;color:var(--sumi)}
+  .cost-note{margin:var(--space-2) var(--ac-pad) 0;font-size:14px;line-height:1.55;color:var(--tinta-secundaria)}
+  .pause-banner{margin:var(--space-4) var(--ac-pad) 0;padding:var(--space-2) var(--space-4);background:var(--papel);border:1px solid var(--neg);border-radius:var(--radius-card);font-size:14px;line-height:1.5;color:var(--sumi)}
+  .pause-banner::before{content:"▲ ";color:var(--neg)}
+  .pause-banner--info{background:var(--crema);border-color:var(--piedra)}
+  .pause-banner--info::before{content:none}
+
+  .block-title{margin:var(--space-8) var(--ac-pad) var(--space-2);font-family:var(--font-display);font-size:18px;font-weight:500;line-height:1.3;color:var(--sumi)}
+  .block-title .bt-nota{font-family:var(--font-body);font-size:14px;font-weight:400;color:var(--tinta-suave)}
+
+  .ind-grid{display:grid;margin:0 var(--ac-pad);border-top:1px solid var(--piedra);border-left:1px solid var(--piedra);border-radius:var(--radius-card);overflow:hidden}
+  .ind-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ind-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ind-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ind-box{display:flex;flex-direction:column;gap:4px;min-width:0;padding:var(--space-4);border-right:1px solid var(--piedra);border-bottom:1px solid var(--piedra)}
+  .ind-label{font-size:13px;color:var(--tinta-suave)}
+  .ind-real{align-self:flex-start;font-family:var(--font-display);font-size:clamp(20px,2vw,26px);font-weight:300;line-height:1.15;letter-spacing:-.03em;color:var(--sumi);overflow-wrap:break-word}
+  .ind-box--on .ind-real{background:var(--lima);color:var(--sumi);padding:0 6px;margin-inline:-6px}
+
+  .goal-list,.cost-compare-list{margin:0 var(--ac-pad);border-top:1px solid var(--piedra)}
+  .goal-item,.cost-compare-item{padding:var(--space-4) 0;border-bottom:1px solid var(--piedra)}
+  .goal-name,.cc-name{display:block;margin-bottom:6px;font-size:15px;font-weight:500;color:var(--sumi)}
+  .goal-nums,.cc-nums{display:flex;flex-wrap:wrap;gap:4px var(--space-6);font-size:14px;line-height:1.5;color:var(--tinta-secundaria)}
+  .goal-nums{margin-bottom:var(--space-2)}
+  .goal-nums b,.cc-nums b{font-weight:500;color:var(--sumi)}
+  .goal-pct{font-weight:500;color:var(--sumi)}
+  .goal-pct.over,.good-var{font-weight:500;color:var(--pos)}
+  .goal-pct.over::before,.good-var::before{content:"● "}
+  .bad-var{font-weight:500;color:var(--neg)}
+  .bad-var::before{content:"▲ "}
+  .cc-nums .na{color:var(--tinta-suave)}
+  .pct-track{position:relative;height:12px;background:var(--crema);border:1px solid var(--piedra)}
+  .pct-fill{height:100%;background:var(--sumi)}
+  .pct-fill.over{background:var(--pos)}
+
+  .strategy-box{margin:var(--space-6) var(--ac-pad) 0;padding:var(--space-4) var(--space-6);background:var(--crema);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  .strategy-box--anuncios{margin-top:0}
+  .strategy-box .k,.ads-section .k{display:block;margin-bottom:var(--space-2);font-size:13px;color:var(--tinta-suave)}
+  .strategy-box p{margin:0;font-size:16px;line-height:1.6;color:var(--tinta-secundaria)}
+
+  .ads-section{margin:var(--space-8) var(--ac-pad) 0}
+  .ads-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+  .an-card{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;padding:var(--space-4);background:var(--washi);border:1px solid var(--piedra);border-radius:var(--radius-card)}
+  .strategy-box .an-card{background:var(--papel)}
+  .an-thumb{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-card)}
+  .an-public{align-self:flex-start;padding:2px 10px;background:var(--papel);border:1px solid var(--piedra-borde);border-radius:var(--radius-pill);font-size:13px;line-height:1.4;color:var(--sumi)}
+  .an-name{font-family:var(--font-display);font-size:17px;font-weight:500;line-height:1.3;color:var(--sumi)}
+  .an-result{font-size:15px;color:var(--sumi)}
+  .an-result b{font-weight:500}
+  .an-cpr{font-size:14px;color:var(--tinta-secundaria)}
+  .an-why{font-size:14px;line-height:1.5;color:var(--tinta-suave)}
+
+  .ac-pie span{overflow-wrap:anywhere}
+
+  @media (max-width:900px){
+    .ind-grid.cols-3,.ind-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ind-grid.cols-3>.ind-box:last-child{grid-column:1/-1}
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg:        #131313;
-      --surface:   #1C1C1C;
-      --surface-2: #242424;
-      --ink:       #F7F7F8;
-      --ink-2:     #C9C9CB;
-      --muted:     #98999B;
-      --line:      #2E2E2E;
-      --line-2:    #383838;
-      --accent:    #FFC000;
-      --good:      #4ADE80;  --good-tint: #123420;
-      --warn:      #F5A623;  --warn-tint: #3A2A10;
-      --bad:       #FF6B6B;  --bad-tint:  #3A1A1A;
-      --info:      #6FA8FF;  --info-tint: #16233D;
-      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 24px -12px rgba(0,0,0,0.55);
-    }
+  @media (max-width:720px){
+    .ads-grid{grid-template-columns:minmax(0,1fr)}
   }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg:        #131313;
-    --surface:   #1C1C1C;
-    --surface-2: #242424;
-    --ink:       #F7F7F8;
-    --ink-2:     #C9C9CB;
-    --muted:     #98999B;
-    --line:      #2E2E2E;
-    --line-2:    #383838;
-    --accent:    #FFC000;
-    --good:      #4ADE80;  --good-tint: #123420;
-    --warn:      #F5A623;  --warn-tint: #3A2A10;
-    --bad:       #FF6B6B;  --bad-tint:  #3A1A1A;
-    --info:      #6FA8FF;  --info-tint: #16233D;
-    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 24px -12px rgba(0,0,0,0.55);
-  }
-
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Poppins", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 100px; }
-  h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
-  .mono { font-variant-numeric: tabular-nums; }
-  a { color: inherit; }
-
-  .cover { padding: 36px 0 32px; border-bottom: 1px solid var(--line); margin-bottom: 40px; display: flex; flex-direction: column; gap: 16px; }
-  .cover-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-  .cover-brand .sq { width: 16px; height: 16px; background: var(--accent); border-radius: 4px; }
-  .cover h1 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; letter-spacing: -0.01em; }
-  .cover-sub { font-size: 15px; color: var(--ink-2); max-width: 68ch; line-height: 1.55; }
-  .cover-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 13px; color: var(--ink-2); }
-  .cover-meta strong { color: var(--ink); font-weight: 600; }
-
-  .section { margin-bottom: 48px; }
-  .section-head { max-width: 74ch; margin-bottom: 20px; }
-  .section-head h2 { font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.005em; }
-  .section-head p { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin: 8px 0 0; }
-
-  .camp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 22px; }
-
-  .camp-card {
-    background: var(--surface);
-    border: 1.5px solid var(--fam);
-    border-radius: 16px;
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-  .camp-card.paused { opacity: 0.97; }
-  .camp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-  .camp-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .camp-name { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: var(--fam); color: #fff; font-size: 14px; font-weight: 700; }
-  .camp-invest { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--fam); color: var(--fam-ink); font-size: 12px; font-weight: 700; }
-  .camp-invest .lbl { color: var(--muted); font-weight: 600; }
-  .status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; }
-  .status-pill.live { background: var(--good-tint); color: var(--good); }
-  .status-pill.paused { background: var(--bad-tint); color: var(--bad); }
-  .status-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-
-  .pause-banner { margin: 14px 20px 0; background: var(--bad-tint); color: var(--bad); border-radius: 10px; padding: 10px 14px; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
-
-  .range-badge { margin: 14px 20px 0; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--fam); font-size: 12px; font-weight: 600; color: var(--ink); }
-
-  .block-title { margin: 18px 20px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-
-  .ind-grid { display: grid; gap: 1px; background: var(--line); margin: 0 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .ind-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .ind-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-  .ind-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-  .ind-box { background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
-  .ind-box .ind-label { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-  .ind-box .ind-real { font-size: 18px; font-weight: 800; color: var(--ink); }
-  .ind-box .ind-pct-inline { font-size: 11px; font-weight: 800; color: var(--fam-ink); }
-
-  .goal-list { margin: 0 20px; display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .goal-item { background: var(--surface); padding: 12px 14px; }
-  .goal-item .goal-name { font-size: 12px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
-  .goal-item .goal-nums { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; color: var(--ink-2); margin-bottom: 6px; }
-  .goal-item .goal-nums b { color: var(--ink); }
-  .goal-item .goal-nums .goal-pct { font-weight: 800; color: var(--fam-ink); }
-  .goal-item .goal-nums .over { color: var(--good); }
-  .pct-track { height: 7px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
-  .pct-fill { height: 100%; border-radius: 5px; background: var(--fam); }
-  .pct-fill.over { background: var(--good); }
-
-  .cost-compare-list { margin: 0 20px; display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .cost-compare-item { background: var(--surface); padding: 12px 14px; }
-  .cost-compare-item .cc-name { font-size: 12px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 6px; }
-  .cost-compare-item .cc-nums { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
-  .cost-compare-item .cc-nums b { color: var(--ink); }
-  .cost-compare-item .cc-nums .na { color: var(--muted); font-style: italic; }
-  .cost-compare-item .cc-nums .good-var { font-weight: 800; color: var(--good); }
-  .cost-compare-item .cc-nums .bad-var { font-weight: 800; color: var(--bad); }
-
-  .strategy-box { margin: 16px 20px 0; background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
-  .strategy-box .k { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
-  .strategy-box p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink); }
-
-  .ads-section { margin: 18px 20px 20px; }
-  .ads-section .k { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 8px; }
-  .ads-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  .ad-card { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-  .ad-thumb { width: 100%; height: auto; max-height: 520px; border-radius: 12px; object-fit: contain; background: var(--surface); display: block; box-shadow: var(--shadow); }
-  .ad-name { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; margin-top: 2px; }
-  .ad-public { display: inline-flex; align-self: flex-start; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; padding: 3px 10px; border-radius: 999px; background: var(--fam); color: #fff; }
-  .ad-result { font-size: 13px; color: var(--ink); }
-  .ad-result b { color: var(--fam-ink); }
-  .ad-cpr { font-size: 12px; color: var(--ink-2); }
-  .ad-why { font-size: 11px; color: var(--muted); line-height: 1.45; }
-  @media (max-width: 720px) {
-    .ads-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 900px) {
-    .ind-grid.cols-3, .ind-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width:480px){
+    .camp-grid{--ac-pad:var(--space-4)}
+    .camp-name{font-size:22px}
+    .strategy-box{padding:var(--space-4)}
   }
 
-  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-
-  .pdf-btn { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); border: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
-  .pdf-btn:hover { opacity: 0.88; }
-  .pdf-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-
-  @media print {
-    .pdf-btn { display: none !important; }
-    body { background: #fff; }
-    .wrap { max-width: none; padding: 0 12px; }
-    * { box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .camp-card { break-inside: avoid; page-break-inside: avoid; }
-    .camp-grid { display: block; }
-    .camp-grid > .camp-card { margin-bottom: 18px; }
+  @media print{
+    .ac-acciones{display:none!important}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .camp-card{break-inside:avoid;page-break-inside:avoid}
+    .camp-grid{display:block}
+    .camp-grid>.camp-card{margin-bottom:18px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Gana y Loti &middot; Resultados acumulados</i></a>
+  </nav>
+</header>
 
-  <header class="cover">
-    <div class="cover-brand"><span class="sq"></span>ADCOM &middot; Meta Ads</div>
-    <h1>Resultados acumulados</h1>
-    <p class="cover-sub">Cuánto invertimos, qué conseguimos, qué tan cerca estuvimos de la meta, a qué costo lo logramos y qué anuncios funcionaron mejor &mdash; por campaña, cierre del 1 al 30 de noviembre de 2026. Oriente y ARA quedaron fuera de este corte por no tener actividad en el periodo. Adulto Mayor cerró su ventana de 10 días y se pausó. Se suma Navigana como nueva línea de Tráfico dentro de Gana APP, y dos marcas nuevas: Keno 18+ y Transferimos, ambas sin flow de metas todavía.</p>
-    <div class="cover-meta">
+<main id="contenido" tabindex="-1">
+  <header class="ad-sec ac-portada">
+    <div class="ad-wrap">
+      <p class="ad-eyebrow">ADCOM &middot; Meta Ads</p>
+      <h1>Resultados <span class="ad-hl">acumulados</span></h1>
+      <p class="ac-sub">Cuánto invertimos, qué conseguimos, qué tan cerca estuvimos de la meta, a qué costo lo logramos y qué anuncios funcionaron mejor &mdash; por campaña, cierre del 1 al 30 de noviembre de 2026. Oriente y ARA quedaron fuera de este corte por no tener actividad en el periodo. Adulto Mayor cerró su ventana de 10 días y se pausó. Se suma Navigana como nueva línea de Tráfico dentro de Gana APP, y dos marcas nuevas: Keno 18+ y Transferimos, ambas sin flow de metas todavía.</p>
+      <div class="ac-meta">
       <span><strong>Periodo:</strong> 1 al 30 de noviembre de 2026</span>
       <span><strong>Cuentas:</strong> Gana &middot; Loti Colombia</span>
     </div>
-    <button type="button" class="pdf-btn" onclick="window.print()">
+      <div class="ac-acciones">
+        <button type="button" class="ad-btn ad-btn--accent" onclick="window.print()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
       Descargar PDF
     </button>
+      </div>
+    </div>
   </header>
 
-  <section class="section">
-    <div class="section-head">
-      <h2>Números por campaña</h2>
+
+  <section class="ad-sec ad-sec--linea" aria-labelledby="t-campanas">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <h2 id="t-campanas">Números por campaña</h2>
       <p>Para cada campaña: el rango de fechas analizado, el presupuesto y lo gastado, la meta y el resultado logrado en cada objetivo con su % de cumplimiento, y el costo real por objetivo. Cuando el costo esperado del flow no está disponible, se indica explícitamente en vez de estimarlo.</p>
     </div>
 
     <div class="camp-grid">
 
       <!-- GANA APP -->
-      <article class="camp-card" style="--fam:#1E9B52; --fam-ink:#1E9B52;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Gana APP</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;$20.000.000 (flow de noviembre)</span>
         </div>
         <div class="range-badge">Del 1 al 30 de noviembre de 2026</div>
-        <p class="cost-note" style="margin:8px 20px 0; font-size:11px; color:var(--muted); line-height:1.5;">Nuevo flow de noviembre (35% Alcance / 65% Tráfico); Activación, Retención y Navigana se reportan por separado en costo, pero se suman en una sola meta de Tráfico. Navigana es una línea nueva de tráfico, sin costo esperado propio todavía.</p>
+        <p class="cost-note">Nuevo flow de noviembre (35% Alcance / 65% Tráfico); Activación, Retención y Navigana se reportan por separado en costo, pero se suman en una sola meta de Tráfico. Navigana es una línea nueva de tráfico, sin costo esperado propio todavía.</p>
 
         <div class="block-title">Presupuesto</div>
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto total</span><span class="ind-real mono">$20.000.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado</span><span class="ind-real mono">$16.985.351</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">84,9%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">84,9%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -263,59 +202,59 @@
         <div class="ads-section">
           <span class="k">Top 4 anuncios más efectivos</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-170.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Caliente &mdash; Base de datos (compradores)</span>
-              <div class="ad-name">Ganancias y posibilidad &mdash; Baloto revancha</div>
-              <div class="ad-result">Resultado: <b>768</b> visitas de landing</div>
-              <div class="ad-cpr">Costo por resultado: $72</div>
-              <div class="ad-why">El mejor anuncio de la línea de Retención por costo en el mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-170.jpg" alt="Anuncio">
+              <span class="an-public">Público: Caliente &mdash; Base de datos (compradores)</span>
+              <div class="an-name">Ganancias y posibilidad &mdash; Baloto revancha</div>
+              <div class="an-result">Resultado: <b>768</b> visitas de landing</div>
+              <div class="an-cpr">Costo por resultado: $72</div>
+              <div class="an-why">El mejor anuncio de la línea de Retención por costo en el mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-171.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Intereses (finanzas y apuestas)</span>
-              <div class="ad-name">Beneficio del producto &mdash; Acumulado de Billetón</div>
-              <div class="ad-result">Resultado: <b>589.638</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $691 por 1.000 personas</div>
-              <div class="ad-why">El anuncio de Alcance con más personas alcanzadas del mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-171.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Intereses (finanzas y apuestas)</span>
+              <div class="an-name">Beneficio del producto &mdash; Acumulado de Billetón</div>
+              <div class="an-result">Resultado: <b>589.638</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $691 por 1.000 personas</div>
+              <div class="an-why">El anuncio de Alcance con más personas alcanzadas del mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-172.png" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Intereses (tecnología y tendencias digitales)</span>
-              <div class="ad-name">Ese número te espera (aspiracional) &mdash; Activación</div>
-              <div class="ad-result">Resultado: <b>3.643</b> visitas de landing</div>
-              <div class="ad-cpr">Costo por resultado: $68</div>
-              <div class="ad-why">El mejor anuncio de la línea de Activación.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-172.png" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Intereses (tecnología y tendencias digitales)</span>
+              <div class="an-name">Ese número te espera (aspiracional) &mdash; Activación</div>
+              <div class="an-result">Resultado: <b>3.643</b> visitas de landing</div>
+              <div class="an-cpr">Costo por resultado: $68</div>
+              <div class="an-why">El mejor anuncio de la línea de Activación.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-191.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Caliente &mdash; Base de datos (Navigana)</span>
-              <div class="ad-name">Aspiracional &mdash; Baloto y miloto con Navigana</div>
-              <div class="ad-result">Resultado: <b>1.058</b> visitas de landing</div>
-              <div class="ad-cpr">Costo por resultado: $106</div>
-              <div class="ad-why">El mejor anuncio de la línea nueva de Navigana por costo.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-191.jpg" alt="Anuncio">
+              <span class="an-public">Público: Caliente &mdash; Base de datos (Navigana)</span>
+              <div class="an-name">Aspiracional &mdash; Baloto y miloto con Navigana</div>
+              <div class="an-result">Resultado: <b>1.058</b> visitas de landing</div>
+              <div class="an-cpr">Costo por resultado: $106</div>
+              <div class="an-why">El mejor anuncio de la línea nueva de Navigana por costo.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- LOTI -->
-      <article class="camp-card" style="--fam:#7C5CD6; --fam-ink:#7C5CD6;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Loti</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;$10.000.000 (flow de noviembre)</span>
         </div>
         <div class="range-badge">Del 1 al 30 de noviembre de 2026</div>
-        <p class="cost-note" style="margin:8px 20px 0; font-size:11px; color:var(--muted); line-height:1.5;">Flow de noviembre reorganizado: se quitó la línea de Tráfico (compradores activos), que casi no entregaba resultados, y el presupuesto se reasignó dando prioridad 50/50 a Registros y Compras, las nuevas campañas de conversión. Alcance, Interacciones y Microsegmentación agotaron su presupuesto asignado antes de fin de mes y dejaron de pautar; todo el gasto de la última semana se concentró en Registros y Compra.</p>
+        <p class="cost-note">Flow de noviembre reorganizado: se quitó la línea de Tráfico (compradores activos), que casi no entregaba resultados, y el presupuesto se reasignó dando prioridad 50/50 a Registros y Compras, las nuevas campañas de conversión. Alcance, Interacciones y Microsegmentación agotaron su presupuesto asignado antes de fin de mes y dejaron de pautar; todo el gasto de la última semana se concentró en Registros y Compra.</p>
 
         <div class="block-title">Presupuesto</div>
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto total</span><span class="ind-real mono">$10.000.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado</span><span class="ind-real mono">$6.468.169</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">64,7%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">64,7%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -345,7 +284,7 @@
           </div>
         </div>
 
-        <div class="block-title">Costo del objetivo <span style="font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-2);">(el flow define un costo esperado distinto por línea, no se mezclan)</span></div>
+        <div class="block-title">Costo del objetivo <span class="bt-nota">(el flow define un costo esperado distinto por línea, no se mezclan)</span></div>
         <div class="cost-compare-list">
           <div class="cost-compare-item">
             <span class="cc-name">Alcance &mdash; CPM</span>
@@ -377,40 +316,40 @@
         <div class="ads-section">
           <span class="k">Anuncios más efectivos por objetivo</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-173.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (todos)</span>
-              <div class="ad-name">Ganancias y posibilidad &mdash; Tu jugada vale millones</div>
-              <div class="ad-result">Resultado: <b>211.703</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $650 por 1.000 personas</div>
-              <div class="ad-why">El anuncio de Alcance con más personas alcanzadas de la semana.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-173.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (todos)</span>
+              <div class="an-name">Ganancias y posibilidad &mdash; Tu jugada vale millones</div>
+              <div class="an-result">Resultado: <b>211.703</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $650 por 1.000 personas</div>
+              <div class="an-why">El anuncio de Alcance con más personas alcanzadas de la semana.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-174.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (descubrimiento, visitas)</span>
-              <div class="ad-name">Facilidad y acceso &mdash; Car revisa los resultados (reel)</div>
-              <div class="ad-result">Resultado: <b>3.849</b> visitas a perfil</div>
-              <div class="ad-cpr">Costo por resultado: $50</div>
-              <div class="ad-why">El anuncio con más interacciones de la semana.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-174.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (descubrimiento, visitas)</span>
+              <div class="an-name">Facilidad y acceso &mdash; Car revisa los resultados (reel)</div>
+              <div class="an-result">Resultado: <b>3.849</b> visitas a perfil</div>
+              <div class="an-cpr">Costo por resultado: $50</div>
+              <div class="an-why">El anuncio con más interacciones de la semana.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-175.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Público nuevo (activación)</span>
-              <div class="ad-name">Urgencia y activación &mdash; Compra en línea</div>
-              <div class="ad-result">Resultado: <b>1.866</b> visitas de landing</div>
-              <div class="ad-cpr">Costo por resultado: $95</div>
-              <div class="ad-why">El mejor anuncio de la línea de Registros o Tráfico (público nuevo).</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-175.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Público nuevo (activación)</span>
+              <div class="an-name">Urgencia y activación &mdash; Compra en línea</div>
+              <div class="an-result">Resultado: <b>1.866</b> visitas de landing</div>
+              <div class="an-cpr">Costo por resultado: $95</div>
+              <div class="an-why">El mejor anuncio de la línea de Registros o Tráfico (público nuevo).</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- ALWAYS ON -->
-      <article class="camp-card" style="--fam:#0E8C86; --fam-ink:#0E8C86;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Always On</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;$20.000.000 (5 de 5 públicos montados)</span>
         </div>
@@ -420,7 +359,7 @@
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto total</span><span class="ind-real mono">$20.000.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado</span><span class="ind-real mono">$19.470.590</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">97,4%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">97,4%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -451,7 +390,7 @@
             <div class="pct-track"><div class="pct-fill" style="width:96.1%"></div></div>
           </div>
         </div>
-        <div class="block-title">Costo del objetivo <span style="font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-2);">(el flow define un costo esperado distinto por público, no se mezclan)</span></div>
+        <div class="block-title">Costo del objetivo <span class="bt-nota">(el flow define un costo esperado distinto por público, no se mezclan)</span></div>
         <div class="cost-compare-list">
           <div class="cost-compare-item">
             <span class="cc-name">Súper chance &mdash; CPM</span>
@@ -483,56 +422,56 @@
         <div class="ads-section">
           <span class="k">Anuncio más efectivo por público</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-192.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
-              <div class="ad-name">Aspiracional &mdash; Date el chance (carrusel, Súper chance)</div>
-              <div class="ad-result">Resultado: <b>263.638</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $725 por 1.000 personas</div>
-              <div class="ad-why">El mejor anuncio de Súper chance en el mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-192.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
+              <div class="an-name">Aspiracional &mdash; Date el chance (carrusel, Súper chance)</div>
+              <div class="an-result">Resultado: <b>263.638</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $725 por 1.000 personas</div>
+              <div class="an-why">El mejor anuncio de Súper chance en el mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-177.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
-              <div class="ad-name">Beneficio del producto &mdash; Si tuvieras que elegir goleadores (carrusel)</div>
-              <div class="ad-result">Resultado: <b>255.562</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $416 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance de los 5 públicos; la línea se reactivó con creativos nuevos.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-177.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
+              <div class="an-name">Beneficio del producto &mdash; Si tuvieras que elegir goleadores (carrusel)</div>
+              <div class="an-result">Resultado: <b>255.562</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $416 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance de los 5 públicos; la línea se reactivó con creativos nuevos.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-178.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
-              <div class="ad-name">Ganancias y posibilidad &mdash; Mira esa placa (carrusel, Placa millonaria)</div>
-              <div class="ad-result">Resultado: <b>558.586</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $752 por 1.000 personas</div>
-              <div class="ad-why">El mejor anuncio de Placa millonaria en el mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-178.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
+              <div class="an-name">Ganancias y posibilidad &mdash; Mira esa placa (carrusel, Placa millonaria)</div>
+              <div class="an-result">Resultado: <b>558.586</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $752 por 1.000 personas</div>
+              <div class="an-why">El mejor anuncio de Placa millonaria en el mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-193.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Facilidad y acceso</span>
-              <div class="ad-name">Facilidad y acceso &mdash; De una (Raspa y gana)</div>
-              <div class="ad-result">Resultado: <b>873.530</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $691 por 1.000 personas</div>
-              <div class="ad-why">El mejor anuncio de Raspa y gana en el mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-193.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Facilidad y acceso</span>
+              <div class="an-name">Facilidad y acceso &mdash; De una (Raspa y gana)</div>
+              <div class="an-result">Resultado: <b>873.530</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $691 por 1.000 personas</div>
+              <div class="an-why">El mejor anuncio de Raspa y gana en el mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-194.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Facilidad y acceso</span>
-              <div class="ad-name">Facilidad y acceso &mdash; Te lo explicamos (carrusel, Keno)</div>
-              <div class="ad-result">Resultado: <b>259.083</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $650 por 1.000 personas</div>
-              <div class="ad-why">El mejor anuncio de Keno dentro de Always On en el mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-194.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Facilidad y acceso</span>
+              <div class="an-name">Facilidad y acceso &mdash; Te lo explicamos (carrusel, Keno)</div>
+              <div class="an-result">Resultado: <b>259.083</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $650 por 1.000 personas</div>
+              <div class="an-why">El mejor anuncio de Keno dentro de Always On en el mes.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- KENO -->
-      <article class="camp-card" style="--fam:#8A4FBF; --fam-ink:#8A4FBF;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Keno</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto mensual</span>&nbsp;$1.210.000</span>
         </div>
@@ -542,7 +481,7 @@
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto mensual</span><span class="ind-real mono">$1.210.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado</span><span class="ind-real mono">$805.185</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">66,5%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">66,5%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -569,37 +508,37 @@
         <div class="ads-section">
           <span class="k">Top 3 anuncios más efectivos</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-182.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Intereses (finanzas y apuestas)</span>
-              <div class="ad-name">Facilidad y acceso &mdash; 3 cosas que no sabías (carrusel)</div>
-              <div class="ad-result">Resultado: <b>194.681</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $657 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance del mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-182.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Intereses (finanzas y apuestas)</span>
+              <div class="an-name">Facilidad y acceso &mdash; 3 cosas que no sabías (carrusel)</div>
+              <div class="an-result">Resultado: <b>194.681</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $657 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance del mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-181.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
-              <div class="ad-name">Beneficio del producto &mdash; Cómo funciona realmente (carrusel)</div>
-              <div class="ad-result">Resultado: <b>175.490</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $643 por 1.000 personas</div>
-              <div class="ad-why">Segundo en alcance, con el mejor costo de los dos.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-181.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
+              <div class="an-name">Beneficio del producto &mdash; Cómo funciona realmente (carrusel)</div>
+              <div class="an-result">Resultado: <b>175.490</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $643 por 1.000 personas</div>
+              <div class="an-why">Segundo en alcance, con el mejor costo de los dos.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- KENO 18+ -->
-      <article class="camp-card" style="--fam:#6B4F8C; --fam-ink:#6B4F8C;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Keno 18+</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;No disponible (sin flow)</span>
         </div>
         <div class="range-badge">Del 1 al 30 de noviembre de 2026 &mdash; marca nueva, sin flow de metas</div>
-        <div class="pause-banner" style="background:var(--info-tint); color:var(--info);">Variante de audiencia (18+) del Keno, reportada aparte del Keno original. No tiene presupuesto ni flow definidos todavía: solo se reporta lo real.</div>
+        <div class="pause-banner pause-banner--info">Variante de audiencia (18+) del Keno, reportada aparte del Keno original. No tiene presupuesto ni flow definidos todavía: solo se reporta lo real.</div>
 
         <div class="block-title">Presupuesto</div>
         <div class="ind-grid cols-2">
@@ -628,36 +567,36 @@
           <p>Marca nueva este mes: 561.517 personas alcanzadas a un CPM de $879, más alto que el Keno original ($673). Sin presupuesto ni flow definidos todavía, no hay objetivo de resultados de referencia.</p>
         </div>
 
-        <div class="block-title">Top anuncios por campaña <span style="font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-2);">(2 por objetivo, máx. 2 por fila)</span></div>
-        <div class="strategy-box" style="margin-top:0;">
+        <div class="block-title">Top anuncios por campaña <span class="bt-nota">(2 por objetivo, máx. 2 por fila)</span></div>
+        <div class="strategy-box strategy-box--anuncios">
           <span class="k">Top anuncios más efectivos</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-194.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Facilidad y acceso</span>
-              <div class="ad-name">Facilidad y acceso &mdash; Te lo explicamos (carrusel)</div>
-              <div class="ad-result">Resultado: <b>269.881</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $896 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-194.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Facilidad y acceso</span>
+              <div class="an-name">Facilidad y acceso &mdash; Te lo explicamos (carrusel)</div>
+              <div class="an-result">Resultado: <b>269.881</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $896 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance de esta marca.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-195.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
-              <div class="ad-name">Beneficio del producto &mdash; Cómo funciona realmente (carrusel)</div>
-              <div class="ad-result">Resultado: <b>139.192</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $868 por 1.000 personas</div>
-              <div class="ad-why">Segundo en alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-195.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (visibilidad de producto)</span>
+              <div class="an-name">Beneficio del producto &mdash; Cómo funciona realmente (carrusel)</div>
+              <div class="an-result">Resultado: <b>139.192</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $868 por 1.000 personas</div>
+              <div class="an-why">Segundo en alcance de esta marca.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- NUBANK -->
-      <article class="camp-card" style="--fam:#5A2EBF; --fam-ink:#5A2EBF;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">NuBank</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;$3.000.000 (hasta el 30 de dic)</span>
         </div>
@@ -667,7 +606,7 @@
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto (hasta 30 dic)</span><span class="ind-real mono">$3.000.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado</span><span class="ind-real mono">$1.412.729</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">47,1%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">47,1%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -694,40 +633,40 @@
         <div class="ads-section">
           <span class="k">Top 3 anuncios más efectivos</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-183.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Caliente &mdash; Bases de datos (fieles)</span>
-              <div class="ad-name">¿Tienes tarjeta de crédito?</div>
-              <div class="ad-result">Resultado: <b>220.425</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $681 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance de esta marca en el mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-183.jpg" alt="Anuncio">
+              <span class="an-public">Público: Caliente &mdash; Bases de datos (fieles)</span>
+              <div class="an-name">¿Tienes tarjeta de crédito?</div>
+              <div class="an-result">Resultado: <b>220.425</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $681 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance de esta marca en el mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-184.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Caliente &mdash; Bases de datos (fieles)</span>
-              <div class="ad-name">¿Tienes Nu y necesitas retirar?</div>
-              <div class="ad-result">Resultado: <b>176.109</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $645 por 1.000 personas</div>
-              <div class="ad-why">Segundo en alcance de esta marca en el mes.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-184.jpg" alt="Anuncio">
+              <span class="an-public">Público: Caliente &mdash; Bases de datos (fieles)</span>
+              <div class="an-name">¿Tienes Nu y necesitas retirar?</div>
+              <div class="an-result">Resultado: <b>176.109</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $645 por 1.000 personas</div>
+              <div class="an-why">Segundo en alcance de esta marca en el mes.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-185.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Caliente &mdash; Bases de datos (fieles, story)</span>
-              <div class="ad-name">Retira tu plata en Gana</div>
-              <div class="ad-result">Resultado: <b>77.682</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $772 por 1.000 personas</div>
-              <div class="ad-why">Completa el Top 3 de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-185.jpg" alt="Anuncio">
+              <span class="an-public">Público: Caliente &mdash; Bases de datos (fieles, story)</span>
+              <div class="an-name">Retira tu plata en Gana</div>
+              <div class="an-result">Resultado: <b>77.682</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $772 por 1.000 personas</div>
+              <div class="an-why">Completa el Top 3 de esta marca.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- ADULTO MAYOR -->
-      <article class="camp-card" style="--fam:#C98A1F; --fam-ink:#C98A1F;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Adulto Mayor</span>
-            <span class="status-pill paused"><span class="dot"></span>Pausada</span>
+            <span class="ad-estado ad-estado--pendiente">Pausada</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;$2.000.000 por 10 días</span>
         </div>
@@ -737,7 +676,7 @@
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto (10 días)</span><span class="ind-real mono">$2.000.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado (final)</span><span class="ind-real mono">$1.867.807</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">93,4%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">93,4%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -764,24 +703,24 @@
         <div class="ads-section">
           <span class="k">Anuncio más efectivo</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-186.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (visibilidad)</span>
-              <div class="ad-name">Video &mdash; Hoy iniciamos</div>
-              <div class="ad-result">Resultado: <b>344.288</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $649 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance de esta marca esta semana.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-186.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (visibilidad)</span>
+              <div class="an-name">Video &mdash; Hoy iniciamos</div>
+              <div class="an-result">Resultado: <b>344.288</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $649 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance de esta marca esta semana.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- RIFAZO -->
-      <article class="camp-card" style="--fam:#D9534F; --fam-ink:#D9534F;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Rifazo</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;$10.000.000 (hasta el 30 de dic)</span>
         </div>
@@ -791,7 +730,7 @@
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto (hasta 30 dic)</span><span class="ind-real mono">$10.000.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado</span><span class="ind-real mono">$4.475.998</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">44,8%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">44,8%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -815,36 +754,36 @@
           <p>Marca nueva desde el 3 de nov: en el mes alcanzó a 1.675.850 personas a un CPM de $818, con 44,8% del presupuesto ejecutado (vigente hasta el 30 de dic). Sin flow de metas todavía, no hay objetivo de resultados de referencia.</p>
         </div>
 
-        <div class="block-title">Top anuncios por campaña <span style="font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-2);">(2 por objetivo, máx. 2 por fila)</span></div>
-        <div class="strategy-box" style="margin-top:0;">
+        <div class="block-title">Top anuncios por campaña <span class="bt-nota">(2 por objetivo, máx. 2 por fila)</span></div>
+        <div class="strategy-box strategy-box--anuncios">
           <span class="k">Top anuncios más efectivos</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-187.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (todos)</span>
-              <div class="ad-name">Estrena un iPhone 18 Pro Max</div>
-              <div class="ad-result">Resultado: <b>455.206</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $836 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-187.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (todos)</span>
+              <div class="an-name">Estrena un iPhone 18 Pro Max</div>
+              <div class="an-result">Resultado: <b>455.206</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $836 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance de esta marca.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-198.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Advantage (todos)</span>
-              <div class="ad-name">Consigue rifazo por 2.000</div>
-              <div class="ad-result">Resultado: <b>295.958</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $788 por 1.000 personas</div>
-              <div class="ad-why">Segundo en alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-198.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Advantage (todos)</span>
+              <div class="an-name">Consigue rifazo por 2.000</div>
+              <div class="an-result">Resultado: <b>295.958</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $788 por 1.000 personas</div>
+              <div class="an-why">Segundo en alcance de esta marca.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- SERVICIO QR -->
-      <article class="camp-card" style="--fam:#2B8A3E; --fam-ink:#2B8A3E;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Servicio QR</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;$15.000.000 (hasta el 30 de dic)</span>
         </div>
@@ -854,7 +793,7 @@
         <div class="ind-grid cols-3">
           <div class="ind-box"><span class="ind-label">Presupuesto (hasta 30 dic)</span><span class="ind-real mono">$15.000.000</span></div>
           <div class="ind-box"><span class="ind-label">Gastado acumulado</span><span class="ind-real mono">$5.917.698</span></div>
-          <div class="ind-box"><span class="ind-label">% ejecutado</span><span class="ind-real mono">39,4%</span></div>
+          <div class="ind-box ind-box--on"><span class="ind-label">% ejecutado</span><span class="ind-real mono">39,4%</span></div>
         </div>
 
         <div class="block-title">Metas y cumplimiento</div>
@@ -878,41 +817,41 @@
           <p>Marca nueva desde el 3 de nov: cierra el mes con apenas 206.690 personas alcanzadas (casi sin crecimiento desde el 20 de nov) a un CPM de $4.970, el más alto de todas las marcas &mdash; audiencia muy chica y específica (comercios con cobro por QR). El gasto siguió entrando ($5,92M ya, 39,4% del presupuesto) pero el alcance prácticamente no creció: conviene revisar la segmentación cuanto antes. Sin flow de metas todavía, no hay objetivo de resultados de referencia.</p>
         </div>
 
-        <div class="block-title">Top anuncios por campaña <span style="font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-2);">(2 por objetivo, máx. 2 por fila)</span></div>
-        <div class="strategy-box" style="margin-top:0;">
+        <div class="block-title">Top anuncios por campaña <span class="bt-nota">(2 por objetivo, máx. 2 por fila)</span></div>
+        <div class="strategy-box strategy-box--anuncios">
           <span class="k">Top anuncios más efectivos</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-199.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Comercios (pago con QR)</span>
-              <div class="ad-name">Vas a pagar, hazlo con QR</div>
-              <div class="ad-result">Resultado: <b>95.723</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $4.656 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-199.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Comercios (pago con QR)</span>
+              <div class="an-name">Vas a pagar, hazlo con QR</div>
+              <div class="an-result">Resultado: <b>95.723</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $4.656 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance de esta marca.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-189.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Comercios (pago con QR)</span>
-              <div class="ad-name">Pagar con QR en tu punto de venta</div>
-              <div class="ad-result">Resultado: <b>80.811</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $3.777 por 1.000 personas</div>
-              <div class="ad-why">Segundo en alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-189.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Comercios (pago con QR)</span>
+              <div class="an-name">Pagar con QR en tu punto de venta</div>
+              <div class="an-result">Resultado: <b>80.811</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $3.777 por 1.000 personas</div>
+              <div class="an-why">Segundo en alcance de esta marca.</div>
             </div>
           </div>
         </div>
       </article>
 
       <!-- TRANSFERIMOS -->
-      <article class="camp-card" style="--fam:#B2601F; --fam-ink:#B2601F;">
+      <article class="camp-card">
         <div class="camp-head">
           <span class="camp-name-row">
             <span class="camp-name">Transferimos</span>
-            <span class="status-pill live"><span class="dot"></span>Activa</span>
+            <span class="ad-estado ad-estado--ok">Activa</span>
           </span>
           <span class="camp-invest"><span class="lbl">Presupuesto</span>&nbsp;No disponible (sin flow)</span>
         </div>
         <div class="range-badge">Del 26 al 30 de noviembre de 2026 &mdash; marca nueva, sin flow de metas</div>
-        <div class="pause-banner" style="background:var(--info-tint); color:var(--info);">Marca nueva, arrancó el 26 de noviembre. No tiene presupuesto ni flow definidos todavía: solo se reporta lo real.</div>
+        <div class="pause-banner pause-banner--info">Marca nueva, arrancó el 26 de noviembre. No tiene presupuesto ni flow definidos todavía: solo se reporta lo real.</div>
 
         <div class="block-title">Presupuesto</div>
         <div class="ind-grid cols-2">
@@ -941,38 +880,41 @@
           <p>Marca nueva desde el 26 de nov: en 5 días alcanzó a 188.418 personas a un CPM de $993. Sin presupuesto ni flow definidos todavía, no hay objetivo de resultados de referencia.</p>
         </div>
 
-        <div class="block-title">Top anuncios por campaña <span style="font-weight:500; text-transform:none; letter-spacing:0; color:var(--ink-2);">(2 por objetivo, máx. 2 por fila)</span></div>
-        <div class="strategy-box" style="margin-top:0;">
+        <div class="block-title">Top anuncios por campaña <span class="bt-nota">(2 por objetivo, máx. 2 por fila)</span></div>
+        <div class="strategy-box strategy-box--anuncios">
           <span class="k">Top anuncios más efectivos</span>
           <div class="ads-grid">
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-196.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Aliados (story)</span>
-              <div class="ad-name">Aliado Gana &mdash; Señor</div>
-              <div class="ad-result">Resultado: <b>146.439</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $995 por 1.000 personas</div>
-              <div class="ad-why">El anuncio con más alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-196.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Aliados (story)</span>
+              <div class="an-name">Aliado Gana &mdash; Señor</div>
+              <div class="an-result">Resultado: <b>146.439</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $995 por 1.000 personas</div>
+              <div class="an-why">El anuncio con más alcance de esta marca.</div>
             </div>
-            <div class="ad-card">
-              <img class="ad-thumb" src="../assets/img/acumulado-197.jpg" alt="Anuncio">
-              <span class="ad-public">Público: Frío &mdash; Aliados (story)</span>
-              <div class="ad-name">Aliado Gana &mdash; Señora</div>
-              <div class="ad-result">Resultado: <b>57.946</b> personas alcanzadas</div>
-              <div class="ad-cpr">CPM: $992 por 1.000 personas</div>
-              <div class="ad-why">Segundo en alcance de esta marca.</div>
+            <div class="an-card">
+              <img class="an-thumb" src="../assets/img/acumulado-197.jpg" alt="Anuncio">
+              <span class="an-public">Público: Frío &mdash; Aliados (story)</span>
+              <div class="an-name">Aliado Gana &mdash; Señora</div>
+              <div class="an-result">Resultado: <b>57.946</b> personas alcanzadas</div>
+              <div class="an-cpr">CPM: $992 por 1.000 personas</div>
+              <div class="an-why">Segundo en alcance de esta marca.</div>
             </div>
           </div>
         </div>
       </article>
 
     </div>
+  </div>
   </section>
+</main>
 
-    <footer>
+<footer class="ad-foot">
+  <div class="ad-foot__in ac-pie">
     <span>ADCOM &middot; Reporte Acumulado de Pauta &middot; Datos reales del 1 al 30 de noviembre de 2026 (act_1497284188840551 Gana &middot; act_480041201276101 Loti Colombia)</span>
     <span>Generado 2026-11-30 &middot; Responsable: equipo de medios pagos ADCOM</span>
-  </footer>
-
-</div>
+    <span>Adcom &middot; &Aacute;rea digital</span>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,0 +1,3 @@
+# gana
+
+@AGENTS.md

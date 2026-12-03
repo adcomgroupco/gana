@@ -1,335 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gana y Loti | Avance de pauta</title>
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-
-  :root {
-    color-scheme: light;
-    --bg:        #F7F7F8;
-    --surface:   #FFFFFF;
-    --surface-2: #F0F0EF;
-    --ink:       #111111;
-    --ink-2:     #47484A;
-    --muted:     #7A7B7D;
-    --line:      #E7E7E7;
-    --line-2:    #ECECEE;
-    --accent:    #FFC000;
-    --accent-ink:#111111;
-    --good:      #1E7A34;  --good-tint: #E3F3E6;
-    --warn:      #A15400;  --warn-tint: #FBEBD6;
-    --bad:       #B42318;  --bad-tint:  #FBE4E1;
-    --info:      #1849A9;  --info-tint: #E3EBFB;
-    --shadow: 0 1px 2px rgba(17,17,17,0.05), 0 6px 18px -10px rgba(17,17,17,0.14);
+  /* Avance de pauta (Gana y Loti) · solo lo particular de esta página.
+     Componentes y tokens: assets/css/adcom-v2.css. Las clases de abajo las usa el JS que pinta
+     el plan y las campañas: no se renombran. */
+  :root{
+    --muted:var(--tinta-suave);         /* el JS lo usa en estilos en línea */
+    /* series del sistema (mismos valores que assets/ds/adcom-dash.css) */
+    --s-meta:#3b5bc9;
+    --s-google:#e3a600;
+    --s-tiktok:#1c8c83;
+    --s-prog:#7457c4;
+    --s-organico:#8a8a84;
+    --s-otro:#c4c1b8;
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg:        #131313;
-      --surface:   #1C1C1C;
-      --surface-2: #242424;
-      --ink:       #F7F7F8;
-      --ink-2:     #C9C9CB;
-      --muted:     #98999B;
-      --line:      #2E2E2E;
-      --line-2:    #383838;
-      --accent:    #FFC000;
-      --accent-ink:#111111;
-      --good:      #4ADE80;  --good-tint: #123420;
-      --warn:      #F5A623;  --warn-tint: #3A2A10;
-      --bad:       #FF6B6B;  --bad-tint:  #3A1A1A;
-      --info:      #6FA8FF;  --info-tint: #16233D;
-      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 24px -12px rgba(0,0,0,0.55);
-    }
+  .av-portada{padding-block:clamp(48px,7vw,96px) var(--space-10)}
+  .av-portada h1{margin:var(--space-4) 0 0;max-width:20ch;font-size:clamp(40px,6vw,72px);line-height:1.04;letter-spacing:-.035em}
+  .av-sub{margin:var(--space-6) 0 0;max-width:68ch;font-size:18px;line-height:1.6;color:var(--tinta-secundaria)}
+  .av-meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-8);margin:var(--space-6) 0 0;font-size:15px;color:var(--tinta-secundaria)}
+  .av-meta strong{color:var(--sumi)}
+  .av-meta span{overflow-wrap:anywhere}
+  .mono{font-variant-numeric:tabular-nums}
+  .ad-sec-cab p strong{color:var(--sumi)}
+  .av-subcab{margin-block-start:var(--space-16)}
+
+  /* títulos de bloque y separadores */
+  .section-title{margin:var(--space-16) 0 var(--space-2);font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em}
+  .section-sub{max-width:68ch;margin:0 0 var(--space-6);font-size:16px;line-height:1.6;color:var(--tinta-secundaria)}
+  .section-sub strong{color:var(--sumi)}
+  .av-cuenta{margin:0 0 var(--space-2)}
+  .av-h-cuenta{margin:var(--space-2) 0 var(--space-4);font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.025em}
+  .av-sep{margin:var(--space-16) 0 var(--space-12);border-top:1px solid var(--piedra)}
+  .av-fig-t{margin:0 0 var(--space-2);font-size:19px;line-height:1.3;color:var(--sumi)}
+
+  /* cifras de la cuenta */
+  .ad-kpis{margin-block-end:var(--space-8)}
+  .av-kpi-nota{font-family:var(--font-body);font-size:14px;font-weight:400;letter-spacing:0;color:var(--tinta-suave)}
+  .plan-summary+[id]{margin-top:var(--space-12)}
+
+  /* reparto por familia: barra apilada con las series del sistema */
+  .share-card{display:flex;flex-direction:column;gap:var(--space-2);margin:var(--space-8) 0}
+  .share-bar{display:flex;height:32px;border:1px solid var(--sumi);background:var(--crema);overflow:hidden}
+  .share-seg{display:block;min-width:0;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;line-height:30px;text-align:center;color:var(--papel);border-right:1px solid var(--papel)}
+  .share-seg:last-child{border-right:0}
+  .share-seg--oscuro{color:var(--sumi)}
+  .share-key{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);font-size:14px;color:var(--tinta-secundaria)}
+  .share-key span{display:inline-flex;align-items:center;gap:6px}
+  .share-key i,.chart-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+
+  /* plan por familia (lo pinta el JS) */
+  .plan-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));background:var(--papel);border-top:1px solid var(--piedra);border-left:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .plan-card{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;padding:var(--space-6);border-right:1px solid var(--piedra);border-bottom:1px solid var(--piedra)}
+  .plan-card .fam-tag-row{display:flex;align-items:center;justify-content:space-between}
+  .tag{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:1px 10px;background:var(--papel);border:1px solid var(--piedra-borde);border-radius:var(--radius-pill);font-size:13px;font-weight:500;line-height:1.3;color:var(--sumi)}
+  .tag .dot{width:8px;height:8px;border-radius:50%;background:var(--sumi);flex:none}
+  .tag.gana .dot{background:var(--s-meta,var(--sumi))}
+  .tag.placa .dot{background:var(--s-tiktok,var(--sumi))}
+  .tag.raspa .dot{background:var(--s-prog,var(--sumi))}
+  .plan-pct{font-family:var(--font-display);font-size:clamp(28px,3vw,36px);font-weight:300;line-height:1.1;letter-spacing:-.03em;color:var(--sumi)}
+  .plan-bar-track{position:relative;height:12px;background:var(--crema);border:1px solid var(--piedra)}
+  .plan-bar-fill{height:100%;background:var(--sumi)}
+  .plan-pct-label{font-size:13px;line-height:1.45;color:var(--tinta-suave)}
+
+  /* estados: siempre color + forma + texto (● bien, ◆ medio, ▲ mal) */
+  .plan-pct.critical,.c-cost .val.flag-critical,.b-value.flag-critical,.verdict.critical,.c-meta.pace-line strong.critical{color:var(--neg)}
+  .plan-pct.good,.c-cost .val.flag-good,.b-value.flag-good,.verdict.good,.c-meta.pace-line strong.good{color:var(--pos)}
+  .plan-pct.critical::before,.c-cost .val.flag-critical::before,.b-value.flag-critical::before,.verdict.critical::before,.c-meta.pace-line strong.critical::before{content:"▲ ";font-size:.7em;vertical-align:.1em}
+  .plan-pct.good::before,.c-cost .val.flag-good::before,.b-value.flag-good::before,.verdict.good::before,.c-meta.pace-line strong.good::before{content:"● ";font-size:.7em;vertical-align:.1em}
+  .plan-bar-fill.critical,.bar-fill.critical,.pace-fill.critical{background:var(--neg)}
+  .plan-bar-fill.good,.bar-fill.good,.pace-fill.good{background:var(--pos)}
+
+  /* familias y campañas (lo pinta el JS) */
+  section.family{margin-block-start:var(--space-12)}
+  section.family:first-child{margin-block-start:0}
+  .family-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);margin-bottom:var(--space-2)}
+  .family-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4)}
+  section.family h2,section.family h3{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.015em;color:var(--sumi)}
+  .family-spend{font-size:14px;color:var(--tinta-secundaria)}
+  .family-spend .mono{font-weight:500;color:var(--sumi)}
+  .family-note{max-width:72ch;margin:var(--space-2) 0 var(--space-4);font-size:16px;line-height:1.6;color:var(--tinta-secundaria)}
+  .family-note strong{color:var(--sumi)}
+  .campaign-list{background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .campaign{display:flex;gap:var(--space-4);padding:var(--space-6);border-bottom:1px solid var(--piedra)}
+  .campaign:last-child{border-bottom:0}
+  .campaign.paused{background:var(--washi)}
+  .c-thumb{width:56px;height:56px;flex:none;object-fit:cover;background:var(--crema);border:1px solid var(--piedra);border-radius:var(--radius-card)}
+  .c-thumb.placeholder{display:flex;align-items:center;justify-content:center;padding:4px;font-size:11px;line-height:1.2;text-align:center;color:var(--tinta-suave)}
+  .c-body{display:flex;flex:1;flex-direction:column;gap:var(--space-4);min-width:0}
+  .c-top{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto auto;align-items:center;gap:10px var(--space-6)}
+  .c-name{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .c-name .n{font-family:var(--font-display);font-size:18px;font-weight:500;line-height:1.25;color:var(--sumi);overflow-wrap:anywhere}
+  .c-name .obj{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--tinta-suave)}
+  .pill{padding:1px 10px;border:1px solid var(--piedra-borde);border-radius:var(--radius-pill);font-size:12px;line-height:1.5;color:var(--tinta-secundaria);white-space:nowrap}
+  .pill.date{background:var(--crema);border-color:var(--crema)}
+  .c-result{min-width:122px;text-align:right}
+  .c-result .val{font-family:var(--font-display);font-size:24px;font-weight:300;line-height:1.15;letter-spacing:-.02em;color:var(--sumi)}
+  .c-result .lbl,.c-cost .lbl{margin-top:2px;font-size:13px;color:var(--tinta-suave)}
+  .c-cost{min-width:104px;text-align:right}
+  .c-cost .val{font-size:17px;font-weight:500;color:var(--sumi)}
+  .delta{display:inline-block;margin-left:4px;padding:0 6px;border:1px solid currentColor;border-radius:var(--radius-pill);font-size:11px;font-weight:500;white-space:nowrap;vertical-align:middle}
+  .delta.good{color:var(--pos)}
+  .delta.bad{color:var(--neg)}
+  .vs-prev{font-size:12px;color:var(--tinta-suave)}
+  .c-extra{min-width:96px;font-size:13px;line-height:1.5;text-align:right;color:var(--tinta-secundaria)}
+  .c-meta-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-2) var(--space-6);padding-top:var(--space-4);border-top:1px solid var(--piedra)}
+  .c-meta{font-size:14px;line-height:1.55;color:var(--tinta-secundaria)}
+  .c-meta .k{display:block;margin-bottom:2px;font-size:13px;font-weight:500;color:var(--sumi)}
+  .c-meta.plan-line .verdict{font-weight:500}
+  .c-meta.pace-line{grid-column:1/-1}
+  .c-meta.pace-line strong{font-weight:500;color:var(--sumi)}
+  .c-pace{display:flex;grid-column:1/-1;align-items:center;gap:var(--space-4);padding-top:var(--space-2)}
+  .c-pace .pace-track{position:relative;flex:1;height:10px;background:var(--crema);border:1px solid var(--piedra)}
+  .c-pace .pace-fill{height:100%;background:var(--sumi)}
+  .c-pace .pace-label{min-width:230px;font-size:13px;text-align:right;white-space:nowrap;color:var(--tinta-suave)}
+  .c-pace .pace-label strong{font-weight:500;color:var(--sumi)}
+  .paused-note{font-size:13px;color:var(--tinta-suave)}
+  .c-insight{display:flex;grid-column:1/-1;align-items:flex-start;gap:var(--space-4);margin-top:2px;padding:var(--space-2) var(--space-4);background:var(--crema);border-radius:var(--radius-card)}
+  .c-insight .k{flex:none;padding-top:1px;font-size:13px;font-weight:500;color:var(--sumi)}
+  .c-insight p{margin:0;font-size:14px;line-height:1.55;color:var(--tinta-secundaria)}
+  .c-insight p strong{color:var(--sumi)}
+  .campaign.paused .c-insight{background:var(--papel);border:1px solid var(--piedra)}
+
+  /* gráfico de barras de costo */
+  .chart-card{margin-top:var(--space-8);padding:var(--space-6);background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel)}
+  .chart-card h3{margin:0 0 4px;font-size:19px;line-height:1.3}
+  .chart-card .chart-sub{margin-bottom:var(--space-4);font-size:14px;line-height:1.5;color:var(--tinta-suave)}
+  .bar-row{display:grid;grid-template-columns:260px minmax(0,1fr) 100px;align-items:center;gap:var(--space-4);padding:var(--space-2) 0}
+  .bar-row .b-label{overflow:hidden;font-size:14px;text-overflow:ellipsis;white-space:nowrap;color:var(--tinta-secundaria)}
+  .bar-track{position:relative;height:16px;background:var(--crema);border:1px solid var(--piedra)}
+  .bar-fill{position:absolute;inset:0 auto 0 0;background:var(--sumi)}
+  .bar-row .b-value{font-size:14px;font-weight:500;text-align:right;color:var(--sumi)}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin-top:var(--space-4);font-size:13px;color:var(--tinta-suave)}
+  .chart-legend span{display:inline-flex;align-items:center;gap:6px}
+
+  /* conclusiones (histórico) */
+  .insights{background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .insight{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-2) var(--space-4);padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--piedra)}
+  .insight:last-child{border-bottom:0}
+  .insight .stripe{display:none}
+  .insight .badge{flex:none;margin-top:2px;padding:1px 10px;border:1px solid var(--piedra-borde);border-radius:var(--radius-pill);font-size:13px;font-weight:500;line-height:1.4;white-space:nowrap;color:var(--tinta-secundaria)}
+  .insight.good .badge{border-color:currentColor;color:var(--pos)}
+  .insight.good .badge::before{content:"● "}
+  .insight.critical .badge,.insight.bad .badge{border-color:currentColor;color:var(--neg)}
+  .insight.critical .badge::before,.insight.bad .badge::before{content:"▲ "}
+  .insight p{flex:1 1 320px;margin:0;font-size:15px;line-height:1.6;color:var(--tinta-secundaria)}
+  .insight p strong,.insight p .mono{color:var(--sumi)}
+
+  /* anuncios destacados */
+  .ads-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));background:var(--papel);border-top:1px solid var(--piedra);border-left:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .an-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);min-width:0;padding:var(--space-6);border-right:1px solid var(--piedra);border-bottom:1px solid var(--piedra)}
+  .an-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .an-card .name{font-family:var(--font-display);font-size:17px;font-weight:500;line-height:1.3;color:var(--sumi)}
+  .an-card .stat{font-size:14px;line-height:1.55;color:var(--tinta-secundaria)}
+  .an-card .stat strong{color:var(--sumi)}
+
+  /* decisiones */
+  .decisions{background:var(--papel);border:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .decision{display:flex;flex-direction:column;gap:6px;padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--piedra)}
+  .decision:last-child{border-bottom:0}
+  .decision .action{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-2);font-family:var(--font-display);font-size:18px;font-weight:500;line-height:1.35;color:var(--sumi)}
+  .prio-pill{flex:none;padding:0 10px;border:1px solid currentColor;border-radius:var(--radius-pill);font-family:var(--font-body);font-size:12px;font-weight:500;line-height:1.6}
+  .prio-pill.p1{color:var(--neg)}
+  .prio-pill.p1::before{content:"▲ "}
+  .prio-pill.p2{color:var(--warn)}
+  .prio-pill.p2::before{content:"◆ "}
+  .prio-pill.p3{color:var(--tinta-secundaria)}
+  .prio-pill.p3::before{content:"● "}
+  .horizon{margin-left:auto;font-family:var(--font-body);font-size:13px;font-weight:400;white-space:nowrap;color:var(--tinta-suave)}
+  .decision .desc{margin:0;font-size:15px;line-height:1.55;color:var(--tinta-secundaria)}
+  .decision .evidence{font-size:14px;line-height:1.55;color:var(--tinta-secundaria)}
+  .decision .evidence .k{font-weight:500;color:var(--sumi)}
+
+  /* metodología */
+  .method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));margin-bottom:var(--space-8);background:var(--papel);border-top:1px solid var(--piedra);border-left:1px solid var(--piedra);border-radius:var(--radius-panel);overflow:hidden}
+  .method-cell{min-width:0;padding:var(--space-4) var(--space-6);border-right:1px solid var(--piedra);border-bottom:1px solid var(--piedra)}
+  .method-cell .k{display:block;margin-bottom:4px;font-size:13px;color:var(--tinta-suave)}
+  .method-cell .v{font-size:15px;line-height:1.55;color:var(--sumi);overflow-wrap:anywhere}
+  .limitations{display:flex;flex-direction:column;gap:var(--space-2);max-width:80ch;margin:0;padding:0;list-style:none}
+  .limitations li{position:relative;padding-left:18px;font-size:15px;line-height:1.6;color:var(--tinta-secundaria)}
+  .limitations li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--sumi)}
+
+  .av-pie span{overflow-wrap:anywhere}
+
+  @media (max-width:700px){
+    .c-top{grid-template-columns:minmax(0,1fr)}
+    .c-result,.c-cost,.c-extra{min-width:0;text-align:left}
+    .c-meta-row{grid-template-columns:minmax(0,1fr)}
+    .campaign{flex-direction:column;padding:var(--space-4)}
+    .c-pace{flex-wrap:wrap}
+    .c-pace .pace-label{min-width:0;white-space:normal;text-align:left}
+    .c-insight{flex-direction:column;gap:4px}
+    .bar-row{grid-template-columns:minmax(0,1fr) auto}
+    .bar-row .b-label{grid-column:1/-1;white-space:normal}
+    .chart-card,.plan-card,.an-card{padding:var(--space-4)}
+    .decision,.insight,.method-cell{padding:var(--space-4)}
+    .horizon{margin-left:0}
   }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg:        #131313;
-    --surface:   #1C1C1C;
-    --surface-2: #242424;
-    --ink:       #F7F7F8;
-    --ink-2:     #C9C9CB;
-    --muted:     #98999B;
-    --line:      #2E2E2E;
-    --line-2:    #383838;
-    --accent:    #FFC000;
-    --accent-ink:#111111;
-    --good:      #4ADE80;  --good-tint: #123420;
-    --warn:      #F5A623;  --warn-tint: #3A2A10;
-    --bad:       #FF6B6B;  --bad-tint:  #3A1A1A;
-    --info:      #6FA8FF;  --info-tint: #16233D;
-    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 24px -12px rgba(0,0,0,0.55);
-  }
-
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Poppins", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 24px 100px; }
-  h1, h2, h3 { margin: 0; text-wrap: balance; }
-  .mono { font-variant-numeric: tabular-nums; }
-  a { color: inherit; }
-
-  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-  .kicker .bar { width: 14px; height: 5px; border-radius: 2px; background: var(--accent); flex-shrink: 0; }
-
-  .cover { padding: 36px 0 32px; border-bottom: 1px solid var(--line); margin-bottom: 40px; display: flex; flex-direction: column; gap: 16px; }
-  .cover-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-  .cover-brand .sq { width: 16px; height: 16px; background: var(--accent); border-radius: 4px; }
-  .cover h1 { font-size: clamp(28px, 4.2vw, 44px); font-weight: 800; letter-spacing: -0.01em; }
-  .cover-sub { font-size: 15px; color: var(--ink-2); max-width: 62ch; line-height: 1.55; }
-  .cover-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 13px; color: var(--ink-2); }
-  .cover-meta strong { color: var(--ink); font-weight: 600; }
-
-  .section { margin-bottom: 56px; }
-  .section-head { max-width: 74ch; margin-bottom: 20px; }
-  .section-head h2 { font-size: clamp(19px, 2.2vw, 24px); font-weight: 700; letter-spacing: -0.005em; }
-  .section-head p { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin: 8px 0 0; }
-
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 8px; }
-  .kpi { background: var(--surface); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 6px; }
-  .kpi .label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-  .kpi .value { font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
-  .kpi .sub { font-size: 12px; color: var(--ink-2); }
-
-  .exec-list { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-  .exec-list li { background: var(--surface); padding: 14px 18px; display: flex; gap: 12px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
-  .exec-list li .num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-2); color: var(--ink); font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-  .exec-list strong { color: var(--ink); font-weight: 600; }
-  .reading { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 12px; padding: 16px 20px; font-size: 14px; line-height: 1.65; color: var(--ink); box-shadow: var(--shadow); }
-  .reading .k { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-
-  .account-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 10px; border-radius: 999px; background: var(--surface-2); font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 14px; }
-  .account-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-
-  .plan-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-  .plan-card { background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
-  .plan-card .fam-tag-row { display: flex; align-items: center; justify-content: space-between; }
-  .plan-bar-track { height: 8px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
-  .plan-bar-fill { height: 100%; border-radius: 5px; background: var(--accent); }
-  .plan-bar-fill.critical { background: var(--bad); }
-  .plan-bar-fill.good { background: var(--good); }
-  .plan-pct { font-size: 21px; font-weight: 800; }
-  .plan-pct.critical { color: var(--bad); }
-  .plan-pct.good { color: var(--good); }
-  .plan-pct-label { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-
-  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; background: var(--surface-2); color: var(--ink); }
-  .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-
-  section.family { margin-bottom: 36px; }
-  .family-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
-  .family-title-row { display: flex; align-items: center; gap: 10px; }
-  section.family h3 { font-size: 18px; font-weight: 700; }
-  .family-spend { font-size: 12.5px; color: var(--ink-2); }
-  .family-spend .mono { color: var(--ink); font-weight: 700; }
-  .family-note { font-size: 13.5px; color: var(--ink-2); max-width: 72ch; margin: 8px 0 16px; line-height: 1.55; }
-  .family-note strong { color: var(--ink); }
-
-  .campaign-list { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-  .campaign { background: var(--surface); padding: 16px 20px; display: flex; gap: 16px; }
-  .campaign.paused { background: var(--surface-2); }
-  .c-thumb { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line-2); flex-shrink: 0; background: var(--surface-2); }
-  .c-thumb.placeholder { display: flex; align-items: center; justify-content: center; font-size: 9.5px; color: var(--muted); text-align: center; padding: 4px; line-height: 1.3; }
-  .c-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
-  .c-top { display: grid; grid-template-columns: 1.4fr auto auto auto; gap: 10px 22px; align-items: center; }
-  .c-name { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .c-name .n { font-size: 14px; font-weight: 700; color: var(--ink); }
-  .c-name .obj { font-size: 11.5px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .pill { font-size: 10px; font-weight: 600; letter-spacing: 0.02em; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
-  .pill.date { background: var(--surface-2); color: var(--ink-2); }
-  .c-result { text-align: right; min-width: 122px; }
-  .c-result .val { font-size: 16px; font-weight: 700; color: var(--ink); }
-  .delta { display: inline-block; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 6px; margin-left: 4px; white-space: nowrap; vertical-align: middle; }
-  .delta.good { background: var(--good-tint); color: var(--good); }
-  .delta.bad { background: var(--bad-tint); color: var(--bad); }
-  .vs-prev { font-size: 9.5px; color: var(--muted); }
-  .c-result .lbl { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
-  .c-cost { text-align: right; min-width: 104px; }
-  .c-cost .val { font-size: 13.5px; font-weight: 700; }
-  .c-cost .val.flag-critical { color: var(--bad); }
-  .c-cost .val.flag-good { color: var(--good); }
-  .c-cost .lbl { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
-  .c-extra { text-align: right; font-size: 11.5px; color: var(--ink-2); line-height: 1.5; min-width: 96px; }
-  .c-meta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; padding-top: 9px; border-top: 1px dashed var(--line-2); }
-  .c-meta { font-size: 11.5px; line-height: 1.55; color: var(--ink-2); }
-  .c-meta .k { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
-  .c-meta.plan-line .verdict.critical { color: var(--bad); font-weight: 600; }
-  .c-meta.plan-line .verdict.good { color: var(--good); font-weight: 600; }
-  .c-meta.pace-line { grid-column: 1 / -1; }
-  .c-meta.pace-line strong { color: var(--ink); font-weight: 700; }
-  .c-meta.pace-line strong.critical { color: var(--bad); }
-  .c-meta.pace-line strong.good { color: var(--good); }
-  .paused-note { font-size: 11.5px; color: var(--muted); font-style: italic; }
-
-  .c-insight { grid-column: 1 / -1; display: flex; gap: 9px; align-items: flex-start; background: var(--surface-2); border-radius: 10px; padding: 9px 13px; margin-top: 2px; }
-  .c-insight .k { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); flex-shrink: 0; padding-top: 1px; }
-  .c-insight p { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--ink-2); }
-  .c-insight p strong { color: var(--ink); }
-  .campaign.paused .c-insight { background: var(--surface); border: 1px dashed var(--line-2); }
-
-  @media (max-width: 700px) {
-    .kpi-grid, .plan-summary { grid-template-columns: repeat(2, 1fr); }
-    .c-top { grid-template-columns: 1fr; text-align: left; }
-    .c-result, .c-cost, .c-extra { text-align: left; }
-    .c-meta-row { grid-template-columns: 1fr; }
-    .campaign { flex-direction: column; }
-  }
-
-  .chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 18px; margin-top: 18px; box-shadow: var(--shadow); }
-  .chart-card h4 { font-size: 13.5px; font-weight: 700; margin-bottom: 2px; }
-  .chart-card .chart-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 16px; }
-  .bar-row { display: grid; grid-template-columns: 200px 1fr 92px; align-items: center; gap: 12px; padding: 7px 0; }
-  .bar-row .b-label { font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bar-track { position: relative; height: 18px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
-  .bar-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--accent); }
-  .bar-fill.critical { background: var(--bad); }
-  .bar-fill.good { background: var(--good); }
-  .bar-row .b-value { font-size: 12px; text-align: right; font-weight: 700; }
-  .bar-row .b-value.flag-critical { color: var(--bad); }
-  .bar-row .b-value.flag-good { color: var(--good); }
-  .chart-legend { display: flex; gap: 18px; margin-top: 14px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
-  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .chart-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
-
-  .weekly-chart { display: flex; align-items: flex-end; gap: 14px; height: 150px; padding: 20px 4px 0; }
-  .week-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
-  .week-col .amt { font-size: 10px; font-weight: 700; color: var(--ink-2); white-space: nowrap; margin-bottom: 5px; }
-  .week-col .bar { width: 100%; max-width: 56px; border-radius: 5px 5px 0 0; background: var(--accent); min-height: 3px; }
-  .week-col .bar.partial { background: var(--info); opacity: 0.75; background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.25) 0 4px, transparent 4px 8px); }
-  .week-col .wk { font-size: 10.5px; color: var(--muted); margin-top: 6px; text-align: center; line-height: 1.3; }
-  .weekly-chart-legend { display: flex; gap: 18px; margin-top: 10px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
-  .weekly-chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .weekly-chart-legend i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
-  .share-card { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 8px; }
-  .share-bar { display: flex; height: 32px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
-  .share-seg { display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; color: #fff; white-space: nowrap; }
-  .share-key { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--ink-2); }
-  .share-key span { display: inline-flex; align-items: center; gap: 6px; }
-  .share-key i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
-
-  .insights { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-  .insight { background: var(--surface); padding: 15px 20px; display: flex; gap: 14px; align-items: flex-start; }
-  .insight .stripe { width: 4px; align-self: stretch; border-radius: 2px; flex-shrink: 0; }
-  .insight.good .stripe { background: var(--good); }
-  .insight.warn .stripe { background: var(--warn); }
-  .insight.bad .stripe { background: var(--bad); }
-  .insight.info .stripe { background: var(--info); }
-  .insight .badge { font-size: 9.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; flex-shrink: 0; margin-top: 2px; white-space: nowrap; }
-  .insight.good .badge { background: var(--good-tint); color: var(--good); }
-  .insight.warn .badge { background: var(--warn-tint); color: var(--warn); }
-  .insight.bad .badge { background: var(--bad-tint); color: var(--bad); }
-  .insight.info .badge { background: var(--info-tint); color: var(--info); }
-  .insight p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
-  .insight p strong { color: var(--ink); font-weight: 600; }
-  .insight p .mono { color: var(--ink); }
-
-  .ads-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-  .ad-card { background: var(--surface); padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
-  .ad-card .tag.good { background: var(--good-tint); color: var(--good); }
-  .ad-card .ad-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .ad-card .name { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.35; }
-  .ad-card .stat { font-size: 11.5px; color: var(--ink-2); line-height: 1.5; }
-  .ad-card .stat strong { color: var(--good); }
-
-  .decisions { display: flex; flex-direction: column; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-  .decision { background: var(--surface); padding: 12px 18px; display: flex; flex-direction: column; gap: 3px; }
-  .decision .action { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.4; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .prio-pill { flex-shrink: 0; font-size: 10px; font-weight: 800; letter-spacing: 0.03em; padding: 2px 7px; border-radius: 6px; }
-  .prio-pill.p1 { background: var(--bad-tint); color: var(--bad); }
-  .prio-pill.p2 { background: var(--warn-tint); color: var(--warn); }
-  .prio-pill.p3 { background: var(--info-tint); color: var(--info); }
-  .horizon { font-size: 9.5px; font-weight: 600; color: var(--muted); white-space: nowrap; margin-left: auto; text-transform: uppercase; letter-spacing: 0.04em; }
-  .decision .desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin: 0; }
-  .decision .evidence { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
-  .decision .evidence .k { font-weight: 700; color: var(--ink); }
-
-  .method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 16px; }
-  .method-cell { background: var(--surface); padding: 14px 18px; }
-  .method-cell .k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
-  .method-cell .v { font-size: 13px; color: var(--ink); line-height: 1.5; }
-  .limitations { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .limitations li { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; padding-left: 16px; position: relative; }
-  .limitations li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-
-  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 </style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Gana y Loti &middot; Avance de pauta</i></a>
+  </nav>
+</header>
 
-<div class="wrap">
-
-  <header class="cover">
-    <div class="cover-brand"><span class="sq"></span>ADCOM &middot; Meta Ads</div>
-    <h1>Avance de pauta</h1>
-    <p class="cover-sub">Seguimiento de inversión, resultado y cumplimiento de plan de las campañas activas en las dos cuentas publicitarias de Meta administradas por ADCOM para Gana y Loti Colombia.</p>
-    <div class="cover-meta">
+<main id="contenido" tabindex="-1">
+  <header class="ad-sec av-portada">
+    <div class="ad-wrap">
+      <p class="ad-eyebrow">ADCOM &middot; Meta Ads</p>
+      <h1>Avance de <span class="ad-hl">pauta</span></h1>
+      <p class="av-sub">Seguimiento de inversión, resultado y cumplimiento de plan de las campañas activas en las dos cuentas publicitarias de Meta administradas por ADCOM para Gana y Loti Colombia.</p>
+      <div class="av-meta">
       <span><strong>Periodo:</strong> Del 4 al 9 de noviembre de 2026</span>
       <span><strong>Actualizado:</strong> 9 de noviembre de 2026</span>
     </div>
+    </div>
   </header>
 
-  <section class="section">
-    <span class="account-tag"><span class="dot"></span>Cuenta Gana</span>
-    <div class="section-head">
+
+  <section class="ad-sec ad-sec--linea">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <p class="ad-eyebrow">Cuenta Gana</p>
       <h2>Inversión, entrega y ritmo de la semana</h2>
       <p>Del 4 al 9 de noviembre, Gana invirtió <strong>$12.071.246</strong> en toda la cuenta &mdash; más del doble que la semana anterior ($5.028.083, +140,1%). <strong>Gana</strong> (la familia) siguió siendo la línea dominante (51,7%, $6.234.092), aunque Tráfico_Retención_Bases de datos pasó a pausada al cierre tras otra semana de gasto. <strong>Always On</strong> volvió a tener sus 5 campañas activas (13,6%, $1.636.154): Goleador se reactivó. Aparecieron <strong>dos campañas nuevas</strong>: <strong>Rifazo_Alcance</strong> ($1.177.196, 9,8%) y <strong>Servicio QR_Alcance</strong> ($1.147.683, 9,5%, con un CPM muy por encima del resto de la cuenta), ninguna con flow ni presupuesto documentado. <strong>Adulto Mayor_Alcance</strong> ($1.189.907, 9,9%) ya lleva 13 días activa, 3 más de los 10 planeados, y acumula 87,1% de su presupuesto de $2.000.000. <strong>NuBank_Alcance</strong> ($395.687, 3,3%) lleva 20,4% de su presupuesto total. <strong>ARA_Alcance</strong> sigue pausada, sin gasto. <strong>Keno_Alcance</strong> ($290.527, 2,4%) sigue sin objetivo de costo.</p>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi"><div class="label">Inversión de la semana</div><div class="value mono">$12.071.246</div><div class="sub">COP · 13 campañas con gasto</div></div>
-      <div class="kpi"><div class="label">Impresiones</div><div class="value mono">11.435.256</div><div class="sub">Alcance combinado ≈7,7M</div></div>
-      <div class="kpi"><div class="label">Vistas de landing</div><div class="value mono">39.256</div><div class="sub">2 campañas de tráfico</div></div>
-      <div class="kpi"><div class="label">Leads / registros</div><div class="value mono">0</div><div class="sub">Sin leads ni registros nuevos en la semana</div></div>
+    <div class="ad-kpis">
+    <div class="ad-kpi ad-kpi--on"><div class="ad-kpi__l">Inversión de la semana</div><div class="ad-kpi__n mono">$12.071.246</div><div class="ad-kpi__m">COP · 13 campañas con gasto</div></div>
+      <div class="ad-kpi"><div class="ad-kpi__l">Impresiones</div><div class="ad-kpi__n mono">11.435.256</div><div class="ad-kpi__m">Alcance combinado ≈7,7M</div></div>
+      <div class="ad-kpi"><div class="ad-kpi__l">Vistas de landing</div><div class="ad-kpi__n mono">39.256</div><div class="ad-kpi__m">2 campañas de tráfico</div></div>
+      <div class="ad-kpi"><div class="ad-kpi__l">Leads / registros</div><div class="ad-kpi__n mono">0</div><div class="ad-kpi__m">Sin leads ni registros nuevos en la semana</div></div>
     </div>
 
     <div class="share-card">
-      <h4 style="font-size:12.5px; font-weight:700; color:var(--ink-2); letter-spacing:0.02em; text-transform:uppercase; margin:0 0 4px;">Reparto de la inversión por familia (4&ndash;9 de noviembre)</h4>
+      <h3 class="av-fig-t">Reparto de la inversión por familia (4&ndash;9 de noviembre)</h3>
       <div class="share-bar">
-        <div class="share-seg" style="width:51.7%; background:#B8862E;">Gana · 51,7%</div>
-        <div class="share-seg" style="width:13.6%; background:#3B6E91;">Always On · 13,6%</div>
-        <div class="share-seg" style="width:2.4%; background:#4A7A4A;">Keno_Alcance · 2,4%</div>
-        <div class="share-seg" style="width:3.3%; background:#2E8B8B;">NuBank_Alcance · 3,3%</div>
-        <div class="share-seg" style="width:9.9%; background:#8B5E2E;">Adulto Mayor_Alcance · 9,9%</div>
-        <div class="share-seg" style="width:9.8%; background:#7A3B91;">Rifazo_Alcance · 9,8%</div>
-        <div class="share-seg" style="width:9.5%; background:#B4423C;">Servicio QR_Alcance · 9,5%</div>
+        <div class="share-seg" style="width:51.7%; background:var(--s-meta);">Gana · 51,7%</div>
+        <div class="share-seg" style="width:13.6%; background:var(--s-tiktok);">Always On · 13,6%</div>
+        <div class="share-seg share-seg--oscuro" style="width:2.4%; background:var(--s-otro);">Keno_Alcance · 2,4%</div>
+        <div class="share-seg share-seg--oscuro" style="width:3.3%; background:var(--s-organico);">NuBank_Alcance · 3,3%</div>
+        <div class="share-seg share-seg--oscuro" style="width:9.9%; background:var(--s-google);">Adulto Mayor_Alcance · 9,9%</div>
+        <div class="share-seg" style="width:9.8%; background:var(--s-prog);">Rifazo_Alcance · 9,8%</div>
+        <div class="share-seg" style="width:9.5%; background:var(--sumi);">Servicio QR_Alcance · 9,5%</div>
       </div>
       <div class="share-key">
-        <span><i style="background:#B8862E"></i>Gana &mdash; $6.234.092</span>
-        <span><i style="background:#3B6E91"></i>Always On &mdash; $1.636.154</span>
-        <span><i style="background:#4A7A4A"></i>Keno_Alcance &mdash; $290.527</span>
-        <span><i style="background:#2E8B8B"></i>NuBank_Alcance &mdash; $395.687</span>
-        <span><i style="background:#8B5E2E"></i>Adulto Mayor_Alcance &mdash; $1.189.907</span>
-        <span><i style="background:#7A3B91"></i>Rifazo_Alcance &mdash; $1.177.196</span>
-        <span><i style="background:#B4423C"></i>Servicio QR_Alcance &mdash; $1.147.683</span>
+        <span><i style="background:var(--s-meta)"></i>Gana &mdash; $6.234.092</span>
+        <span><i style="background:var(--s-tiktok)"></i>Always On &mdash; $1.636.154</span>
+        <span><i style="background:var(--s-otro)"></i>Keno_Alcance &mdash; $290.527</span>
+        <span><i style="background:var(--s-organico)"></i>NuBank_Alcance &mdash; $395.687</span>
+        <span><i style="background:var(--s-google)"></i>Adulto Mayor_Alcance &mdash; $1.189.907</span>
+        <span><i style="background:var(--s-prog)"></i>Rifazo_Alcance &mdash; $1.177.196</span>
+        <span><i style="background:var(--sumi)"></i>Servicio QR_Alcance &mdash; $1.147.683</span>
       </div>
     </div>
 
     <div class="plan-summary" id="plan-summary" style="margin-top:12px;"></div>
+    </div>
   </section>
 
-  <section class="section">
-    <span class="account-tag"><span class="dot"></span>Cuenta Gana</span>
-    <div class="section-head">
+  <section class="ad-sec ad-sec--linea">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <p class="ad-eyebrow">Cuenta Gana</p>
       <h2>Diagnóstico por familia y campaña</h2>
     </div>
     <div id="families"></div>
+    </div>
   </section>
 
-  <section class="section">
-    <span class="account-tag"><span class="dot"></span>Cuenta Gana</span>
-    <div class="section-head">
+  <section class="ad-sec ad-sec--linea">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <p class="ad-eyebrow">Cuenta Gana</p>
       <h2>Anuncios más efectivos</h2>
       <p>Los anuncios con inversión suficiente para evaluarse y el mejor costo por resultado, del 4 al 9 de noviembre.</p>
     </div>
     <div class="ads-grid">
-      <div class="ad-card"><span class="tag good">Rifazo_Alcance (nueva)</span>
-        <div class="ad-body"><div class="name">&ldquo;Estrena un iphone 18 pro max&rdquo; (Copia)</div><div class="stat">12,9% del presupuesto de la campaña ($151.947 de $1.177.196) &middot; <strong>$0,90</strong> por persona alcanzada</div></div>
+      <div class="an-card"><span class="tag good">Rifazo_Alcance (nueva)</span>
+        <div class="an-body"><div class="name">&ldquo;Estrena un iphone 18 pro max&rdquo; (Copia)</div><div class="stat">12,9% del presupuesto de la campaña ($151.947 de $1.177.196) &middot; <strong>$0,90</strong> por persona alcanzada</div></div>
       </div>
-      <div class="ad-card"><span class="tag good">Adulto Mayor_Alcance</span>
-        <div class="ad-body"><div class="name">&ldquo;Hoy iniciamos&rdquo; (Video)</div><div class="stat">22,3% del presupuesto de la campaña ($266.010 de $1.189.907) &middot; <strong>$0,78</strong> por persona alcanzada</div></div>
+      <div class="an-card"><span class="tag good">Adulto Mayor_Alcance</span>
+        <div class="an-body"><div class="name">&ldquo;Hoy iniciamos&rdquo; (Video)</div><div class="stat">22,3% del presupuesto de la campaña ($266.010 de $1.189.907) &middot; <strong>$0,78</strong> por persona alcanzada</div></div>
       </div>
-      <div class="ad-card"><span class="tag good">Gana · Bases de datos (ya pausada)</span>
-        <div class="ad-body"><div class="name">&ldquo;Activa tu cuenta&rdquo; (Copia)</div><div class="stat">15,8% del presupuesto de la campaña ($295.784 de $1.866.549) &middot; <strong>$270,62</strong> por vista de landing &mdash; la campaña pasó a pausada al cierre</div></div>
+      <div class="an-card"><span class="tag good">Gana · Bases de datos (ya pausada)</span>
+        <div class="an-body"><div class="name">&ldquo;Activa tu cuenta&rdquo; (Copia)</div><div class="stat">15,8% del presupuesto de la campaña ($295.784 de $1.866.549) &middot; <strong>$270,62</strong> por vista de landing &mdash; la campaña pasó a pausada al cierre</div></div>
       </div>
     </div>
 
-    <div class="section-head" style="margin-top:28px;">
-      <h2>Decisiones priorizadas</h2>
+    <div class="ad-sec-cab av-subcab">
+      <h2>Decisiones <span class="ad-hl">priorizadas</span></h2>
       <p>Decisiones sobre públicos, inversión y anuncios, sustentadas con datos del 4 al 9 de noviembre.</p>
     </div>
     <div class="decisions">
@@ -349,65 +319,71 @@
         <div class="evidence"><span class="k">Evidencia:</span> Adulto Mayor_Alcance acumula $1.741.645 (87,1% de su presupuesto de $2.000.000) en 13 días, 3 más de los 10 planeados originalmente.</div>
       </div>
     </div>
+    </div>
   </section>
 
-  <section class="section">
-    <span class="account-tag"><span class="dot"></span>Cuenta Loti Colombia</span>
-    <div class="section-head">
+  <section class="ad-sec ad-sec--linea">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <p class="ad-eyebrow">Cuenta Loti Colombia</p>
       <h2>Inversión, entrega y ritmo de la semana</h2>
       <p>El presupuesto de Loti corre del <strong>21 de agosto</strong> al <strong>30 de septiembre</strong> y ya está vencido. Del 4 al 9 de noviembre, el gasto casi se duplicó: Loti gastó <strong>$2.167.811</strong> (+89,9% frente a $1.141.793 la semana anterior). Hubo un cambio estructural: la campaña Tráfico_Retención_Compradores activos (mismo ID de siempre) se renombró a <strong>Tráfico_Activación_Público nuevo</strong>, y el 6 de noviembre se creó una campaña nueva con el nombre anterior, <strong>Tráfico_Retención_Compradores activos_ADE &ndash; Copia</strong>. Prueba_Geolocalizada no tuvo ningún gasto esta semana. Adquisición concentró 76,4% ($1.656.926) y Notoriedad el resto (23,6%, $510.885).</p>
     </div>
 
-    <div class="kpi-grid">
-      <div class="kpi"><div class="label">Inversión de la semana</div><div class="value mono">$2.167.811</div><div class="sub">COP · 5 campañas activas</div></div>
-      <div class="kpi"><div class="label">Impresiones</div><div class="value mono">846.729</div><div class="sub">Alcance combinado ≈609.800</div></div>
-      <div class="kpi"><div class="label">Vistas de landing</div><div class="value mono">10.184</div><div class="sub">3 campañas de tráfico con datos</div></div>
-      <div class="kpi"><div class="label">% del plan usado</div><div class="value mono">21,7%</div><div class="sub">De $10.000.000 aprobados, gastado esta semana</div></div>
+    <div class="ad-kpis">
+    <div class="ad-kpi ad-kpi--on"><div class="ad-kpi__l">Inversión de la semana</div><div class="ad-kpi__n mono">$2.167.811</div><div class="ad-kpi__m">COP · 5 campañas activas</div></div>
+      <div class="ad-kpi"><div class="ad-kpi__l">Impresiones</div><div class="ad-kpi__n mono">846.729</div><div class="ad-kpi__m">Alcance combinado ≈609.800</div></div>
+      <div class="ad-kpi"><div class="ad-kpi__l">Vistas de landing</div><div class="ad-kpi__n mono">10.184</div><div class="ad-kpi__m">3 campañas de tráfico con datos</div></div>
+      <div class="ad-kpi"><div class="ad-kpi__l">% del plan usado</div><div class="ad-kpi__n mono">21,7%</div><div class="ad-kpi__m">De $10.000.000 aprobados, gastado esta semana</div></div>
     </div>
 
     <div class="plan-summary" id="loti-plan-summary" style="margin-top:12px;"></div>
+    </div>
   </section>
 
-  <section class="section">
-    <span class="account-tag"><span class="dot"></span>Cuenta Loti Colombia</span>
-    <div class="section-head">
+  <section class="ad-sec ad-sec--linea">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <p class="ad-eyebrow">Cuenta Loti Colombia</p>
       <h2>Diagnóstico por grupo y campaña</h2>
       <p>Notoriedad (alcance e interacción) y Adquisición (tráfico calificado), con creativo, público, resultado del 4 al 9 de noviembre frente al plan e insight por campaña.</p>
     </div>
     <div id="loti-families"></div>
 
     <div class="chart-card">
-      <h4>Costo por vista de landing page, por campaña</h4>
+      <h3>Costo por vista de landing page, por campaña</h3>
       <div class="chart-sub">Campañas de tráfico (LPV) con volumen suficiente del 4 al 9 de noviembre, ordenadas de más a menos eficiente (se excluye Retención_Compradores &ndash; Copia, campaña nueva con muestra muy pequeña: 22 vistas)</div>
       <div class="bar-row"><div class="b-label">Tráfico_Activación_Público nuevo</div><div class="bar-track"><div class="bar-fill good" style="width:77.7%"></div></div><div class="b-value flag-good mono">$121,16</div></div>
       <div class="bar-row"><div class="b-label">Microsegmentación</div><div class="bar-track"><div class="bar-fill critical" style="width:100%"></div></div><div class="b-value flag-critical mono">$155,88</div></div>
       <div class="chart-legend">
-        <span><i style="background:var(--good)"></i>Más eficiente del periodo</span>
-        <span><i style="background:var(--bad)"></i>La más cara del periodo</span>
+        <span><i style="background:var(--pos)"></i>Más eficiente del periodo</span>
+        <span><i style="background:var(--neg)"></i>La más cara del periodo</span>
       </div>
+    </div>
     </div>
   </section>
 
-  <section class="section">
-    <span class="account-tag"><span class="dot"></span>Cuenta Loti Colombia</span>
-    <div class="section-head">
+  <section class="ad-sec ad-sec--linea">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <p class="ad-eyebrow">Cuenta Loti Colombia</p>
       <h2>Anuncios más efectivos</h2>
       <p>Los anuncios con inversión suficiente para evaluarse y el mejor costo por resultado, del 4 al 9 de noviembre.</p>
     </div>
     <div class="ads-grid">
-      <div class="ad-card"><span class="tag good">Interacción_Instagram+Facebook</span>
-        <div class="ad-body"><div class="name">&ldquo;Car revisa los resultados&rdquo; (Reel, Copia)</div><div class="stat">72,6% del presupuesto de la campaña ($191.594 de $263.945) &middot; <strong>$6,63</strong> por interacción &mdash; el más barato de toda la cuenta esta semana</div></div>
+      <div class="an-card"><span class="tag good">Interacción_Instagram+Facebook</span>
+        <div class="an-body"><div class="name">&ldquo;Car revisa los resultados&rdquo; (Reel, Copia)</div><div class="stat">72,6% del presupuesto de la campaña ($191.594 de $263.945) &middot; <strong>$6,63</strong> por interacción &mdash; el más barato de toda la cuenta esta semana</div></div>
       </div>
-      <div class="ad-card"><span class="tag good">Tráfico_Activación_Público nuevo</span>
-        <div class="ad-body"><div class="name">&ldquo;Compra en línea&rdquo; (Video)</div><div class="stat">21,6% del presupuesto de la campaña ($175.129 de $809.091) &middot; <strong>$95,54</strong> por vista de landing</div></div>
+      <div class="an-card"><span class="tag good">Tráfico_Activación_Público nuevo</span>
+        <div class="an-body"><div class="name">&ldquo;Compra en línea&rdquo; (Video)</div><div class="stat">21,6% del presupuesto de la campaña ($175.129 de $809.091) &middot; <strong>$95,54</strong> por vista de landing</div></div>
       </div>
-      <div class="ad-card"><span class="tag good">Retención_Compradores activos &ndash; Copia (nueva)</span>
-        <div class="ad-body"><div class="name">&ldquo;Lotería de Bogotá&rdquo; (Video)</div><div class="stat">40,8% del presupuesto de la campaña ($124.366 de $304.766) &middot; campaña creada el 6 de noviembre, todavía con muestra muy pequeña (7 vistas de landing)</div></div>
+      <div class="an-card"><span class="tag good">Retención_Compradores activos &ndash; Copia (nueva)</span>
+        <div class="an-body"><div class="name">&ldquo;Lotería de Bogotá&rdquo; (Video)</div><div class="stat">40,8% del presupuesto de la campaña ($124.366 de $304.766) &middot; campaña creada el 6 de noviembre, todavía con muestra muy pequeña (7 vistas de landing)</div></div>
       </div>
     </div>
 
-    <div class="section-head" style="margin-top:28px;">
-      <h2>Decisiones priorizadas</h2>
+    <div class="ad-sec-cab av-subcab">
+      <h2>Decisiones <span class="ad-hl">priorizadas</span></h2>
       <p>Decisiones sobre públicos, inversión y anuncios, sustentadas con datos del 4 al 9 de noviembre.</p>
     </div>
     <div class="decisions">
@@ -427,11 +403,13 @@
         <div class="evidence"><span class="k">Evidencia:</span> Interacción_Instagram+Facebook costó $6,63 por interacción del 4 al 9 de noviembre (95,6% más barato que el objetivo de $150).</div>
       </div>
     </div>
+    </div>
   </section>
 
-  <section class="section">
-    <div class="section-head">
-      <span class="kicker"><span class="bar"></span>Metodología</span>
+  <section class="ad-sec ad-sec--linea">
+  <div class="ad-wrap">
+    <div class="ad-sec-cab">
+      <p class="ad-eyebrow">Metodología</p>
       <h2>Fuentes, definiciones y limitaciones</h2>
     </div>
     <div class="method-grid">
@@ -465,14 +443,17 @@
       <li>Los anuncios destacados en "Anuncios más efectivos" y las decisiones priorizadas se identificaron a nivel de anuncio individual (Meta Graph API, level=ad) del 4 al 9 de noviembre, considerando solo anuncios con inversión suficiente para evaluarse (se excluyeron los de gasto marginal, con muy pocos datos para ser concluyentes).</li>
       <li>Ninguna cifra, causa o benchmark de este informe fue inferido sin evidencia directa de Meta Graph API o de los archivos de flow citados, salvo el objetivo de $300 CPLPV aplicado a Prueba_Geolocalizada, que fue una instrucción explícita del cliente y no un dato de flow.</li>
     </ul>
+    </div>
   </section>
+</main>
 
-  <footer>
+<footer class="ad-foot">
+  <div class="ad-foot__in av-pie">
     <span>ADCOM &middot; Informe de avance pauta &middot; v7.7 (4&ndash;9 nov, gasto se duplica, con Rifazo_Alcance y Servicio QR_Alcance; Loti renombra Compradores activos)</span>
     <span>Generado 2026-11-09 &middot; Responsable: equipo de medios pagos ADCOM</span>
-  </footer>
-
-</div>
+    <span>Adcom &middot; &Aacute;rea digital</span>
+  </div>
+</footer>
 
 <script>
 const IMG = {
@@ -698,7 +679,7 @@ function renderPlanSummary(list, containerId) {
 function renderCampaign(c) {
   const img = c.id && IMG[c.id] ? IMG[c.id] : null;
   const thumb = img
-    ? `<img class="c-thumb" src="../${img}" alt="Creativo activo de ${c.name}">`
+    ? `<img class="c-thumb" src="${img}" alt="Creativo activo de ${c.name}">`
     : `<div class="c-thumb placeholder">sin<br>creativo<br>activo</div>`;
 
   if (c.paused) {
@@ -864,3 +845,5 @@ renderFamilies(FAMILIES.concat(NEW_FAMILIES).filter(f => f.campaigns.length), "f
 renderPlanSummary(LOTI_GROUPS, "loti-plan-summary");
 renderFamilies(LOTI_GROUPS, "loti-families");
 </script>
+</body>
+</html>

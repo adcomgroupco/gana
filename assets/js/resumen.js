@@ -11,7 +11,7 @@ const MESES = [
 const SERIES = ['meta', 'tiktok', 'programatica', 'dooh', 'otros'];
 const ALTO = 180; // px, igual que .stack en resumen.css
 
-const compacto = n => '$' + (n / 1e6).toFixed(1).replace('.', ',') + ' M';
+const compacto = n => '$' + (n / 1e6).toFixed(1).replace('.', ',') + '\u00a0M';
 
 function pintarMeses() {
   const cont = document.getElementById('meses');
@@ -24,7 +24,7 @@ function pintarMeses() {
     const card = document.createElement('article');
     card.className = 'mes-card';
 
-    const titulo = document.createElement('h4');
+    const titulo = document.createElement('h3');
     titulo.textContent = mes.nombre;
     card.appendChild(titulo);
 

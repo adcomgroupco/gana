@@ -1,65 +1,86 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gana y Loti | Presupuesto · Septiembre y octubre 2026</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 <style>
-/* Layout: ADCOM report — black header band, single column of month sections, tables as the core */
-:root{
-  --bg:#F5F5F5; --surface:#FFFFFF; --fg:#16161A; --muted:#62626B; --line:#E2E2E6;
-  --accent:#FFC000; --head:#111113; --headfg:#FFFFFF;
-  --over:#C2410C; --under:#1D4ED8; --ok:#15803D; --hl:#FFF4CC;
-  --f-display:"Poppins",system-ui,sans-serif; --f-body:"Poppins",system-ui,sans-serif; --f-num:"JetBrains Mono",ui-monospace,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121214; --surface:#1C1C20; --fg:#EDEDF0; --muted:#A0A0AA; --line:#2E2E35;
-  --head:#000000; --headfg:#FFFFFF; --over:#FB923C; --under:#93C5FD; --ok:#4ADE80; --hl:#3A3010; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121214; --surface:#1C1C20; --fg:#EDEDF0; --muted:#A0A0AA; --line:#2E2E35;
-  --head:#000000; --headfg:#FFFFFF; --over:#FB923C; --under:#93C5FD; --ok:#4ADE80; --hl:#3A3010; color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
-.wrap{max-width:1040px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
-header{background:var(--head);color:var(--headfg);border-radius:18px;padding:24px 28px;display:flex;flex-direction:column;gap:6px;border-bottom:5px solid var(--accent)}
-.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-family:var(--f-display);font-size:clamp(24px,4vw,34px);font-weight:700;margin:0;text-wrap:balance}
-header p{margin:0;color:#C9C9D1;font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.kpi{background:var(--surface);border-radius:14px;padding:18px 20px;border-bottom:4px solid var(--accent);display:flex;flex-direction:column;gap:4px}
-.kpi .l{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-.kpi .v{font-family:var(--f-num);font-size:24px;font-weight:500;font-variant-numeric:tabular-nums}
-.kpi .s{font-size:13px;color:var(--muted)}
-section{display:flex;flex-direction:column;gap:12px}
-h2{font-size:20px;font-weight:600;margin:0}
-.note{font-size:13px;color:var(--muted);margin:0;max-width:70ch}
-.tbl{overflow-x:auto;background:var(--surface);border-radius:14px}
-table{width:100%;border-collapse:collapse;min-width:640px}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-td.n,th.n{text-align:right;font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
-tr.total td{background:var(--hl);font-weight:600;border-bottom:none}
-.id{color:var(--muted);font-size:12px;font-family:var(--f-num)}
-.over{color:var(--over)} .under{color:var(--under)} .muted{color:var(--muted)}
-.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;font-family:var(--f-body);letter-spacing:.03em}
-ol.alerts{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-ol.alerts li{background:var(--surface);border-radius:12px;padding:14px 18px;border-left:4px solid var(--line)}
-ol.alerts li.hot{border-left-color:var(--over)} ol.alerts li.warn{border-left-color:var(--accent)}
-ol.alerts b{display:block;margin-bottom:2px}
-.src{display:flex;flex-direction:column;gap:8px;background:var(--surface);border-radius:14px;padding:16px 20px;font-size:14px}
-.src a{color:var(--fg);text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
-.src a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-</style>
+/* Presupuesto de pauta: tablas como núcleo. Solo tokens; prefijo propio .pp-* y clases del documento. */
+body { margin: 0; }
+.wrap { max-width: var(--container-max); margin: 0 auto; padding: var(--space-16) var(--space-6) var(--space-24); display: flex; flex-direction: column; gap: var(--space-16); }
+.pp-portada { display: flex; flex-direction: column; gap: var(--space-4); }
+.pp-portada .ad-eyebrow { color: var(--tinta-suave); }
+.pp-portada h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.04; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.pp-portada p { max-width: 60ch; font-size: clamp(17px, 1.5vw, 19px); color: var(--tinta-secundaria); }
+.ad-kpi__m .under, .ad-kpi__m .over { font-weight: 500; }
 
+section { display: flex; flex-direction: column; gap: var(--space-4); }
+section h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.1; letter-spacing: -.025em; }
+.note { font-size: 14px; color: var(--tinta-suave); margin: 0; max-width: 72ch; }
+
+.tbl { overflow-x: auto; background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-panel); }
+.tbl table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 15px; }
+.tbl th, .tbl td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--piedra); vertical-align: top; }
+.tbl thead th { font-size: 13px; font-weight: 500; color: var(--tinta-suave); border-bottom: 1px solid var(--sumi); white-space: nowrap; }
+.tbl td.n, .tbl th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl tr.total td { background: var(--crema); font-weight: 500; border-bottom: none; border-top: 1px solid var(--sumi); }
+.id { color: var(--tinta-suave); font-size: 13px; font-variant-numeric: tabular-nums; }
+.muted { color: var(--tinta-suave); }
+
+/* Diferencia frente al plan: color provisional + forma (▲ por encima, ▼ por debajo) */
+.over { color: var(--neg); }
+.under { color: var(--tinta-secundaria); }
+.n.over::before, .ad-kpi__m .over::before { content: "▲ "; font-size: .8em; }
+.n.under::before, .ad-kpi__m .under::before { content: "▼ "; font-size: .8em; }
+.n .ad-fill { display: inline-block; padding: 0 6px; color: var(--sumi); }
+.n.over:has(.ad-fill)::before { color: var(--neg); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; padding: 1px 10px; border-radius: var(--radius-pill); border: 1px solid currentColor; background: var(--papel); }
+.pill::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-circle); background: currentColor; }
+td.n:has(.pill)::before { content: none; }
+
+ol.alerts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid var(--piedra); }
+ol.alerts li { padding: var(--space-4) 0 var(--space-4) 28px; border-bottom: 1px solid var(--piedra); color: var(--tinta-secundaria); position: relative; }
+ol.alerts li::before { content: "●"; position: absolute; left: 4px; top: var(--space-4); font-size: 13px; line-height: 1.9; color: var(--tinta-suave); }
+ol.alerts li.hot::before { content: "▲"; color: var(--neg); }
+ol.alerts li.warn::before { content: "◆"; color: var(--warn); }
+ol.alerts b { display: block; margin-bottom: 2px; font-family: var(--font-display); font-size: 19px; font-weight: 500; color: var(--sumi); }
+
+.src { display: flex; flex-direction: column; border-top: 1px solid var(--piedra); }
+.src a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: var(--target-min); padding: var(--space-2) 0; border-bottom: 1px solid var(--piedra); color: var(--sumi); text-decoration: none; font-size: 16px; }
+.src a::after { content: "↗"; color: var(--tinta-suave); }
+.src a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+@media (max-width: 560px) {
+  .wrap { padding: var(--space-10) var(--space-4) var(--space-16); gap: var(--space-12); }
+  .ad-nav__in { padding-inline: var(--space-4); }
+}
+</style>
+</head>
+<body class="ad-root">
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Gana · Presupuesto de pauta</i></a>
+  </nav>
+</header>
+<main id="contenido">
 <div class="wrap">
-<header>
-  <span class="eyebrow">Gana · Meta Ads · Cuenta 1497284188840551</span>
-  <h1>Presupuesto · Septiembre y octubre 2026</h1>
+<header class="pp-portada">
+  <span class="ad-eyebrow">Gana · Meta Ads · Cuenta 1497284188840551</span>
+  <h1><span class="ad-hl">Presupuesto</span> · Septiembre y octubre 2026</h1>
   <p>Gasto real tomado de Meta (Graph API) el 26 oct 2026. Octubre llega hasta el 25. Valores en COP.</p>
 </header>
 
-<div class="kpis">
-  <div class="kpi"><span class="l">Septiembre · real</span><span class="v">$24.368.753</span><span class="s">Plan $27.658.333 · <span class="under">−12%</span></span></div>
-  <div class="kpi"><span class="l">Octubre al 25 · real</span><span class="v">$29.542.915</span><span class="s">Plan al 25: $28.270.699 · <span class="over">+4,5%</span></span></div>
-  <div class="kpi"><span class="l">Octubre · plan del mes</span><span class="v">$34.141.667</span><span class="s">Faltan $4.598.752 para cumplirlo</span></div>
-  <div class="kpi"><span class="l">Gasto sin flow (sep + oct)</span><span class="v">$5.137.373</span><span class="s">Raspa y Listo, ARA, Keno aparte, residual Placa</span></div>
+<div class="ad-kpis">
+  <div class="ad-kpi"><span class="ad-kpi__l">Septiembre · real</span><span class="ad-kpi__n">$24.368.753</span><span class="ad-kpi__m">Plan $27.658.333 · <span class="under">−12%</span></span></div>
+  <div class="ad-kpi ad-kpi--on"><span class="ad-kpi__l">Octubre al 25 · real</span><span class="ad-kpi__n">$29.542.915</span><span class="ad-kpi__m">Plan al 25: $28.270.699 · <span class="over">+4,5%</span></span></div>
+  <div class="ad-kpi"><span class="ad-kpi__l">Octubre · plan del mes</span><span class="ad-kpi__n">$34.141.667</span><span class="ad-kpi__m">Faltan $4.598.752 para cumplirlo</span></div>
+  <div class="ad-kpi"><span class="ad-kpi__l">Gasto sin flow (sep + oct)</span><span class="ad-kpi__n">$5.137.373</span><span class="ad-kpi__m">Raspa y Listo, ARA, Keno aparte, residual Placa</span></div>
 </div>
 
 <section>
@@ -68,7 +89,7 @@ ol.alerts b{display:block;margin-bottom:2px}
     <thead><tr><th>Grupo de campañas</th><th>Flow</th><th class="n">Debió gastarse</th><th class="n">Se gastó</th><th class="n">Diferencia</th></tr></thead>
     <tbody>
       <tr><td>Gana App <span class="id">#35925</span></td><td class="muted">Agosto (aplicado a sep)</td><td class="n">$10.000.000</td><td class="n">$8.889.047</td><td class="n under">−$1.110.953 (−11%)</td></tr>
-      <tr><td>Placa <span class="id">#4910</span> ¹</td><td class="muted">Agosto · $21M por flight</td><td class="n">$15.000.000</td><td class="n">$10.176.344</td><td class="n under">−$4.823.656 (−32%)</td></tr>
+      <tr><td>Placa <span class="id">#4910</span> ¹</td><td class="muted">Agosto · $21M por flight</td><td class="n">$15.000.000</td><td class="n">$10.176.344</td><td class="n under"><span class="ad-fill">−$4.823.656 (−32%)</span></td></tr>
       <tr><td>Always On <span class="id">#35878</span> · desde 24 sep</td><td class="muted">Always On</td><td class="n">$1.533.333</td><td class="n">$2.032.832</td><td class="n over">+$499.499 (+33%)</td></tr>
       <tr><td>Oriente <span class="id">#35879/80</span> · desde 25 sep</td><td class="muted">Always On</td><td class="n">$1.125.000</td><td class="n">$1.250.982</td><td class="n over">+$125.982 (+11%)</td></tr>
       <tr><td>Raspa y Listo <span class="id">#5618</span></td><td class="muted">—</td><td class="n muted">sin flow</td><td class="n">$2.019.548</td><td class="n"><span class="pill over">fuera de plan</span></td></tr>
@@ -85,7 +106,7 @@ ol.alerts b{display:block;margin-bottom:2px}
     <tbody>
       <tr><td>Gana App <span class="id">#35925</span></td><td class="n">$20.000.000</td><td class="n">$16.129.032</td><td class="n">$13.113.641</td><td class="n under">−$3.015.391 (−19%)</td></tr>
       <tr><td>Always On <span class="id">#35878</span> · 5 productos</td><td class="n">$10.266.667</td><td class="n">$8.266.667</td><td class="n">$7.533.153</td><td class="n under">−$733.514 (−9%)</td></tr>
-      <tr><td>Oriente <span class="id">#35879/80</span> ²</td><td class="n">$3.875.000</td><td class="n">$3.875.000</td><td class="n">$5.778.286</td><td class="n over"><b>+$1.903.286 (+49%)</b></td></tr>
+      <tr><td>Oriente <span class="id">#35879/80</span> ²</td><td class="n">$3.875.000</td><td class="n">$3.875.000</td><td class="n">$5.778.286</td><td class="n over"><b class="ad-fill">+$1.903.286 (+49%)</b></td></tr>
       <tr><td>ARA <span class="id">#6085</span></td><td class="n muted">sin flow</td><td class="n muted">—</td><td class="n">$2.200.230</td><td class="n"><span class="pill over">fuera de plan</span></td></tr>
       <tr><td>Keno aparte <span class="id">#36019</span></td><td class="n muted">sin flow</td><td class="n muted">—</td><td class="n">$843.341</td><td class="n"><span class="pill over">fuera de plan</span></td></tr>
       <tr><td>Placa · residual</td><td class="n">$0</td><td class="n">$0</td><td class="n">$74.264</td><td class="n muted">—</td></tr>
@@ -96,7 +117,7 @@ ol.alerts b{display:block;margin-bottom:2px}
 </section>
 
 <section>
-  <h2>Puntos para revisar</h2>
+  <h2>Puntos para <span class="ad-hl">revisar</span></h2>
   <ol class="alerts">
     <li class="hot"><b>Oriente se pasó del presupuesto</b>Gastó $7.029.268 contra los $5.000.000 del flow (+41%). Las dos campañas ya están pausadas.</li>
     <li class="warn"><b>Gana App va atrasado en octubre</b>Para llegar a $20M necesita unos $6,9M en los 6 días que quedan (≈$1,15M/día). Hoy va a ≈$525.000/día.</li>
@@ -115,4 +136,7 @@ ol.alerts b{display:block;margin-bottom:2px}
 </section>
 </div>
 
-</body></html>
+</main>
+<footer class="ad-foot"><div class="ad-foot__in"><span>Gana · Presupuesto de pauta</span><span>Adcom · Área digital</span></div></footer>
+</body>
+</html>

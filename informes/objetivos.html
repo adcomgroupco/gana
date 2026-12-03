@@ -3,168 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F6F2">
 <title>Gana y Loti | Objetivos por campaña</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/ds/fonts.css">
+<link rel="stylesheet" href="../assets/css/adcom-v2.css?v=20261203">
+<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
+<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
 <style>
-/* Plantilla ADCOM de reportes de cliente: header negro redondeado, acento amarillo, tarjetas blancas sobre gris claro. Solo tema claro, como el resto de reportes. */
-:root {
-  --bg: #F5F5F5; --card: #FFFFFF; --ink: #141414; --muted: #63635E; --line: #E6E6E1; --panel: #F7F7F5;
-  --accent: #FFC000; --accent-soft: #FFF5D1; --accent-ink: #8A6400; --head: #141414; --head-ink: #FFFFFF; --head-muted: #D6D6D2;
-  --good: #0B8A0B; --good-soft: #E3F4E3; --warn: #B37400; --warn-soft: #FFF1D6; --bad: #C23131; --bad-soft: #FBE5E5;
-  --f: "Poppins", "Segoe UI", Helvetica, Arial, sans-serif;
-  color-scheme: light;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-html, body { background: var(--bg); }
-body { color: var(--ink); font-family: var(--f); font-size: 15px; line-height: 1.55; margin: 0; }
-.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 64px; display: grid; gap: 36px; }
-.wrap > * { min-width: 0; }
-h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
-p { margin: 0; }
+/* Solo lo propio de esta página. Componentes en adcom-v2.css. Prefijo ob- en el marcado fijo;
+   las clases sin prefijo (card, group, chip, st, kpi, objs…) las genera o consulta el script. */
+body { margin:0; background:var(--washi); color:var(--sumi); }
+[hidden] { display:none !important; }
+h1, h2, h3, p { margin:0; }
+.ob-hero { padding-block:clamp(48px,7vw,96px) var(--space-8); }
+.ob-hero h1 { font-size:clamp(40px,6vw,72px); line-height:1.04; letter-spacing:-.035em; }
+.ob-hero .ad-lead { max-width:68ch; margin-top:var(--space-6); }
+.ob-cut { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:var(--space-6); padding:4px 14px; border:1px solid var(--piedra-borde); border-radius:var(--radius-pill); background:var(--papel); font-size:14px; color:var(--tinta-secundaria); }
+.ob-cut b { color:var(--sumi); font-weight:500; }
+.ob-alerta { margin-top:var(--space-4); max-width:80ch; border-left:2px solid var(--warn); color:var(--sumi); }
+.ob-alerta::before { content:"◆ "; color:var(--warn); }
 
-/* Header */
-.top { background: var(--head); color: var(--head-ink); border-radius: 20px; padding: clamp(24px, 4vw, 40px); display: grid; gap: 14px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .16em; font-size: 13px; }
-.brand i { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
-.brand .sep { color: #8A8A85; font-weight: 400; letter-spacing: 0; }
-.top h1 { font-size: clamp(26px, 4.4vw, 40px); font-weight: 700; }
-.top h1 span { color: var(--accent); }
-.top p { max-width: 72ch; color: var(--head-muted); font-size: 15px; }
-.back { color: var(--head-muted); font-size: 13px; text-decoration: none; justify-self: start; }
-.back:hover, .back:focus-visible { color: var(--accent); }
-.cut { display: inline-flex; gap: 8px; align-items: center; justify-self: start; border: 1px solid #5A5A56; border-radius: 99px; padding: 4px 14px; font-size: 13px; color: var(--head-ink); }
-.cut b { color: var(--accent); font-weight: 600; }
-.top p.alert { color: var(--head); background: var(--accent); border-radius: 10px; padding: 8px 14px; font-size: 13.5px; font-weight: 500; max-width: 80ch; }
+.ob-cuerpo { display:grid; gap:var(--space-12); padding-bottom:var(--space-16); }
+.ob-cuerpo > * { min-width:0; }
+.ob-filters { position:sticky; top:var(--nav-height); z-index:5; display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; padding-block:12px; background:var(--washi); border-bottom:1px solid var(--piedra); }
+@media (max-width:700px) { .ob-filters { position:static; } }
+.ob-fgroup { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; max-width:100%; font-size:14px; color:var(--tinta-secundaria); }
+.ob-fgroup > span { margin-right:4px; font-size:13px; color:var(--tinta-suave); }
+.ob-fgroup .ad-chip { padding:0 18px; }
+.ob-fgroup select { min-width:0; max-width:min(520px,100%); min-height:var(--target-min); padding:0 16px; border:1px solid var(--piedra-borde); border-radius:var(--radius-pill); background:var(--papel); color:var(--sumi); font:inherit; font-size:16px; }
+.ob-linkbtn { min-height:var(--target-min); padding:0 8px; border:0; background:none; color:var(--tinta-secundaria); font:inherit; font-size:14px; text-decoration:underline; cursor:pointer; }
+.ob-count { margin-left:auto; font-size:14px; color:var(--tinta-suave); }
 
-/* Filters */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; border-bottom: 1px solid var(--line); }
-@media (max-width: 700px) { .filters { position: static; } }
-.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
-.fgroup > span { font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; margin-right: 2px; }
-.chip { font: inherit; font-size: 13px; font-weight: 500; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
-.chip:hover { background: var(--accent-soft); }
-.chip[aria-pressed="true"] { background: var(--head); color: var(--head-ink); border-color: var(--head); font-weight: 600; }
-select { font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--card); color: var(--ink); max-width: min(520px, 100%); }
-.chip:focus-visible, select:focus-visible, .linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.linkbtn { font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 4px; }
-.count { font-size: 13px; color: var(--muted); margin-left: auto; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: var(--muted); width: 100%; }
+.ob-section { display:grid; gap:var(--space-6); }
+.ob-section > * { min-width:0; }
+.ob-section-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px; padding-bottom:12px; border-bottom:1px solid var(--sumi); }
+.ob-section-head h2 { font-size:clamp(28px,3.4vw,40px); letter-spacing:-.025em; }
+.ob-section-head p { font-size:14px; color:var(--tinta-suave); font-variant-numeric:tabular-nums; }
+.ob-groups { display:grid; gap:var(--space-10); }
+.group { display:grid; gap:12px; min-width:0; }
+.group-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; }
+.group-h h3 { font-size:21px; letter-spacing:-.015em; }
+.group-h p { font-size:13px; color:var(--tinta-suave); font-variant-numeric:tabular-nums; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr)); gap:var(--space-4); align-items:start; }
 
-/* Sections */
-.section { display: grid; gap: 16px; }
-.section > * { min-width: 0; }
-.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 16px; padding-bottom: 12px; border-bottom: 3px solid var(--accent); }
-.section-head h2 { font-size: clamp(22px, 3vw, 28px); letter-spacing: .06em; }
-.section-head p { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.groups { display: grid; gap: 28px; }
-.group { display: grid; gap: 12px; min-width: 0; }
-.group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.group-h h3 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-.group-h h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); flex: none; }
-.group-h p { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.prod { font-size: 12px; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; }
-.tags { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.tag.loti { background: var(--accent); color: var(--head); }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+.card { display:grid; gap:var(--space-4); min-width:0; padding:var(--space-6); background:var(--papel); border:1px solid var(--piedra); border-radius:var(--radius-panel); }
+.card.on { border-top-color:var(--sumi); }
+.c-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.tags { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.tag { padding:1px 9px; border:1px solid var(--sumi); border-radius:var(--radius-pill); background:var(--sumi); color:var(--washi); font-size:12px; line-height:1.5; }
+.tag.loti { background:var(--papel); color:var(--sumi); }
+.prod { padding:1px 9px; border:1px solid var(--piedra-borde); border-radius:var(--radius-pill); color:var(--tinta-secundaria); font-size:12px; line-height:1.5; }
+.card h3 { font-family:var(--font-body); font-size:15px; font-weight:500; line-height:1.4; overflow-wrap:anywhere; }
+.dates { margin-top:4px; font-size:13px; color:var(--tinta-suave); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.st { display:inline-flex; align-items:center; gap:6px; min-height:24px; padding:1px 10px; border:1px solid currentColor; border-radius:var(--radius-pill); background:var(--papel); font-size:13px; font-weight:500; white-space:nowrap; }
+.st::before { content:"●"; font-size:9px; }
+.st.good { color:var(--pos); }
+.st.warn { color:var(--warn); }
+.st.warn::before { content:"◆"; }
+.st.bad { color:var(--neg); }
+.st.bad::before { content:"▲"; }
+.st.none { color:var(--tinta-suave); border-style:dashed; }
+.st.none::before { content:"○"; }
 
-/* Card */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
-.card.on { border-bottom: 4px solid var(--accent); }
-.c-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tag { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--head); color: var(--accent); border-radius: 6px; padding: 2px 8px; }
-.card h3 { font-size: 15px; font-weight: 600; line-height: 1.35; word-break: break-word; }
-.dates { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 2px 9px 2px 7px; white-space: nowrap; }
-.st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.st.good { color: var(--good); background: var(--good-soft); }
-.st.warn { color: var(--warn); background: var(--warn-soft); }
-.st.bad { color: var(--bad); background: var(--bad-soft); }
-.st.none { color: var(--muted); background: var(--panel); border: 1px solid var(--line); }
+.objs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); margin:0; border-top:1px solid var(--piedra); border-bottom:1px solid var(--piedra); }
+.objs div { display:grid; gap:2px; min-width:0; padding:10px 12px 10px 0; }
+.objs div + div { padding-left:12px; border-left:1px solid var(--piedra); }
+.objs dt { font-size:12px; font-weight:400; color:var(--tinta-suave); }
+.objs dd { margin:0; font-size:15px; font-weight:500; line-height:1.3; }
+.objs dd small { display:block; font-size:11px; font-weight:400; color:var(--tinta-suave); word-break:break-all; }
+.pend { color:var(--warn); }
 
-.objs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; border: 1px solid var(--line); border-radius: 12px; }
-.objs div { padding: 9px 12px; display: grid; gap: 1px; min-width: 0; }
-.objs div + div { border-left: 1px solid var(--line); }
-.objs dt { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-.objs dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
-.objs dd small { display: block; font-size: 10.5px; font-weight: 400; color: var(--muted); letter-spacing: .02em; word-break: break-all; }
-.pend { color: var(--warn); }
+.kpi { display:grid; gap:2px; padding:12px 16px; background:var(--crema); border:1px solid var(--piedra); border-radius:var(--radius-panel); }
+.kpi .lbl { font-size:13px; color:var(--tinta-secundaria); }
+.kpi .val { font-family:var(--font-display); font-size:clamp(32px,3.4vw,40px); font-weight:300; letter-spacing:-.04em; line-height:1.1; font-variant-numeric:tabular-nums; }
+.kpi .val.na { font-size:18px; font-weight:500; letter-spacing:0; color:var(--warn); }
+.kpi .val.na::before { content:"◆ "; }
+.kpi .sub { font-size:13px; color:var(--tinta-suave); }
 
-.kpi { background: var(--accent-soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 0; }
-.kpi .lbl { font-size: 12px; font-weight: 600; color: var(--accent-ink); text-transform: uppercase; letter-spacing: .06em; }
-.kpi .val { font-size: clamp(28px, 3.4vw, 34px); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
-.kpi .val.na { font-size: 17px; color: var(--warn); }
-.kpi .sub { font-size: 12px; color: var(--muted); }
+.flows { display:grid; gap:10px; }
+.flows > .h { font-size:12px; color:var(--tinta-suave); }
+.none-goal { padding:8px 12px; background:var(--crema); border-radius:var(--radius-card); font-size:13px; color:var(--tinta-secundaria); }
+.fl { display:grid; gap:6px; padding-top:10px; border-top:1px solid var(--piedra); }
+.flows > .h + .fl { padding-top:0; border-top:0; }
+.fl-h { display:flex; justify-content:space-between; align-items:start; gap:8px; }
+.fl-h b { font-size:13px; font-weight:500; line-height:1.3; }
+.fl-h span.p { font-size:12px; color:var(--tinta-suave); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.nums { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; font-variant-numeric:tabular-nums; }
+.nums div { display:grid; }
+.nums span { font-size:12px; line-height:1.3; color:var(--tinta-suave); }
+.nums strong { font-size:14px; font-weight:500; }
+.nums strong.dim { font-size:13px; font-weight:400; color:var(--tinta-suave); }
+.nums .pct { font-family:var(--font-display); font-size:18px; font-weight:500; }
+.pct.good { color:var(--pos); } .pct.good::before { content:"● "; font-size:.6em; vertical-align:middle; }
+.pct.warn { color:var(--warn); } .pct.warn::before { content:"◆ "; font-size:.6em; vertical-align:middle; }
+.pct.bad { color:var(--neg); } .pct.bad::before { content:"▲ "; font-size:.6em; vertical-align:middle; }
+.meter { position:relative; height:8px; overflow:hidden; background:var(--crema); border:1px solid var(--piedra); }
+.meter i { display:block; height:100%; background:var(--sumi); }
+.meter i.good { background:var(--pos); } .meter i.warn { background:var(--warn); } .meter i.bad { background:var(--neg); }
+.flag { justify-self:start; padding:3px 8px; background:var(--crema); border-radius:var(--radius-card); font-size:12px; line-height:1.4; color:var(--tinta-secundaria); }
+.fn { font-size:12px; line-height:1.4; color:var(--tinta-suave); }
+.fut { font-size:13px; color:var(--tinta-secundaria); }
+.fut strong { color:var(--sumi); font-variant-numeric:tabular-nums; }
+.empty { padding:var(--space-6); background:var(--papel); border:1px dashed var(--piedra-borde); border-radius:var(--radius-panel); font-size:14px; color:var(--tinta-secundaria); }
 
-.flows { display: grid; gap: 10px; }
-.flows > .h { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-.none-goal { font-size: 13px; color: var(--muted); background: var(--panel); border-radius: 10px; padding: 8px 12px; }
-.fl { border-top: 1px solid var(--line); padding-top: 10px; display: grid; gap: 6px; }
-.flows > .h + .fl { border-top: 0; padding-top: 0; }
-.fl-h { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
-.fl-h b { font-size: 13px; font-weight: 600; line-height: 1.3; }
-.fl-h span.p { font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-variant-numeric: tabular-nums; }
-.nums div { display: grid; }
-.nums span { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
-.nums strong { font-size: 14px; font-weight: 600; }
-.nums strong.dim { font-size: 13px; font-weight: 500; color: var(--muted); }
-.nums .pct {font-size: 17px; font-weight: 700; }
-.pct.good { color: var(--good); } .pct.warn { color: var(--warn); } .pct.bad { color: var(--bad); }
-.meter { position: relative; height: 8px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
-.meter i { display: block; height: 100%; border-radius: 99px; }
-.meter i.good { background: var(--good); } .meter i.warn { background: var(--accent); } .meter i.bad { background: var(--bad); }
-.flag { font-size: 11.5px; color: var(--accent-ink); background: var(--accent-soft); border-radius: 6px; padding: 3px 8px; justify-self: start; line-height: 1.4; }
-.fn { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-.fut { font-size: 13px; color: var(--muted); }
-.fut strong { color: var(--ink); font-variant-numeric: tabular-nums; }
-
-.empty { background: var(--card); border: 1px dashed var(--line); border-radius: 16px; padding: 24px; color: var(--muted); font-size: 14px; }
-footer { font-size: 12px; color: var(--muted); display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 18px; }
-footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 110ch; }
-@media (max-width: 420px) { .objs { grid-template-columns: 1fr; } .objs div + div { border-left: 0; border-top: 1px solid var(--line); } }
-@media (prefers-reduced-motion: no-preference) { .chip, .meter i { transition: background-color .15s, width .3s; } }
+.ob-notas { display:grid; gap:var(--space-2); padding-top:var(--space-6); border-top:1px solid var(--piedra); font-size:14px; color:var(--tinta-secundaria); }
+.ob-notas b { font-family:var(--font-display); font-size:17px; font-weight:500; color:var(--sumi); }
+.ob-notas ul { display:grid; gap:6px; max-width:110ch; margin:0; padding-left:20px; }
+.ob-notas #gen { font-size:13px; color:var(--tinta-suave); }
+@media (max-width:420px) { .objs { grid-template-columns:minmax(0,1fr); } .objs div + div { padding-left:0; border-left:0; border-top:1px solid var(--piedra); } }
+@media (prefers-reduced-motion:no-preference) { .chip, .meter i { transition:background-color .15s, width .3s; } }
 </style>
 </head>
 <body>
-
-<div class="wrap">
-  <header class="top">
-    <a class="back" href="../index.html">← Todos los documentos</a>
-    <div class="brand"><i></i>ADCOM GROUP <span class="sep">|</span> GANA + LOTI</div>
-    <h1>Objetivos por campaña</h1>
-    <p>Cada tarjeta muestra el objetivo configurado en Meta Ads, el objetivo de optimización, el KPI que le corresponde y el resultado acumulado desde la primera entrega de la campaña. Incluye solo las campañas que tuvieron entrega en noviembre de 2026; las de Gana se agrupan por marca o producto.</p>
-    <div class="cut">Datos de Meta Ads al <b id="cutoff"></b></div>
-    <p class="alert">Sin entrega desde el 12 nov 2026: Meta reporta las cuentas de Gana y Loti con saldo pendiente de pago, así que los anuncios activos no están circulando. Los acumulados llegan hasta el 11 nov.</p>
-  </header>
-
-  <div class="filters" role="search">
-    <div class="fgroup" id="brandF"><span>Marca</span>
-      <button class="chip" type="button" data-b="all" aria-pressed="true">Todas</button>
-      <button class="chip" type="button" data-b="gana" aria-pressed="false">Gana</button>
-      <button class="chip" type="button" data-b="loti" aria-pressed="false">Loti</button>
+<a class="skip-link" href="#contenido">Ir al contenido</a>
+<header class="ad-nav">
+  <nav class="ad-nav__in" aria-label="Principal">
+    <a class="ad-marca" href="../index.html"><img src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"><i>Gana y Loti · Objetivos por campaña</i></a>
+    <div class="ad-nav__links"><a href="../index.html">← Todos los documentos</a></div>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1">
+  <section class="ob-hero">
+    <div class="ad-wrap">
+      <p class="ad-eyebrow">Gana + Loti</p>
+      <h1>Objetivos por <span class="ad-hl">campaña</span></h1>
+      <p class="ad-lead">Cada tarjeta muestra el objetivo configurado en Meta Ads, el objetivo de optimización, el KPI que le corresponde y el resultado acumulado desde la primera entrega de la campaña. Incluye solo las campañas que tuvieron entrega en noviembre de 2026; las de Gana se agrupan por marca o producto.</p>
+      <div class="ob-cut">Datos de Meta Ads al <b id="cutoff"></b></div>
+      <p class="ad-aviso ob-alerta">Sin entrega desde el 12 nov 2026: Meta reporta las cuentas de Gana y Loti con saldo pendiente de pago, así que los anuncios activos no están circulando. Los acumulados llegan hasta el 11 nov.</p>
     </div>
-    <label class="fgroup" for="campF"><span>Campaña</span>
+  </section>
+
+  <div class="ad-wrap ob-cuerpo">
+
+  <div class="ob-filters" role="search">
+    <div class="ob-fgroup" id="brandF"><span>Marca</span>
+      <button class="chip ad-chip" type="button" data-b="all" aria-pressed="true">Todas</button>
+      <button class="chip ad-chip" type="button" data-b="gana" aria-pressed="false">Gana</button>
+      <button class="chip ad-chip" type="button" data-b="loti" aria-pressed="false">Loti</button>
+    </div>
+    <label class="ob-fgroup" for="campF"><span>Campaña</span>
       <select id="campF"></select>
     </label>
-    <button class="linkbtn" type="button" id="reset" hidden>Quitar filtros</button>
-    <span class="count" id="count"></span>
+    <button class="ob-linkbtn" type="button" id="reset" hidden>Quitar filtros</button>
+    <span class="ob-count" id="count"></span>
   </div>
 
-  <section class="section" id="sec-gana" aria-labelledby="h-gana">
-    <div class="section-head"><h2 id="h-gana">GANA</h2><p id="s-gana"></p></div>
-    <div class="groups" id="c-gana"></div>
+  <section class="ob-section" id="sec-gana" aria-labelledby="h-gana">
+    <div class="ob-section-head"><h2 id="h-gana"><span class="ad-hl">GANA</span></h2><p id="s-gana"></p></div>
+    <div class="ob-groups" id="c-gana"></div>
   </section>
 
-  <section class="section" id="sec-loti" aria-labelledby="h-loti">
-    <div class="section-head"><h2 id="h-loti">LOTI</h2><p id="s-loti"></p></div>
-    <div class="groups" id="c-loti"></div>
+  <section class="ob-section" id="sec-loti" aria-labelledby="h-loti">
+    <div class="ob-section-head"><h2 id="h-loti"><span class="ad-hl">LOTI</span></h2><p id="s-loti"></p></div>
+    <div class="ob-groups" id="c-loti"></div>
   </section>
 
-  <footer>
+  <footer class="ob-notas">
     <b>Cómo se mide</b>
     <ul>
       <li>Resultado acumulado: Meta Ads (Graph API), desde el primer día con entrega de cada campaña hasta el último día completo disponible. El alcance son personas únicas en todo el periodo, sin sumar días.</li>
@@ -175,7 +169,11 @@ footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 1
     </ul>
     <span id="gen"></span>
   </footer>
-</div>
+  </div>
+</main>
+<footer class="ad-foot">
+  <div class="ad-foot__in"><span>Adcom · Área digital</span></div>
+</footer>
 
 <script>
 const DATA = {"cutoff":"2026-11-16","generated":"2026-11-17","cards":[{"id":"52545038433458","brand":"gana","name":"#Ant 35878. Always On_Alcance_Super chance_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":1310811,"first":"2026-09-24","last":"2026-11-11","note":null},{"id":"52545686797658","brand":"gana","name":"#Ant 35878. Always On_Alcance_Placa millonaria_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":1634272,"first":"2026-09-25","last":"2026-11-11","note":null},{"id":"52546178381258","brand":"gana","name":"#Ant 35878. Always On_Alcance_Raspa y Listo_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":2218737,"first":"2026-09-28","last":"2026-11-11","note":null},{"id":"52547216757458","brand":"gana","name":"#Ant 35878. Always On_Alcance_Keno_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":1388259,"first":"2026-10-02","last":"2026-11-11","note":null},{"id":"52548471241858","brand":"gana","name":"#Ant 36019. Keno_Alcance_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":1028003,"first":"2026-10-08","last":"2026-11-11","note":null},{"id":"52551851773458","brand":"gana","name":"#Ant 6169. Gana_Tráfico_Activación_ADE","status":"ACTIVE","obj_code":"OUTCOME_TRAFFIC","obj":"Tráfico","opt_code":"LANDING_PAGE_VIEWS","opt":"Visitas a la página de destino","kpi":"lpv","kpi_label":"Visitas a la página de destino","value":57683,"first":"2026-10-23","last":"2026-11-11","note":null},{"id":"52552595231858","brand":"gana","name":"#Ant 6110. NuBank_Alcance_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":667397,"first":"2026-10-27","last":"2026-11-11","note":null},{"id":"52553051126258","brand":"gana","name":"#Ant 6101. Rifazo_Alcance_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":912187,"first":"2026-11-04","last":"2026-11-11","note":null},{"id":"52553278173458","brand":"gana","name":"#Ant 36127. Servicio QR_Alcance_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":183975,"first":"2026-11-04","last":"2026-11-11","note":null},{"id":"52533600036258","brand":"gana","name":"#Ant 6169. Gana_Alcance_Activación_ADV_ADE","status":"PAUSED","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":5517320,"first":"2026-08-25","last":"2026-11-11","note":null},{"id":"52533605661858","brand":"gana","name":"#Ant 6169. Gana_Tráfico_Retención_Bases de datos_ADE","status":"PAUSED","obj_code":"OUTCOME_TRAFFIC","obj":"Tráfico","opt_code":"LANDING_PAGE_VIEWS","opt":"Visitas a la página de destino","kpi":"lpv","kpi_label":"Visitas a la página de destino","value":273883,"first":"2026-08-25","last":"2026-11-05","note":null},{"id":"52552382274458","brand":"gana","name":"#Ant 35878. Always On_Alcance_Goleador_ADEE","status":"PAUSED","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":620526,"first":"2026-10-26","last":"2026-11-10","note":null},{"id":"52552822378258","brand":"gana","name":"#Ant 36155. Adulto Mayor_Alcance_ADE","status":"PAUSED","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":1376711,"first":"2026-10-28","last":"2026-11-10","note":null},{"id":"120247515230990025","brand":"loti","name":"#Ant 6170. Alcance_Recordación_Advantage_ADE","status":"ACTIVE","obj_code":"OUTCOME_AWARENESS","obj":"Reconocimiento","opt_code":"REACH","opt":"Alcance","kpi":"reach","kpi_label":"Personas alcanzadas","value":1906655,"first":"2026-08-04","last":"2026-11-11","note":null},{"id":"120247536462390025","brand":"loti","name":"#Ant 6170 Interacción_Instagram + Facebook_ADE","status":"ACTIVE","obj_code":"OUTCOME_ENGAGEMENT","obj":"Interacción","opt_code":"PROFILE_AND_PAGE_ENGAGEMENT","opt":"Visitas al perfil de Instagram y página de Facebook","kpi":"pvis","kpi_label":"Visitas al perfil","value":40867,"first":"2026-08-06","last":"2026-11-11","note":null},{"id":"120247536631260025","brand":"loti","name":"#Ant 6170. Tráfico_Micro segmentación_ADE","status":"ACTIVE","obj_code":"OUTCOME_TRAFFIC","obj":"Tráfico","opt_code":"LANDING_PAGE_VIEWS","opt":"Visitas a la página de destino","kpi":"lpv","kpi_label":"Visitas a la página de destino","value":26754,"first":"2026-08-06","last":"2026-11-11","note":null},{"id":"120249402003000025","brand":"loti","name":"#Ant 6170. Conversiones_Registros_ADE","status":"ACTIVE","obj_code":"OUTCOME_SALES","obj":"Ventas","opt_code":"OFFSITE_CONVERSIONS","opt":"Conversiones en el sitio · registros completados","kpi":"reg","kpi_label":"Registros completados (píxel)","value":8,"first":"2026-11-09","last":"2026-11-11","note":null},{"id":"120249405389380025","brand":"loti","name":"#Ant 6170. Conversiones_Compras_ADE","status":"ACTIVE","obj_code":"OUTCOME_SALES","obj":"Ventas","opt_code":"OFFSITE_CONVERSIONS","opt":"Conversiones en el sitio · compras","kpi":"pur","kpi_label":"Compras (píxel)","value":99,"first":"2026-11-09","last":"2026-11-11","note":null},{"id":"120247538011420025","brand":"loti","name":"#Ant 6170. Tráfico_Activación_Público nuevo_ADE","status":"PAUSED","obj_code":"OUTCOME_TRAFFIC","obj":"Tráfico","opt_code":"LANDING_PAGE_VIEWS","opt":"Visitas a la página de destino","kpi":"lpv","kpi_label":"Visitas a la página de destino","value":32325,"first":"2026-08-06","last":"2026-11-10","note":null},{"id":"120249335395590025","brand":"loti","name":"#Ant 6170. Tráfico_Retención_Compradores activos_ADE","status":"PAUSED","obj_code":"OUTCOME_TRAFFIC","obj":"Tráfico","opt_code":"LANDING_PAGE_VIEWS","opt":"Visitas a la página de destino","kpi":"lpv","kpi_label":"Visitas a la página de destino","value":31,"first":"2026-11-06","last":"2026-11-10","note":null}]};
