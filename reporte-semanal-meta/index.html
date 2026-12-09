@@ -1,267 +1,258 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gana · Reporte semanal Meta</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" type="image/png" href="../assets/favicon-adcom.png">
-<link rel="apple-touch-icon" href="../assets/ds/logos/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/ds/fonts.css">
-<link rel="stylesheet" href="../assets/ds/tokens.css">
-<link rel="stylesheet" href="../assets/ds/bundle.css">
-<link rel="stylesheet" href="../assets/ds/adcom-dash.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
-/* Solo lo propio de este reporte: el sistema vive en assets/ds. Las clases sin prefijo las pinta el JS del reporte. */
-:root { color-scheme: light; --r-serie: var(--s-meta); }
+/* Plantilla ADCOM de reportes de cliente (misma línea que RIS): header negro redondeado, acento amarillo, tarjetas blancas sobre gris claro. Solo tema claro, como el resto de reportes de cliente. */
+:root {
+  --bg: #F5F5F5; --card: #FFFFFF; --ink: #141414; --muted: #63635E; --line: #E6E6E1; --panel: #F7F7F5;
+  --accent: #FFC000; --accent-soft: #FFF5D1; --accent-ink: #8A6400; --head: #141414; --head-ink: #FFFFFF; --head-muted: #D6D6D2;
+  --good: #0B8A0B; --good-soft: #E3F4E3; --warn: #B37400; --warn-soft: #FFF1D6; --bad: #C23131; --bad-soft: #FBE5E5; --none: #8E8E89;
+  --bar-off: #CFCFCA; --bar-on: #4A4A46;
+  --f: "Poppins", "Segoe UI", Helvetica, Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-.rail-brand img.r-wm { width: 96px; height: auto; }
+html, body { background: var(--bg); }
+body { color: var(--ink); font-family: var(--f); font-size: 15px; line-height: 1.6; margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 64px; display: grid; gap: 44px; }
+.wrap > * { min-width: 0; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; text-wrap: balance; }
+p, ul, ol { margin: 0; }
+a { color: inherit; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.note { font-size: 13px; color: var(--muted); max-width: 80ch; }
+.panel { background: var(--card); border-radius: 16px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--line); display: grid; gap: 10px; }
+footer { font-size: 12px; color: var(--muted); display: grid; gap: 6px; }
 
-/* Filtros */
-.presets { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font: inherit; font-size: 14px; min-height: 40px; padding: 0 16px; border-radius: var(--radius-pill); border: 1px solid var(--piedra-borde); background: transparent; color: var(--sumi); cursor: pointer; white-space: nowrap; }
-.chip:hover { border-color: var(--sumi); }
-.chip[aria-pressed="true"] { background: var(--sumi); border-color: var(--sumi); color: var(--papel); }
-.period { font-size: 13px; color: var(--txt-suave); }
-.period b { color: var(--sumi); font-weight: 500; }
-.cf { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.cf-btn { font: inherit; font-size: 14px; min-height: 40px; padding: 0 36px 0 16px; border: 1px solid var(--piedra-borde); border-radius: var(--radius-pill); background: var(--papel); color: var(--sumi); cursor: pointer; max-width: min(340px, 70vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; text-align: left; }
-.cf-btn::after { content: "▾"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); }
-.cf-btn:hover { border-color: var(--sumi); }
-.cf-btn.on { background: var(--sumi); border-color: var(--sumi); color: var(--papel); }
-.cf-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: min(460px, calc(100vw - 32px)); background: var(--papel); color: var(--sumi); border: 1px solid var(--piedra-borde); border-radius: var(--radius-panel); padding: 12px; display: grid; gap: 10px; }
-.dash .cf-panel input[type="search"] { width: 100%; max-width: none; }
-.cf-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.cf-actions button { font: inherit; font-size: 13px; min-height: 36px; padding: 0 14px; border: 1px solid var(--piedra-borde); background: transparent; color: var(--sumi); border-radius: var(--radius-pill); cursor: pointer; }
-.cf-actions button:hover { border-color: var(--sumi); }
-.cf-actions button.primary { background: var(--lima); border-color: var(--lima); margin-left: auto; }
-.cf-list { max-height: min(360px, 55vh); overflow-y: auto; display: grid; gap: 1px; border-top: 1px solid var(--piedra); padding-top: 6px; }
-.cf-opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px; border-radius: var(--radius-card); cursor: pointer; }
-.cf-opt:hover { background: var(--washi); }
-.cf-opt input { accent-color: var(--sumi); width: 16px; height: 16px; margin: 0; }
-.cf-opt .t { display: grid; min-width: 0; }
-.cf-opt .t b { font-size: 13px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
-.cf-opt .t small { font-size: 12px; color: var(--txt-suave); line-height: 1.3; }
-.cf-opt .sp { font-size: 12px; color: var(--txt-suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cf-opt.all { border-bottom: 1px solid var(--piedra); border-radius: var(--radius-card) var(--radius-card) 0 0; margin-bottom: 4px; }
-.cf-opt.off .t b { color: var(--txt-suave); }
-.cf-empty { font-size: 13px; color: var(--txt-suave); padding: 8px; }
+/* Header */
+.top { background: var(--head); color: var(--head-ink); border-radius: 20px; padding: clamp(24px, 4vw, 44px); display: grid; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .16em; font-size: 13px; }
+.brand i { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
+.brand .sep { color: #8A8A85; font-weight: 400; letter-spacing: 0; }
+.top h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 700; }
+.top h1 span { color: var(--accent); }
+.top p { max-width: 70ch; color: var(--head-muted); font-size: 16px; }
+.back { color: var(--head-muted); font-size: 13px; text-decoration: none; justify-self: start; }
+.back:hover, .back:focus-visible { color: var(--accent); }
+.toc { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { color: var(--head-ink); text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid #5A5A56; border-radius: 99px; padding: 5px 13px; }
+.toc a:hover, .toc a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
 
-/* Cabecera y secciones */
-.hero h1 { font-size: clamp(32px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.035em; margin: 8px 0 10px; }
-.hero .lead { max-width: 72ch; }
-.r-back { display: inline-flex; align-items: center; min-height: var(--target-min); font-size: 14px; color: var(--tinta-secundaria); text-decoration: none; }
-.dash a.r-back { color: var(--tinta-secundaria); }
-.r-back:hover { text-decoration: underline; text-underline-offset: 3px; }
-.sec { display: grid; gap: var(--space-4); }
-.sec > * { min-width: 0; }
-.sec > .card, .sec > .sec-h { margin-bottom: 0; }
-.sec-h { margin-bottom: var(--space-2); }
-.sub-h { font-size: 20px; letter-spacing: -0.02em; margin-top: var(--space-4); }
-.note { font-size: 13px; color: var(--txt-suave); max-width: 80ch; }
-.dash .eyebrow { font-family: var(--font-display); font-size: 14px; line-height: 1.4; font-weight: 500; color: var(--txt-suave); }
-.ctrls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* Filters */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); }
+@media (max-width: 700px) { .filters { position: static; } }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font: inherit; font-size: 13px; font-weight: 500; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 6px 14px; cursor: pointer; }
+.chip:hover { background: var(--accent-soft); }
+.chip[aria-pressed="true"] { background: var(--head); color: var(--head-ink); border-color: var(--head); font-weight: 600; }
+.chip:focus-visible, .range input:focus-visible, .range select:focus-visible, button:focus-visible, th button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.range { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.range input, .range select { font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 5px 8px; background: var(--card); color: var(--ink); max-width: 100%; }
+.period { font-size: 13px; color: var(--muted); width: 100%; }
+.period b { color: var(--ink); }
 
-/* Cifras */
-.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 24px; border-top: 1px solid var(--piedra); }
-.kpi { display: flex; flex-direction: column; gap: 6px; padding: 22px 0; border-bottom: 1px solid var(--piedra); min-width: 0; }
-.kpi .src { font-size: 12px; font-weight: 500; color: var(--txt-suave); }
-.kpi .lbl { font-size: 14px; color: var(--tinta-secundaria); }
-.kpi .val { font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.05; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; align-self: flex-start; }
-.kpi.lead .val { font-size: clamp(32px, 3.2vw, 44px); }
-#kpis > .kpi:first-child .val:not(.na) { background: linear-gradient(transparent 58%, var(--lima) 58%, var(--lima) 94%, transparent 94%); padding: 0 4px; margin-left: -4px; }
-.kpi .val.na { font-family: var(--font-body); font-size: 17px; font-weight: 400; color: var(--txt-suave); letter-spacing: 0; }
-.kpi .sub { font-size: 13px; color: var(--txt-suave); }
-.meter { height: 4px; background: var(--piedra); border-radius: 2px; overflow: hidden; margin: 4px 0; }
-.meter i { display: block; height: 100%; background: var(--sumi); border-radius: 2px; }
-.delta { align-self: flex-start; display: inline-flex; gap: 4px; align-items: baseline; flex-wrap: wrap; font-size: 12px; font-weight: 500; padding: 1px 9px; border-radius: var(--radius-pill); line-height: 1.5; background: var(--tg-gris-bg); color: var(--tg-gris); font-variant-numeric: tabular-nums; }
-.delta.up { color: var(--est-ok); background: var(--est-ok-bg); }
-.delta.down { color: var(--est-mal); background: var(--est-mal-bg); }
-.delta small { font-size: 11px; font-weight: 400; color: inherit; }
+/* Sections */
+.section { display: grid; gap: 16px; scroll-margin-top: 120px; }
+.section > * { min-width: 0; }
+.section-head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 3px solid var(--accent); }
+.section-head h2 { font-size: clamp(21px, 3vw, 26px); }
+.section-head p { font-size: 14px; color: var(--muted); max-width: 80ch; }
+.sub-h { font-size: 17px; }
 
-/* Estados: palabra + forma + color */
-.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; border-radius: var(--radius-pill); padding: 1px 9px; white-space: nowrap; line-height: 1.5; color: var(--tg-gris); background: var(--tg-gris-bg); }
-.st::before { content: "○"; font-size: 9px; }
-.st.good { color: var(--est-ok); background: var(--est-ok-bg); } .st.good::before { content: "●"; }
-.st.warn { color: var(--est-medio); background: var(--est-medio-bg); } .st.warn::before { content: "◆"; }
-.st.bad { color: var(--est-mal); background: var(--est-mal-bg); } .st.bad::before { content: "▲"; }
+/* KPI tiles */
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.kpi { background: var(--card); border-radius: 16px; padding: 18px; display: grid; gap: 4px; align-content: start; border: 1px solid var(--line); }
+.kpi .lbl { font-size: 13px; font-weight: 600; }
+.kpi .val { font-size: clamp(24px, 3vw, 30px); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kpi .val.na { font-size: 17px; color: var(--muted); font-weight: 600; }
+.kpi .sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kpi.lead { border-bottom: 4px solid var(--accent); }
+.delta { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; display: inline-flex; gap: 4px; align-items: baseline; flex-wrap: wrap; }
+.delta.up { color: var(--good); } .delta.down { color: var(--bad); } .delta.flat { color: var(--muted); }
+.delta small { font-weight: 400; color: var(--muted); font-size: 11px; }
+.meter { position: relative; height: 8px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; margin: 6px 0 2px; }
+.meter i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
 
-/* Bloques del Flow */
-.blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); }
-.block { background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-card); padding: 24px; display: grid; gap: 16px; align-content: start; min-width: 0; }
-.block.info { border-style: dashed; border-color: var(--piedra-borde); }
+/* Status pills */
+.st { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; border-radius: 99px; padding: 2px 9px 2px 6px; white-space: nowrap; }
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.st.good { color: var(--good); background: var(--good-soft); }
+.st.warn { color: var(--warn); background: var(--warn-soft); }
+.st.bad { color: var(--bad); background: var(--bad-soft); }
+.st.none { color: var(--muted); background: var(--panel); }
+
+/* Flow blocks */
+.blocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.block { background: var(--card); border: 1px solid var(--line); border-bottom: 4px solid var(--accent); border-radius: 16px; padding: clamp(18px, 3vw, 24px); display: grid; gap: 14px; align-content: start; }
 .block header { display: flex; justify-content: space-between; align-items: start; gap: 10px; flex-wrap: wrap; }
-.block h3 { font-size: 22px; letter-spacing: -0.02em; }
-.block .big { font-family: var(--font-display); font-weight: 300; font-size: clamp(40px, 4vw, 56px); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-#blocks > .block:not(.info) .big { background: linear-gradient(transparent 8%, var(--lima) 8%, var(--lima) 96%, transparent 96%); padding: 0 6px; }
-.block .bigsub { font-size: 14px; color: var(--tinta-secundaria); }
-.cmp { display: grid; }
-.cmp-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, max-content); gap: 14px; padding: 8px 0; border-top: 1px solid var(--piedra); font-size: 13px; align-items: center; font-variant-numeric: tabular-nums; color: var(--tinta-secundaria); }
-.cmp-row.h { border-top: 0; font-size: 12px; color: var(--txt-suave); padding-top: 0; }
+.block h3 { font-size: 20px; }
+.block .big { font-size: clamp(30px, 4vw, 40px); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.block .bigsub { font-size: 13px; color: var(--muted); }
+.cmp { display: grid; gap: 0; }
+.cmp-row { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; align-items: center; font-variant-numeric: tabular-nums; }
+.cmp-row.h { border-top: 0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding-top: 0; }
 .cmp-row > :not(:first-child) { text-align: right; }
-.cmp-row b { font-weight: 500; color: var(--sumi); }
+.cmp-row b { font-weight: 600; }
+.bullet { position: relative; height: 14px; background: var(--panel); border-radius: 4px; min-width: 120px; overflow: hidden; }
+.bullet .band { position: absolute; top: 0; bottom: 0; background: var(--good-soft); }
+.bullet .fill { position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 3px; }
+.bullet .fill.good { background: var(--good); } .bullet .fill.warn { background: var(--accent); } .bullet .fill.bad { background: var(--bad); } .bullet .fill.none { background: var(--none); }
+.bullet .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
 .bullet-wrap { display: grid; gap: 4px; }
-.bullet { position: relative; height: 12px; background: var(--crema); border-radius: 2px; min-width: 120px; overflow: hidden; }
-.bullet .band { position: absolute; top: 0; bottom: 0; background: var(--est-ok-bg); }
-.bullet .fill { position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 2px; }
-.bullet .fill.good { background: var(--est-ok-barra); } .bullet .fill.warn { background: var(--est-medio-barra); } .bullet .fill.bad { background: var(--est-mal-barra); } .bullet .fill.none { background: var(--s-organico); }
-.bullet .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--sumi); }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--txt-suave); }
+.bullet-scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend .sw { width: 10px; height: 10px; border-radius: 2px; background: var(--r-serie); }
-.legend .sw.good { background: var(--est-ok-barra); } .legend .sw.warn { background: var(--est-medio-barra); } .legend .sw.bad { background: var(--est-mal-barra); }
-.legend .sw.band { background: var(--est-ok-bg); border: 1px solid var(--est-ok); }
-.legend .sw-goal { width: 18px; border-top: 2px dashed var(--sumi); }
-.legend .sw-tick { width: 2px; height: 12px; background: var(--sumi); }
+.legend .sw { width: 12px; height: 12px; border-radius: 3px; background: var(--head); }
+.legend .sw.good { background: var(--good); } .legend .sw.warn { background: var(--accent); } .legend .sw.bad { background: var(--bad); }
+.legend .sw.band { background: var(--good-soft); border: 1px solid var(--good); }
+.legend .sw-goal { width: 18px; border-top: 2px dashed var(--accent-ink); }
+.legend .sw-tick { width: 2px; height: 12px; background: var(--ink); }
 
-/* Tablas: la capa dash pone las líneas; aquí la alineación de cifras */
-.tscroll table { min-width: 760px; }
-.tscroll table thead th { text-align: right; white-space: normal; vertical-align: bottom; position: static; }
-.tscroll table tbody td, .tscroll table tfoot td { text-align: right; white-space: nowrap; vertical-align: middle; font-variant-numeric: tabular-nums; }
-.tscroll table th:first-child, .tscroll table td:first-child, .tscroll table th.l, .tscroll table td.l { text-align: left; }
-.tscroll table tfoot td { padding: 11px 12px; font-weight: 500; color: var(--sumi); background: var(--washi); border-top: 1px solid var(--sumi); }
-.tscroll table td.wrap { white-space: normal; min-width: 220px; max-width: 340px; }
-td .nm { font-weight: 500; color: var(--sumi); display: block; line-height: 1.35; }
-td .meta { font-size: 12px; color: var(--txt-suave); display: block; line-height: 1.4; }
-.dim, .tscroll table td.dim { color: var(--txt-suave); }
-th button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; text-align: inherit; min-height: 32px; }
-th button:hover { color: var(--sumi); }
-th button::after { content: "↕"; font-size: 11px; color: var(--txt-suave); }
-th button[data-dir="desc"]::after { content: "↓"; color: var(--sumi); }
-th button[data-dir="asc"]::after { content: "↑"; color: var(--sumi); }
-.badge { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 4px; padding: 1px 8px; margin: 4px 4px 0 0; background: var(--tg-gris-bg); color: var(--tg-gris); }
-.badge.good { background: var(--est-ok-bg); color: var(--est-ok); } .badge.good::before { content: "● "; }
-.badge.bad { background: var(--est-mal-bg); color: var(--est-mal); } .badge.bad::before { content: "▲ "; }
-.badge.brand { background: var(--tg-azul-bg); color: var(--tg-azul); }
-.tscroll table tr.hi td { background: var(--crema); }
-.grp-chip { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 4px; padding: 1px 9px; background: var(--tg-gris-bg); color: var(--tg-gris); }
-details.more summary { cursor: pointer; padding: 0 16px; min-height: var(--target-min); display: flex; align-items: center; font-size: 14px; font-weight: 500; }
-details.more .tscroll { border-top: 1px solid var(--piedra); }
+/* Tables */
+.table-wrap { overflow-x: auto; background: var(--card); border-radius: 16px; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 760px; }
+th, td { padding: 10px 11px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; vertical-align: middle; }
+th:first-child, td:first-child { text-align: left; }
+td.l, th.l { text-align: left; }
+thead th { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); vertical-align: bottom; white-space: normal; }
+tbody tr + tr td { border-top: 1px solid var(--line); }
+tfoot td { font-weight: 700; border-top: 2px solid var(--ink); }
+td.wrap { white-space: normal; min-width: 220px; max-width: 340px; }
+td .nm { font-weight: 600; display: block; line-height: 1.3; }
+td .meta { font-size: 11px; color: var(--muted); display: block; line-height: 1.35; }
+td.dim, .dim { color: var(--muted); }
+th button { font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+th button::after { content: "↕"; opacity: .45; font-size: 11px; }
+th button[data-dir="desc"]::after { content: "↓"; opacity: 1; color: var(--ink); }
+th button[data-dir="asc"]::after { content: "↑"; opacity: 1; color: var(--ink); }
+.badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-radius: 99px; padding: 1px 8px; margin-top: 3px; margin-right: 4px; }
+.badge.good { background: var(--good-soft); color: var(--good); } .badge.bad { background: var(--bad-soft); color: var(--bad); } .badge.info { background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
+tr.hi td { background: var(--accent-soft); }
 
-/* Gráficos */
-.chart-card { display: grid; gap: 14px; }
+/* Chart */
+.chart-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 3vw, 24px); display: grid; gap: 12px; }
 .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
-.chart-head h3 { font-size: 20px; letter-spacing: -0.02em; }
-.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.seg button { font: inherit; font-size: 13px; min-height: 36px; padding: 0 14px; border: 1px solid var(--piedra-borde); background: transparent; color: var(--sumi); border-radius: var(--radius-pill); cursor: pointer; }
-.seg button:hover { border-color: var(--sumi); }
-.seg button[aria-pressed="true"] { background: var(--sumi); border-color: var(--sumi); color: var(--papel); }
-.seg button:disabled { opacity: .4; cursor: not-allowed; }
+.chart-head h3 { font-size: 17px; }
+.ctrls { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--panel); border-radius: 99px; padding: 3px; border: 1px solid var(--line); }
+.seg button { font: inherit; font-size: 12px; font-weight: 500; border: 0; background: transparent; color: var(--muted); border-radius: 99px; padding: 5px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--head); color: var(--head-ink); font-weight: 600; }
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; height: 300px; overflow: visible; }
-.chart .grid line { stroke: var(--piedra); stroke-width: 1; }
-.chart .axis text { fill: var(--txt-suave); font-size: 11px; font-family: var(--font-body); }
-.chart .bar { fill: var(--r-serie); }
-.chart .bar.on { fill: var(--sumi); }
-.chart .goal { fill: none; stroke: var(--sumi); stroke-width: 2; stroke-dasharray: 5 4; }
-.chart .cum { fill: none; stroke: var(--r-serie); stroke-width: 2.5; }
-.chart .cum-area { fill: var(--r-serie); opacity: .12; }
-.chart .dot { fill: var(--r-serie); }
-.chart .line2 { fill: none; stroke: var(--sumi); stroke-width: 2; }
-.tip { position: absolute; pointer-events: none; background: var(--sumi); color: var(--papel); font-size: 12px; line-height: 1.45; border-radius: var(--radius-card); padding: 8px 10px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .1s; z-index: 2; }
-.tip b { color: var(--papel); font-weight: 500; }
-.chart-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 24px; }
-.mini { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--piedra); }
-.mini span { font-size: 13px; color: var(--txt-suave); }
-.mini b { font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.mini small { font-size: 12px; color: var(--txt-suave); }
+.chart .grid line { stroke: var(--line); stroke-width: 1; }
+.chart .axis text { fill: var(--muted); font-size: 11px; font-family: var(--f); }
+.chart .bar { fill: var(--head); }
+.chart .bar.on { fill: var(--bar-on); }
+.chart .goal { fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-dasharray: 5 4; }
+.chart .cum { fill: none; stroke: var(--head); stroke-width: 2.5; }
+.chart .cum-area { fill: var(--accent); opacity: .18; }
+.chart .dot { fill: var(--head); }
+.tip { position: absolute; pointer-events: none; background: var(--head); color: var(--head-ink); font-size: 12px; border-radius: 10px; padding: 8px 10px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); opacity: 0; transition: opacity .1s; z-index: 2; }
+.tip b { color: var(--accent); }
+.chart-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.mini { background: var(--panel); border-radius: 12px; padding: 10px 14px; display: grid; gap: 2px; }
+.mini span { font-size: 12px; color: var(--muted); }
+.mini b { font-size: 18px; font-variant-numeric: tabular-nums; }
 
-/* Tarjetas de lectura (públicos, geografía, renovación) */
-.aud-cards, .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
-.aud-card, .icard { background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-card); padding: 20px; display: grid; gap: 4px; align-content: start; }
-.aud-card .k, .icard .k { font-size: 13px; font-weight: 500; color: var(--tinta-secundaria); }
-.aud-card.good .k, .icard.good .k { color: var(--est-ok); } .aud-card.good .k::before, .icard.good .k::before { content: "● "; }
-.aud-card.bad .k, .icard.bad .k { color: var(--est-mal); } .aud-card.bad .k::before, .icard.bad .k::before { content: "▲ "; }
-.aud-card b, .icard b { font-family: var(--font-display); font-weight: 500; font-size: 19px; letter-spacing: -0.015em; }
-.icard .v { font-family: var(--font-display); font-weight: 300; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.aud-card p, .icard p { font-size: 13px; color: var(--tinta-secundaria); }
+/* Audiences */
+.aud-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.aud-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 4px; }
+.aud-card .k { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.aud-card.good .k { color: var(--good); } .aud-card.bad .k { color: var(--bad); }
+.aud-card b { font-size: 17px; }
+.aud-card p { font-size: 13px; color: var(--muted); }
+details.more { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+details.more summary { cursor: pointer; padding: 14px 18px; font-weight: 600; font-size: 14px; }
+details.more .table-wrap { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; }
 
-/* Anuncios */
-.ads { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-4); }
-.ad { background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-card); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
-.ad figure { margin: 0; background: var(--crema); border-bottom: 1px solid var(--piedra); display: grid; place-items: center; min-height: 260px; position: relative; }
+/* Ads */
+.ads { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.ad { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.ad figure { margin: 0; background: var(--panel); border-bottom: 1px solid var(--line); display: grid; place-items: center; min-height: 260px; position: relative; }
 .ad figure img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; }
-.ad figure .noimg { padding: 40px 20px; font-size: 13px; color: var(--txt-suave); text-align: center; }
-.ad .rank { position: absolute; top: 10px; left: 10px; background: var(--sumi); color: var(--papel); font-family: var(--font-display); font-weight: 500; font-size: 13px; border-radius: var(--radius-pill); padding: 2px 10px; }
-#ads > .ad:first-child .rank { background: var(--lima); color: var(--sumi); }
-.ad .type { position: absolute; top: 10px; right: 10px; background: var(--papel); color: var(--sumi); font-size: 12px; font-weight: 500; border-radius: var(--radius-pill); padding: 2px 9px; border: 1px solid var(--piedra-borde); }
-.ad .body { padding: 16px; display: grid; gap: 12px; align-content: start; font-size: 14px; line-height: 1.5; }
-.ad h4 { font-family: var(--font-display); font-weight: 500; font-size: 15px; line-height: 1.35; margin: 0; word-break: break-word; }
-.ad .camp { font-size: 12px; color: var(--txt-suave); line-height: 1.4; word-break: break-word; }
+.ad figure .noimg { padding: 40px 20px; font-size: 13px; color: var(--muted); text-align: center; }
+.ad .rank { position: absolute; top: 10px; left: 10px; background: var(--head); color: var(--accent); font-weight: 700; font-size: 13px; border-radius: 99px; padding: 2px 10px; }
+.ad .type { position: absolute; top: 10px; right: 10px; background: var(--card); color: var(--ink); font-size: 11px; font-weight: 600; border-radius: 99px; padding: 2px 9px; border: 1px solid var(--line); }
+.ad .body { padding: 14px 16px 16px; display: grid; gap: 10px; align-content: start; }
+.ad h4 { font-size: 14px; line-height: 1.35; word-break: break-word; }
+.ad .camp { font-size: 12px; color: var(--muted); line-height: 1.35; word-break: break-word; }
 .ad dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin: 0; }
-.ad dl div { display: grid; }
-.ad dt { font-size: 12px; color: var(--txt-suave); }
-.ad dd { margin: 0; font-weight: 500; font-size: 14px; font-variant-numeric: tabular-nums; }
-.ad .hl { background: var(--crema); border-radius: var(--radius-card); padding: 8px 10px; font-size: 13px; }
-.ad .hl b { font-weight: 500; font-variant-numeric: tabular-nums; }
-.ad .ev { font-size: 12px; color: var(--txt-suave); }
-.ad .ev mark { background: var(--tg-amarillo-bg); color: var(--sumi); border-radius: 2px; padding: 0 3px; }
-.dash .ad a.go { display: inline-flex; align-items: center; min-height: var(--target-min); font-size: 14px; font-weight: 500; color: var(--sumi); text-underline-offset: 3px; }
+.ad dl div { display: grid; gap: 0; }
+.ad dt { font-size: 11px; color: var(--muted); }
+.ad dd { margin: 0; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ad .hl { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.ad .hl b { font-variant-numeric: tabular-nums; }
+.ad a.go { font-size: 13px; font-weight: 600; text-decoration: none; }
+.ad a.go:hover, .ad a.go:focus-visible { text-decoration: underline; }
 
-/* Conclusiones */
-.concl { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); }
-.panel { background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-card); padding: 24px; display: grid; gap: 12px; align-content: start; }
-.concl .panel h3 { font-size: 18px; letter-spacing: -0.015em; display: flex; gap: 8px; align-items: baseline; }
-.concl .panel h3::before { content: "■"; font-size: 10px; color: var(--sumi); flex: none; }
-.concl .panel.good h3::before { content: "●"; color: var(--est-ok); }
-.concl .panel.bad h3::before { content: "▲"; color: var(--est-mal); }
-.concl .panel.warn h3::before { content: "◆"; color: var(--est-medio); }
-.concl ul, .pending ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; color: var(--tinta-secundaria); }
-.concl li b, .pending li b { font-weight: 500; color: var(--sumi); font-variant-numeric: tabular-nums; }
-.concl .empty { font-size: 14px; color: var(--txt-suave); }
-.concl .q { font-size: 12px; color: var(--txt-suave); }
-.pending { border-style: dashed; border-color: var(--piedra-borde); }
-.pending ul { font-size: 13px; gap: 6px; }
-.pie .r-foot { display: grid; gap: 6px; max-width: 90ch; }
-
-/* Embudo web (Loti) */
-.dash .funnel { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; padding: 0; background: var(--papel); border: 1px solid var(--piedra); border-radius: var(--radius-card); overflow: hidden; }
-.step { padding: 20px; display: grid; gap: 4px; align-content: start; border-right: 1px solid var(--piedra); }
-.step:last-child { border-right: 0; }
-.step span { font-size: 14px; color: var(--tinta-secundaria); }
-.step .src { font-size: 12px; font-weight: 500; color: var(--txt-suave); }
-.step b { font-family: var(--font-display); font-weight: 300; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.step b.na { font-family: var(--font-body); font-size: 16px; font-weight: 400; color: var(--txt-suave); letter-spacing: 0; }
-.step small { font-size: 12px; color: var(--txt-suave); }
-.step .rate { font-size: 13px; font-weight: 500; color: var(--sumi); }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-4); }
-.two > * { min-width: 0; }
-
-@media (pointer: coarse) { .chip, .seg button, .cf-btn, .cf-actions button, th button { min-height: 44px; } }
-@media (max-width: 960px) {
-  #presets { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
-  #presets::-webkit-scrollbar { display: none; }
-  .tb-row.filtros .cf { grid-column: 1 / -1; flex-direction: column; align-items: stretch; gap: 4px; }
-  .cf-btn { max-width: none; }
-}
-@media (max-width: 700px) {
-  .cf-panel { position: fixed; top: 12px; left: 16px; right: 16px; width: auto; }
-  .blocks, .concl, .two { grid-template-columns: minmax(0, 1fr); }
-  .block, .panel { padding: 18px; }
-  .ads { grid-template-columns: minmax(0, 1fr); }
-}
+/* Conclusions */
+.concl { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.concl .panel h3 { font-size: 16px; display: flex; gap: 8px; align-items: center; }
+.concl .panel h3::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); flex: none; }
+.concl .panel.good h3::before { background: var(--good); } .concl .panel.bad h3::before { background: var(--bad); } .concl .panel.warn h3::before { background: var(--warn); }
+.concl ul { padding-left: 18px; display: grid; gap: 8px; font-size: 14px; }
+.concl li b { font-variant-numeric: tabular-nums; }
+.concl .empty { font-size: 14px; color: var(--muted); }
+.pending { border-style: dashed; }
+.pending ul { padding-left: 18px; display: grid; gap: 6px; font-size: 13px; }
+/* Campaign filter */
+.cf { position: relative; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); min-width: 0; }
+.cf-btn { font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 5px 30px 5px 10px; cursor: pointer; max-width: min(340px, 70vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative; text-align: left; }
+.cf-btn::after { content: "▾"; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: inherit; opacity: .7; }
+.cf-btn.on { background: var(--head); color: var(--head-ink); border-color: var(--head); }
+.cf-panel { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; width: min(460px, calc(100vw - 32px)); background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 12px 32px rgba(20,20,20,.18); padding: 12px; display: grid; gap: 10px; }
+@media (max-width: 700px) { .cf-panel { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: auto; } }
+.cf-panel input[type="search"] { font: inherit; font-size: 13px; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; background: var(--panel); color: var(--ink); width: 100%; }
+.cf-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.cf-actions button { font: inherit; font-size: 12px; font-weight: 600; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+.cf-actions button:hover { background: var(--accent-soft); }
+.cf-actions button.primary { background: var(--accent); border-color: var(--accent); margin-left: auto; }
+.cf-list { max-height: min(360px, 55vh); overflow-y: auto; display: grid; gap: 1px; border-top: 1px solid var(--line); padding-top: 6px; }
+.cf-opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+.cf-opt:hover { background: var(--panel); }
+.cf-opt input { accent-color: var(--head); width: 16px; height: 16px; margin: 0; }
+.cf-opt .t { display: grid; min-width: 0; }
+.cf-opt .t b { font-size: 13px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.cf-opt .t small { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.cf-opt .sp { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cf-opt.all { font-weight: 600; border-bottom: 1px solid var(--line); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
+.cf-opt.off .t b { color: var(--muted); }
+.cf-empty { font-size: 13px; color: var(--muted); padding: 8px; }
+.sel-note { background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
-<body class="dash ad-root">
-<div class="shell">
-<aside class="rail" id="rail" aria-label="Navegación del reporte">
-  <a class="rail-brand" href="#inicio" aria-label="Adcom, inicio del reporte"><img class="r-wm" src="../assets/logos/adcom-wordmark.png" alt="Adcom" width="96" height="22"></a>
-  <div class="rail-client"><small>Cliente</small><strong>Gana</strong></div>
-  <nav class="rail-nav" aria-label="Secciones"><small>Secciones</small>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <a class="back" href="../index.html">← Todos los documentos</a>
+  <div class="brand"><i></i>ADCOM <span class="sep">×</span> GANA</div>
+  <h1>Reporte semanal · <span>Meta Ads</span></h1>
+  <p>Resultados de las campañas de Gana en Meta frente a las metas de los Flows de medios. Elige una semana o un rango de fechas y todo el reporte se recalcula.</p>
+  <nav class="toc" aria-label="Secciones">
     <a href="#resumen">Resumen</a><a href="#flow">Frente al Flow</a><a href="#dias">Por día</a><a href="#campanas">Campañas</a><a href="#audiencias">Audiencias</a><a href="#anuncios">Top anuncios</a><a href="#conclusiones">Conclusiones</a>
   </nav>
-</aside>
+</header>
 
-<div class="col">
-<header class="topbar"><div class="in">
-  <div class="tb-row"><button type="button" class="tbtn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="rail">Menú</button><button type="button" class="tbtn menu-btn" id="filtros-btn" aria-expanded="false" aria-controls="filtros-wrap">Filtros</button>
-    <div class="presets" id="presets" role="group" aria-label="Rangos rápidos"></div></div>
-  <div class="tb-row filtros" id="filtros-wrap" role="group" aria-label="Filtros">
-    <div class="fg"><label class="fl" for="week">Semana</label><select id="week"></select></div>
-    <div class="fg"><label class="fl" for="since">Desde</label><input type="date" id="since"></div>
-    <div class="fg"><label class="fl" for="until">Hasta</label><input type="date" id="until"></div>
-    <div class="cf" id="cf">
-    <label class="fl" for="cf-btn">Campañas</label>
+<div class="filters" role="group" aria-label="Filtro de fechas">
+  <div class="presets" id="presets"></div>
+  <div class="range">
+    <label for="week">Semana</label><select id="week"></select>
+    <label for="since">Desde</label><input type="date" id="since">
+    <label for="until">Hasta</label><input type="date" id="until">
+  </div>
+  <div class="cf" id="cf">
+    <label for="cf-btn">Campañas</label>
     <button type="button" class="cf-btn" id="cf-btn" aria-haspopup="true" aria-expanded="false" aria-controls="cf-panel">Todas las campañas</button>
     <div class="cf-panel" id="cf-panel" hidden>
       <input type="search" id="cf-q" placeholder="Buscar por nombre de campaña…" aria-label="Buscar campaña por nombre" autocomplete="off">
@@ -273,41 +264,33 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
       <div class="cf-list" id="cf-list" role="group" aria-label="Campañas de Meta Ads"></div>
     </div>
   </div>
-  </div>
   <p class="period" id="period"></p>
-</div></header>
+</div>
 
-<main class="in">
-<section class="hero" id="inicio">
-  <a class="r-back" href="../index.html">← Todos los documentos</a>
-  <h1>Reporte semanal · <span class="ad-hl">Meta Ads</span></h1>
-  <p class="lead">Resultados de las campañas de Gana en Meta frente a las metas de los Flows de medios. Elige una semana o un rango de fechas y todo el reporte se recalcula.</p>
-</section>
-
-<section class="sec sec-line" id="resumen">
-  <header class="sec-h">
-    <span class="ad-eyebrow" id="resumen-eyebrow">Total de la cuenta</span>
+<section class="section" id="resumen">
+  <div class="section-head">
+    <p class="eyebrow" id="resumen-eyebrow">Total de la cuenta</p>
     <h2>Resumen general</h2>
-    <p class="sec-note" id="resumen-note"></p>
-  </header>
+    <p id="resumen-note"></p>
+  </div>
   <div class="kpis" id="kpis"></div>
 </section>
 
-<section class="sec sec-line" id="flow">
-  <header class="sec-h">
-    <span class="ad-eyebrow">Metas del Flow de medios</span>
+<section class="section" id="flow">
+  <div class="section-head">
+    <p class="eyebrow">Metas del Flow de medios</p>
     <h2>Resultados frente al Flow</h2>
-    <p class="sec-note">Cada línea del Flow se compara solo con sus campañas y sus días. La meta se reparte por día según el presupuesto de cada tramo, así que una semana se compara con la parte de la meta que le corresponde.</p>
-  </header>
+    <p>Cada línea del Flow se compara solo con sus campañas y sus días. La meta se reparte por día según el presupuesto de cada tramo, así que una semana se compara con la parte de la meta que le corresponde.</p>
+  </div>
   <div class="blocks" id="blocks"></div>
   <div class="legend" id="bullet-legend">
-    <span><i class="sw good"></i>Por encima de la meta (≥105&nbsp;%)</span>
-    <span><i class="sw warn"></i>Dentro (95–105&nbsp;%)</span>
-    <span><i class="sw bad"></i>Por debajo (&lt;95&nbsp;%)</span>
-    <span><i class="sw-tick"></i>100&nbsp;% de la meta</span>
-    <span><i class="sw band"></i>Rango 95–105&nbsp;%</span>
+    <span><i class="sw good"></i>Por encima de la meta (≥105%)</span>
+    <span><i class="sw warn"></i>Dentro (95–105%)</span>
+    <span><i class="sw bad"></i>Por debajo (&lt;95%)</span>
+    <span><i class="sw-tick"></i>100% de la meta</span>
+    <span><i class="sw band"></i>Rango 95–105%</span>
   </div>
-  <div class="card tcard tscroll">
+  <div class="table-wrap">
     <table id="lines">
       <thead><tr><th>Línea del Flow</th><th>KPI del Flow</th><th>Días</th><th>Presupuesto</th><th>Inversión</th><th>Ejecución</th><th>Meta</th><th>Real</th><th class="l">Cumplimiento</th><th>Costo plan</th><th>Costo real</th><th class="l">Estado</th></tr></thead>
       <tbody></tbody><tfoot></tfoot>
@@ -316,13 +299,13 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
   <p class="note" id="lines-note"></p>
 </section>
 
-<section class="sec sec-line" id="dias">
-  <header class="sec-h">
-    <span class="ad-eyebrow">Evolución diaria</span>
+<section class="section" id="dias">
+  <div class="section-head">
+    <p class="eyebrow">Evolución diaria</p>
     <h2>Resultados por día</h2>
-    <p class="sec-note">Barras: resultado real de las campañas que tienen esa meta en el Flow. Línea punteada: meta diaria del Flow. En acumulado se ve si el periodo va por delante o por detrás de la meta.</p>
-  </header>
-  <div class="card chart-card">
+    <p>Barras: resultado real de las campañas que tienen esa meta en el Flow. Línea punteada: meta diaria del Flow. En acumulado se ve si el periodo va por delante o por detrás de la meta.</p>
+  </div>
+  <div class="chart-card">
     <div class="chart-head">
       <h3 id="chart-title">Inversión por día</h3>
       <div class="ctrls">
@@ -337,13 +320,13 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
   </div>
 </section>
 
-<section class="sec sec-line" id="campanas">
-  <header class="sec-h">
-    <span class="ad-eyebrow">Detalle por campaña</span>
+<section class="section" id="campanas">
+  <div class="section-head">
+    <p class="eyebrow">Detalle por campaña</p>
     <h2>Desempeño por campaña</h2>
-    <p class="sec-note">Haz clic en el encabezado de una columna para ordenar. Mejor y peor desempeño se marcan dentro de cada objetivo (CPM en alcance, CPC en tráfico), entre campañas con al menos 5&nbsp;% de la inversión de su objetivo.</p>
-  </header>
-  <div class="card tcard tscroll">
+    <p>Haz clic en el encabezado de una columna para ordenar. Mejor y peor desempeño se marcan dentro de cada objetivo (CPM en alcance, CPC en tráfico), entre campañas con al menos 5% de la inversión de su objetivo.</p>
+  </div>
+  <div class="table-wrap">
     <table id="camps">
       <thead><tr>
         <th><button type="button" data-k="name">Campaña</button></th>
@@ -365,23 +348,23 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
   <p class="note" id="camps-note"></p>
 </section>
 
-<section class="sec sec-line" id="audiencias">
-  <header class="sec-h">
-    <span class="ad-eyebrow">Públicos</span>
+<section class="section" id="audiencias">
+  <div class="section-head">
+    <p class="eyebrow">Públicos</p>
     <h2>Análisis de audiencias</h2>
-    <p class="sec-note">Los conjuntos de anuncios se agrupan por tipo de público según su nombre. Se comparan por separado los de alcance y los de tráfico, porque optimizan a resultados distintos.</p>
-  </header>
+    <p>Los conjuntos de anuncios se agrupan por tipo de público según su nombre. Se comparan por separado los de alcance y los de tráfico, porque optimizan a resultados distintos.</p>
+  </div>
   <div class="ctrls"><div class="seg" id="aud-seg" role="group" aria-label="Objetivo"></div></div>
   <div class="aud-cards" id="aud-cards"></div>
-  <div class="card tcard tscroll">
+  <div class="table-wrap">
     <table id="aud">
       <thead><tr><th>Tipo de público</th><th>Conjuntos</th><th>Inversión</th><th>Part.</th><th>Impresiones</th><th>CPM</th><th>Clics enlace</th><th>CTR</th><th>CPC</th><th>Visitas a la página</th><th>Costo por visita</th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
-  <details class="more card">
+  <details class="more">
     <summary>Ver cada conjunto de anuncios</summary>
-    <div class="tscroll">
+    <div class="table-wrap">
       <table id="adsets">
         <thead><tr><th>Conjunto</th><th class="l">Público</th><th>Inversión</th><th>Alcance</th><th>Impresiones</th><th>Frecuencia</th><th>CPM</th><th>Clics enlace</th><th>CTR</th><th>CPC</th><th>Visitas</th></tr></thead>
         <tbody></tbody>
@@ -391,12 +374,12 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
   <p class="note" id="aud-note"></p>
 </section>
 
-<section class="sec sec-line" id="anuncios">
-  <header class="sec-h">
-    <span class="ad-eyebrow">Creatividades</span>
+<section class="section" id="anuncios">
+  <div class="section-head">
+    <p class="eyebrow">Creatividades</p>
     <h2>Top anuncios del periodo</h2>
-    <p class="sec-note">Eficiencia: menor costo por resultado entre anuncios con inversión relevante en el periodo. Volumen: más resultados. En alcance el resultado son impresiones (KPI del Flow); en tráfico, clics en el enlace.</p>
-  </header>
+    <p>Eficiencia: menor costo por resultado entre anuncios con inversión relevante en el periodo. Volumen: más resultados. En alcance el resultado son impresiones (KPI del Flow); en tráfico, clics en el enlace.</p>
+  </div>
   <div class="ctrls">
     <div class="seg" id="ad-grp" role="group" aria-label="Objetivo"></div>
     <div class="seg" id="ad-crit" role="group" aria-label="Criterio"></div>
@@ -405,22 +388,19 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
   <p class="note" id="ads-note"></p>
 </section>
 
-<section class="sec sec-line" id="conclusiones">
-  <header class="sec-h">
-    <span class="ad-eyebrow">Lectura estratégica</span>
+<section class="section" id="conclusiones">
+  <div class="section-head">
+    <p class="eyebrow">Lectura estratégica</p>
     <h2>Análisis y conclusiones</h2>
-    <p class="sec-note">Calculado con las cifras del periodo seleccionado. Describe lo que muestran los datos; no atribuye causas que los datos no prueban.</p>
-  </header>
+    <p>Calculado con las cifras del periodo seleccionado. Describe lo que muestran los datos; no atribuye causas que los datos no prueban.</p>
+  </div>
   <div class="concl" id="concl"></div>
   <div class="panel pending" id="pending"></div>
 </section>
 
-<footer class="pie"><div class="r-foot" id="foot"></div><span>Adcom · Área digital</span></footer>
-</main>
-</div>
+<footer id="foot"></footer>
 </div>
 
-<script src="../assets/ds/adcom-dash.js"></script>
 <script src="data/gana_data.js"></script>
 <script>
 (() => {
@@ -445,15 +425,15 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
   const prevRange = (a, b) => (a === mStart(a) && b === mEnd(a)) ? [mStart(addD(a, -1)), addD(a, -1)] : [addD(a, -nDays(a, b)), addD(a, -1)];
 
   // ---------- numbers ----------
-  const nf0 = new Intl.NumberFormat("es-CO", { useGrouping: "always", maximumFractionDigits: 0 });
-  const nf1 = new Intl.NumberFormat("es-CO", { useGrouping: "always", maximumFractionDigits: 1, minimumFractionDigits: 1 });
-  const nf2 = new Intl.NumberFormat("es-CO", { useGrouping: "always", maximumFractionDigits: 2, minimumFractionDigits: 2 });
+  const nf0 = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+  const nf1 = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+  const nf2 = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
   const n = v => nf0.format(Math.round(v));
   const cop = v => "$" + n(v);
-  const pct = (v, d = 1) => (d ? nf1 : nf0).format(v * 100) + "\u00a0%";
-  const short = v => Math.abs(v) >= 1e6 ? nf1.format(v / 1e6) + "\u00a0M" : n(v);
-  const copS = v => Math.abs(v) >= 1e6 ? "$" + nf1.format(v / 1e6) + "\u00a0M" : cop(v);
-  const NA = "Sin dato";
+  const pct = (v, d = 1) => (d ? nf1 : nf0).format(v * 100) + "%";
+  const short = v => Math.abs(v) >= 1e6 ? nf1.format(v / 1e6) + " M" : n(v);
+  const copS = v => Math.abs(v) >= 1e6 ? "$" + nf1.format(v / 1e6) + " M" : cop(v);
+  const NA = "—";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   // ---------- data ----------
@@ -702,7 +682,7 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
     const iw = W - P.l - P.r, ih = H - P.t - P.b, bw = iw / days.length;
     const y = v => P.t + ih - (v / max) * ih;
     const step = (() => { const raw = max / 4, p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= raw); })();
-    const fmtAx = v => isMoney ? (v >= 1e6 ? "$" + nf1.format(v / 1e6) + "\u00a0M" : "$" + n(v / 1e3) + " mil") : (v >= 1e6 ? nf1.format(v / 1e6) + "\u00a0M" : v >= 1e4 ? n(v / 1e3) + " mil" : n(v));
+    const fmtAx = v => isMoney ? (v >= 1e6 ? "$" + nf1.format(v / 1e6) + " M" : "$" + n(v / 1e3) + " mil") : (v >= 1e6 ? nf1.format(v / 1e6) + " M" : v >= 1e4 ? n(v / 1e3) + " mil" : n(v));
     let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${m.label} frente a la meta del Flow"><g class="grid axis">`;
     for (let v = 0; v <= max; v += step) svg += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}"/><text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmtAx(v)}</text>`;
     svg += `</g><g class="axis">`;
@@ -799,7 +779,7 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
       <td>${x.cpm != null ? cop(x.cpm) : NA}</td><td>${n(x.clicks)}</td><td>${x.cpc != null ? cop(x.cpc) : NA}</td><td>${x.ctr != null ? pct(x.ctr, 2) : NA}</td>
       <td class="l">${mainResult(x)}</td></tr>`).join("") || `<tr><td colspan="12" class="dim">Sin campañas con entrega en estas fechas.</td></tr>`;
     const reach = reachSel(a, b).v;
-    $("camps").querySelector("tfoot").innerHTML = `<tr><td>${SEL ? "Total selección" : "Total cuenta"} (${rows.length} campaña${rows.length === 1 ? "" : "s"})</td><td></td><td>${cop(tot.spend)}</td><td>100\u00a0%</td><td>${reach != null ? n(reach) : NA}</td><td>${n(tot.impr)}</td><td>${reach ? nf2.format(tot.impr / reach) : NA}</td><td>${tot.impr ? cop(tot.spend / tot.impr * 1000) : NA}</td><td>${n(tot.clicks)}</td><td>${tot.clicks ? cop(tot.spend / tot.clicks) : NA}</td><td>${tot.impr ? pct(tot.clicks / tot.impr, 2) : NA}</td><td></td></tr>`;
+    $("camps").querySelector("tfoot").innerHTML = `<tr><td>${SEL ? "Total selección" : "Total cuenta"} (${rows.length} campaña${rows.length === 1 ? "" : "s"})</td><td></td><td>${cop(tot.spend)}</td><td>100%</td><td>${reach != null ? n(reach) : NA}</td><td>${n(tot.impr)}</td><td>${reach ? nf2.format(tot.impr / reach) : NA}</td><td>${tot.impr ? cop(tot.spend / tot.impr * 1000) : NA}</td><td>${n(tot.clicks)}</td><td>${tot.clicks ? cop(tot.spend / tot.clicks) : NA}</td><td>${tot.impr ? pct(tot.clicks / tot.impr, 2) : NA}</td><td></td></tr>`;
     $("camps").querySelectorAll("th button").forEach(btn => btn.dataset.dir = btn.dataset.k === campSort.k ? campSort.dir : "");
     $("camps-note").textContent = r && SEL && SEL.size > 1 ? "El total de alcance no se muestra con varias campañas seleccionadas: sumar el alcance de cada campaña duplicaría personas." : r ? "El alcance total está deduplicado: no es la suma del alcance de cada campaña, porque una persona puede ver varias." : "Alcance y frecuencia por campaña están disponibles al elegir una semana, un mes o un rango rápido.";
   }
@@ -835,11 +815,11 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
       const others = elig.filter(y => y !== x), avg = others.length ? others.reduce((s, y) => s + y.spend, 0) / others.reduce((s, y) => s + (isT ? y.clicks : y.impr / 1000), 0) : null;
       return `<div class="aud-card ${cls}"><span class="k">${k}</span><b>${audLabel(x.k)}</b><p>${effK.toUpperCase()} ${cop(v)} con ${cop(x.spend)} invertidos (${pct(x.share, 0)} del objetivo)${avg ? `; el resto de públicos promedia ${cop(avg)}` : ""}.</p></div>`;
     };
-    $("aud-cards").innerHTML = best ? card(best, "good", "Más eficiente") + card(worst, "bad", "Oportunidad de optimización") : `<p class="note">Se necesitan al menos dos tipos de público con 5\u00a0% o más de la inversión para comparar eficiencia.</p>`;
+    $("aud-cards").innerHTML = best ? card(best, "good", "Más eficiente") + card(worst, "bad", "Oportunidad de optimización") : `<p class="note">Se necesitan al menos dos tipos de público con 5% o más de la inversión para comparar eficiencia.</p>`;
     sets.sort((p, q) => q.spend - p.spend);
     $("adsets").querySelector("tbody").innerHTML = sets.map(x => `<tr><td class="wrap"><span class="nm">${esc(x.name)}</span><span class="meta">${esc(cleanName(x.camp))}</span></td><td class="l">${audLabel(x.t)}${temp(x.name) ? `<span class="meta">${temp(x.name)}</span>` : ""}</td>
       <td>${cop(x.spend)}</td><td>${x.reach != null ? n(x.reach) : NA}</td><td>${n(x.impr)}</td><td>${x.reach ? nf2.format(x.impr / x.reach) : NA}</td><td>${x.impr ? cop(x.spend / x.impr * 1000) : NA}</td><td>${n(x.clicks)}</td><td>${x.impr ? pct(x.clicks / x.impr, 2) : NA}</td><td>${x.clicks ? cop(x.spend / x.clicks) : NA}</td><td>${x.lpv ? n(x.lpv) : NA}</td></tr>`).join("");
-    $("aud-note").textContent = `Eficiencia medida por ${effK.toUpperCase()}${isT ? " (objetivo tráfico)" : " (objetivo alcance)"}, entre tipos con al menos 5\u00a0% de la inversión. El alcance por tipo de público no se muestra porque sumar el alcance de varios conjuntos duplicaría personas; está por conjunto en el detalle${r ? "" : " cuando eliges una semana, un mes o un rango rápido"}.`;
+    $("aud-note").textContent = `Eficiencia medida por ${effK.toUpperCase()}${isT ? " (objetivo tráfico)" : " (objetivo alcance)"}, entre tipos con al menos 5% de la inversión. El alcance por tipo de público no se muestra porque sumar el alcance de varios conjuntos duplicaría personas; está por conjunto en el detalle${r ? "" : " cuando eliges una semana, un mes o un rango rápido"}.`;
     return { list, best, worst };
   }
 
@@ -883,7 +863,7 @@ details.more .tscroll { border-top: 1px solid var(--piedra); }
         </dl>
         ${meta.link ? `<a class="go" href="${esc(meta.link)}" target="_blank" rel="noopener">Ver publicación en Meta ↗</a>` : ""}</div></article>`;
     }).join("") || `<p class="note">Sin anuncios de ${grpLabel(adGrp).toLowerCase()} con entrega suficiente en estas fechas.</p>`;
-    $("ads-note").textContent = adCrit === "eff" ? `Solo entran anuncios con al menos 2\u00a0% de la inversión de ${grpLabel(adGrp).toLowerCase()} del periodo (mínimo $20.000), para que un anuncio con muy poca entrega no lidere el ranking.` : "";
+    $("ads-note").textContent = adCrit === "eff" ? `Solo entran anuncios con al menos 2% de la inversión de ${grpLabel(adGrp).toLowerCase()} del periodo (mínimo $20.000), para que un anuncio con muy poca entrega no lidere el ranking.` : "";
   }
 
   // ---------- 7. Conclusiones ----------
